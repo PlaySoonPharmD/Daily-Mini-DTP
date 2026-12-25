@@ -1,0 +1,248 @@
+{
+  "puzzleId": "001",
+  "title": "RxDaily #001",
+  "date": "2026-12-25",
+  "setting": "Emergency Department",
+  "publicCase": {
+    "patient": {
+      "initials": "D.L.",
+      "pronouns": "he/him",
+      "age": 64,
+      "sex": "Male",
+      "location": "Kelowna, BC",
+      "weightKg": 72,
+      "heightCm": 175
+    },
+    "allergies": [
+      {
+        "agent": "Penicillin",
+        "reaction": "anaphylaxis, throat tightness — 18 yr ago"
+      }
+    ],
+    "chiefComplaint": "3 days of worsening shortness of breath and yellow productive cough; ready for ED discharge with new prescriptions.",
+    "hpi": "D.L. presented to the Emergency Department with 3 days of increased exertional dyspnea, greater sputum volume, and thick yellow sputum. He has had 1 mild flare in the past year, no antibiotics in the last 6 months, and no history of ischemic heart disease; he improved after two nebulized bronchodilator treatments in the ED and is cleared for home discharge. He reports drinking less fluid over the past 3 days due to fatigue and notes that he started taking an over-the-counter pain reliever twice daily 10 days ago for worsening right hip stiffness. He takes all regular prescription medications consistently, uses his daily inhaler with good technique, quit smoking 4 years ago, and does not drink alcohol.",
+    "vitals": {
+      "bp": "128/76 mmHg (home avg 124/74)",
+      "hr": "88 bpm (regular)",
+      "temp": "37.6 C (oral)",
+      "rr": "22 breaths/min",
+      "spo2": "93% RA"
+    },
+    "exam": "Alert, speaking in full sentences; scattered bilateral expiratory wheezes, no crackles; mild right hip tenderness with flexion, no joint effusion; no peripheral edema.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "COPD (GOLD Group B, FEV1 56% predicted)",
+        "duration": "x 7 years"
+      },
+      {
+        "id": "c2",
+        "name": "Osteoarthritis (Right Hip)",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c3",
+        "name": "Type 2 Diabetes Mellitus",
+        "duration": "x 9 years"
+      },
+      {
+        "id": "c4",
+        "name": "Hypertension",
+        "duration": "x 11 years"
+      },
+      {
+        "id": "c5",
+        "name": "Dyslipidemia",
+        "duration": "x 8 years"
+      },
+      {
+        "id": "c6",
+        "name": "Hypothyroidism",
+        "duration": "x 10 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Clarithromycin",
+        "sig": "500 mg PO BID x 5 days",
+        "status": "New Discharge Rx",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Prednisone",
+        "sig": "40 mg PO daily x 5 days",
+        "status": "New Discharge Rx",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "Umeclidinium-vilanterol (Anoro Ellipta)",
+        "sig": "62.5/25 mcg — 1 inhalation INH daily",
+        "status": "PTA x 3 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Salbutamol MDI",
+        "sig": "100 mcg/puff — 2 puffs INH q4h PRN",
+        "status": "PTA x 7 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Naproxen sodium (Aleve)",
+        "sig": "440 mg PO BID",
+        "status": "OTC x 10 days",
+        "statusType": "otc"
+      },
+      {
+        "id": "m6",
+        "name": "Metformin",
+        "sig": "1000 mg PO BID",
+        "status": "PTA x 9 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m7",
+        "name": "Simvastatin",
+        "sig": "40 mg PO daily at bedtime",
+        "status": "PTA x 8 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m8",
+        "name": "Amlodipine",
+        "sig": "5 mg PO daily",
+        "status": "PTA x 6 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m9",
+        "name": "Levothyroxine",
+        "sig": "75 mcg PO daily before breakfast",
+        "status": "PTA x 10 yrs",
+        "statusType": "pta"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "218 umol/L",
+        "previous": "94 umol/L (3 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "31 mL/min",
+        "previous": "72 mL/min",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "28 mL/min/1.73m2",
+        "previous": "78 mL/min/1.73m2",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Urea",
+        "today": "11.4 mmol/L",
+        "previous": "5.6 mmol/L",
+        "ref": "3.0-8.0"
+      },
+      {
+        "id": "l5",
+        "name": "Na",
+        "today": "138 mmol/L",
+        "previous": "139 mmol/L",
+        "ref": "135-145"
+      },
+      {
+        "id": "l6",
+        "name": "K",
+        "today": "4.7 mmol/L",
+        "previous": "4.2 mmol/L",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l7",
+        "name": "Lactate",
+        "today": "2.0 mmol/L",
+        "previous": "—",
+        "ref": "0.5-2.2"
+      },
+      {
+        "id": "l8",
+        "name": "Glucose (Random)",
+        "today": "8.1 mmol/L",
+        "previous": "6.9 mmol/L (fasting)",
+        "ref": "3.9-7.8"
+      },
+      {
+        "id": "l9",
+        "name": "HbA1c",
+        "today": "—",
+        "previous": "6.8% (2 mo ago)",
+        "ref": "< 7.0%"
+      },
+      {
+        "id": "l10",
+        "name": "WBC",
+        "today": "11.8 x 10^9/L",
+        "previous": "6.9 x 10^9/L",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l11",
+        "name": "Hgb",
+        "today": "142 g/L",
+        "previous": "145 g/L",
+        "ref": "135-175"
+      },
+      {
+        "id": "l12",
+        "name": "ALT",
+        "today": "24 U/L",
+        "previous": "22 U/L",
+        "ref": "< 50"
+      },
+      {
+        "id": "l13",
+        "name": "TSH",
+        "today": "—",
+        "previous": "2.1 mIU/L (3 mo ago)",
+        "ref": "0.35-5.0"
+      },
+      {
+        "id": "l14",
+        "name": "LDL-C",
+        "today": "—",
+        "previous": "1.6 mmol/L (2 mo ago)",
+        "ref": "< 2.0"
+      }
+    ],
+    "diagnostics": "Chest X-ray (Today): Hyperinflated lung fields consistent with COPD; no focal consolidation, pleural effusion, or pneumothorax.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Hypothyroidism is well controlled on current levothyroxine therapy with an in-range TSH and requires no therapy changes."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Apply Diabetes Canada renal contraindication thresholds for oral antihyperglycemics in acute kidney injury and screen all new discharge orders for strong CYP3A4 interactions."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Compare today's SCr and eGFR against the 3-month baseline alongside the recent OTC pain medication and the newly prescribed macrolide."
+      }
+    ]
+  }
+}

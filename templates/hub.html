@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RxDaily — Daily 10-Minute Canadian Pharmacy DTP Puzzles</title>
+  <meta name="description" content="Daily 10-minute Canadian clinical pharmacy Drug Therapy Problem (DTP) sprint puzzles designed for mobile and Discord sharing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='monospace' font-weight='800' font-size='30'%3ERx%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --done-bg: #ecfdf5;
+      --done-border: #a7f3d0;
+      --done-ink: #065f46;
+      --prog-bg: #fffbeb;
+      --prog-border: #fde68a;
+      --prog-ink: #92400e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.35);
+      --done-bg: rgba(16, 185, 129, 0.15);
+      --done-border: rgba(52, 211, 153, 0.35);
+      --done-ink: #6ee7b7;
+      --prog-bg: rgba(245, 158, 11, 0.15);
+      --prog-border: rgba(251, 191, 36, 0.35);
+      --prog-ink: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100dvh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .puzzle-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .puzzle-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .status-pill.done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-ink);
+    }
+
+    .status-pill.progress {
+      background: var(--prog-bg);
+      border-color: var(--prog-border);
+      color: var(--prog-ink);
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rules-strip {
+      margin-top: 28px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 18px;
+      }
+
+      .hero-title {
+        font-size: 22px;
+      }
+
+      .cta-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-mark">Rx</div>
+        <div>
+          <h1 class="brand-name">RxDaily</h1>
+          <span class="brand-tagline">10-Minute Canadian Pharmacy DTP Sprints</span>
+        </div>
+      </div>
+      <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="heroSection" class="hero-card" aria-label="Latest Puzzle"></section>
+
+    <section aria-labelledby="archiveHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="archiveHeading">Puzzle Archive</h2>
+        <div class="filter-row" id="filterRow"></div>
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
+    <section class="rules-strip">
+      <strong>How it works:</strong> New puzzle drops daily at <strong>6:00 AM Pacific</strong>. Each case has 5–6 conditions and 1–3 core pharmacotherapy DTPs (max 3). Spot the DTPs, draft concise Canadian 1-line drug recommendations, and tap <strong>Copy for Discord ||Spoiler||</strong> to share with your group. Zero spoilers on site.
+    </section>
+  </main>
+
+  <script>
+    const PUZZLES = {{PUZZLES_MANIFEST_JSON}};
+
+    (function () {
+      const THEME_KEY = "rxdaily_theme_v1";
+      let activeSetting = "All";
+
+      function getTheme() {
+        try {
+          return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+        } catch (e) {
+          return "light";
+        }
+      }
+
+      function applyTheme(t) {
+        const theme = t === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function formatDisplayDate(iso) {
+        const parts = String(iso).split("-").map(Number);
+        if (parts.length !== 3) return iso;
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        return d.toLocaleDateString("en-CA", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC"
+        });
+      }
+
+      function getPuzzleProgress(puzzleId) {
+        try {
+          const raw = localStorage.getItem("rxdaily_" + puzzleId + "_v1");
+          if (!raw) return { label: "Not Started", cls: "" };
+          const s = JSON.parse(raw);
+          if (s.copiedAt) return { label: "Completed", cls: "done" };
+          if (s.hasStarted) return { label: "In Progress", cls: "progress" };
+          return { label: "Not Started", cls: "" };
+        } catch (e) {
+          return { label: "Not Started", cls: "" };
+        }
+      }
+
+      function renderHero() {
+        const hero = document.getElementById("heroSection");
+        if (!PUZZLES.length) {
+          hero.innerHTML = "<h2 class=\"hero-title\">No puzzles published yet</h2><p class=\"hero-desc\">Check back at 6:00 AM Pacific for RxDaily #001.</p>";
+          return;
+        }
+        const latest = PUZZLES[0];
+        const prog = getPuzzleProgress(latest.puzzleId);
+        hero.innerHTML = "";
+
+        const top = document.createElement("div");
+        top.className = "hero-top";
+        const eye = document.createElement("span");
+        eye.className = "eyebrow";
+        eye.textContent = "Today's Featured Puzzle";
+        const pill = document.createElement("span");
+        pill.className = "status-pill " + prog.cls;
+        pill.textContent = prog.label;
+        top.appendChild(eye);
+        top.appendChild(pill);
+
+        const title = document.createElement("h2");
+        title.className = "hero-title";
+        title.textContent = latest.title;
+
+        const meta = document.createElement("div");
+        meta.className = "hero-meta";
+        meta.textContent = latest.setting + " • " + formatDisplayDate(latest.date);
+
+        const desc = document.createElement("p");
+        desc.className = "hero-desc";
+        desc.textContent = "10-minute clinical sprint • Canadian SI labs with CrCl • Zero spoilers • 1-tap Discord spoiler copy.";
+
+        const actions = document.createElement("div");
+        actions.className = "hero-actions";
+        const cta = document.createElement("a");
+        cta.className = "cta-btn";
+        cta.href = latest.path;
+        cta.textContent = prog.label === "In Progress" ? ("Resume " + latest.title) : ("Open " + latest.title);
+        actions.appendChild(cta);
+
+        hero.appendChild(top);
+        hero.appendChild(title);
+        hero.appendChild(meta);
+        hero.appendChild(desc);
+        hero.appendChild(actions);
+      }
+
+      function renderFilters() {
+        const row = document.getElementById("filterRow");
+        const settings = ["All", ...Array.from(new Set(PUZZLES.map((p) => p.setting)))];
+        row.innerHTML = "";
+        settings.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-pill" + (s === activeSetting ? " active" : "");
+          btn.textContent = s;
+          btn.addEventListener("click", () => {
+            activeSetting = s;
+            renderFilters();
+            renderArchive();
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function renderArchive() {
+        const grid = document.getElementById("archiveGrid");
+        const list = activeSetting === "All"
+          ? PUZZLES
+          : PUZZLES.filter((p) => p.setting === activeSetting);
+
+        grid.innerHTML = "";
+        list.forEach((p) => {
+          const prog = getPuzzleProgress(p.puzzleId);
+          const a = document.createElement("a");
+          a.className = "puzzle-card";
+          a.href = p.path;
+
+          const top = document.createElement("div");
+          top.className = "card-top";
+          const name = document.createElement("span");
+          name.className = "card-name";
+          name.textContent = p.title;
+          const badge = document.createElement("span");
+          badge.className = "status-pill " + prog.cls;
+          badge.textContent = prog.label;
+          top.appendChild(name);
+          top.appendChild(badge);
+
+          const meta = document.createElement("div");
+          meta.className = "card-meta";
+          meta.textContent = p.setting + " • " + formatDisplayDate(p.date);
+
+          const footer = document.createElement("div");
+          footer.className = "card-footer";
+          footer.innerHTML = "<span>Open Puzzle</span><span>→</span>";
+
+          a.appendChild(top);
+          a.appendChild(meta);
+          a.appendChild(footer);
+          grid.appendChild(a);
+        });
+      }
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      applyTheme(getTheme());
+      renderHero();
+      renderFilters();
+      renderArchive();
+    })();
+  </script>
+</body>
+</html>
