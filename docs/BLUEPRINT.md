@@ -40,6 +40,7 @@ A portable, implementation-ready specification for **RxDaily**: a 10-minute dail
   - Hgb, Albumin: `g/L`
   - WBC, Platelets: `x 10^9/L`
   - TSH: `mIU/L`, HbA1c: `%`, iPTH: `pmol/L`, ACR: `mg/mmol`
+  - **Prior Lab Timing:** Always include when each prior lab value was taken in parentheses (e.g., `94 umol/L (3 mo ago)`, `124 g/L (1 yr ago)`) on **every** non-empty `previous` lab row.
 - **ISMP Canada Safety Conventions (Answer Key):** Never use error-prone abbreviations (`D/C`, `U`, `QD`, `QOD`, trailing zeros like `5.0 mg`). Always write `Discontinue`, `units`, `daily`, and `5 mg`. Never offer dosing ranges or `"OR"` alternatives in the primary recommendation.
 - **Strict No-Spoiler Chart Rules:**
   - Never bold abnormal lab values or attach `H`/`L` flags.

@@ -152,35 +152,35 @@
         "id": "l2",
         "name": "CrCl (Cockcroft-Gault)",
         "today": "67 mL/min",
-        "previous": "70 mL/min",
+        "previous": "70 mL/min (2 mo ago)",
         "ref": ">= 60"
       },
       {
         "id": "l3",
         "name": "eGFR",
         "today": "73 mL/min/1.73m2",
-        "previous": "77 mL/min/1.73m2",
+        "previous": "77 mL/min/1.73m2 (2 mo ago)",
         "ref": ">= 60"
       },
       {
         "id": "l4",
         "name": "Na",
         "today": "137 mmol/L",
-        "previous": "139 mmol/L",
+        "previous": "139 mmol/L (2 mo ago)",
         "ref": "135-145"
       },
       {
         "id": "l5",
         "name": "K",
         "today": "4.2 mmol/L",
-        "previous": "4.4 mmol/L",
+        "previous": "4.4 mmol/L (2 mo ago)",
         "ref": "3.5-5.0"
       },
       {
         "id": "l6",
         "name": "Mg",
         "today": "0.85 mmol/L",
-        "previous": "0.88 mmol/L",
+        "previous": "0.88 mmol/L (2 mo ago)",
         "ref": "0.70-1.05"
       },
       {
@@ -194,35 +194,35 @@
         "id": "l8",
         "name": "WBC",
         "today": "9.8 x 10^9/L",
-        "previous": "6.8 x 10^9/L",
+        "previous": "6.8 x 10^9/L (2 mo ago)",
         "ref": "4.0-11.0"
       },
       {
         "id": "l9",
         "name": "Hgb",
         "today": "136 g/L",
-        "previous": "138 g/L",
+        "previous": "138 g/L (2 mo ago)",
         "ref": "135-175"
       },
       {
         "id": "l10",
         "name": "Platelets",
         "today": "228 x 10^9/L",
-        "previous": "234 x 10^9/L",
+        "previous": "234 x 10^9/L (2 mo ago)",
         "ref": "150-400"
       },
       {
         "id": "l11",
         "name": "INR",
         "today": "1.0",
-        "previous": "1.0",
+        "previous": "1.0 (2 mo ago)",
         "ref": "0.9-1.1"
       },
       {
         "id": "l12",
         "name": "Corrected Ca",
         "today": "2.32 mmol/L",
-        "previous": "2.34 mmol/L",
+        "previous": "2.34 mmol/L (2 mo ago)",
         "ref": "2.15-2.55"
       }
     ],

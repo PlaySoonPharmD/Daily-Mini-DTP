@@ -110,21 +110,21 @@
         "id": "l2",
         "name": "CrCl (Cockcroft-Gault)",
         "today": "65 mL/min",
-        "previous": "69 mL/min",
+        "previous": "69 mL/min (6 mo ago)",
         "ref": ">= 60"
       },
       {
         "id": "l3",
         "name": "eGFR",
         "today": "79 mL/min/1.73m2",
-        "previous": "85 mL/min/1.73m2",
+        "previous": "85 mL/min/1.73m2 (6 mo ago)",
         "ref": ">= 60"
       },
       {
         "id": "l4",
         "name": "WBC",
         "today": "11.4 x 10^9/L",
-        "previous": "6.2 x 10^9/L",
+        "previous": "6.2 x 10^9/L (6 mo ago)",
         "ref": "4.0-11.0"
       },
       {
@@ -152,28 +152,28 @@
         "id": "l8",
         "name": "Platelets",
         "today": "345 x 10^9/L",
-        "previous": "260 x 10^9/L",
+        "previous": "260 x 10^9/L (6 mo ago)",
         "ref": "150-400"
       },
       {
         "id": "l9",
         "name": "Na",
         "today": "138 mmol/L",
-        "previous": "140 mmol/L",
+        "previous": "140 mmol/L (6 mo ago)",
         "ref": "135-145"
       },
       {
         "id": "l10",
         "name": "K",
         "today": "3.9 mmol/L",
-        "previous": "4.1 mmol/L",
+        "previous": "4.1 mmol/L (6 mo ago)",
         "ref": "3.5-5.0"
       },
       {
         "id": "l11",
         "name": "Mg",
         "today": "0.86 mmol/L",
-        "previous": "0.88 mmol/L",
+        "previous": "0.88 mmol/L (6 mo ago)",
         "ref": "0.70-1.05"
       },
       {

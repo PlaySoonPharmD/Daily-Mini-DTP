@@ -78,6 +78,10 @@ function validateCaseAndKey(puzzleId) {
       if (/\([HL]\)|\s+[HL]\s*$/.test(String(l.today))) {
         fail(`Case ${puzzleId}: abnormality flag H/L detected in lab "${l.name}": "${l.today}"`);
       }
+      const prevStr = String(l.previous || "").trim();
+      if (prevStr && prevStr !== "—" && prevStr !== "-" && !/\([^)]*(?:ago|yesterday|admission|baseline|day\s*\d+|wk|mo|yr|hr|min|20\d\d)[^)]*\)/i.test(prevStr)) {
+        fail(`Case ${puzzleId}: prior lab "${l.name}" must include when it was taken (e.g., "(3 mo ago)"): "${prevStr}"`);
+      }
     }
   }
 

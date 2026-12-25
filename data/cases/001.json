@@ -138,35 +138,35 @@
         "id": "l2",
         "name": "CrCl (Cockcroft-Gault)",
         "today": "31 mL/min",
-        "previous": "72 mL/min",
+        "previous": "72 mL/min (3 mo ago)",
         "ref": ">= 60"
       },
       {
         "id": "l3",
         "name": "eGFR",
         "today": "28 mL/min/1.73m2",
-        "previous": "78 mL/min/1.73m2",
+        "previous": "78 mL/min/1.73m2 (3 mo ago)",
         "ref": ">= 60"
       },
       {
         "id": "l4",
         "name": "Urea",
         "today": "11.4 mmol/L",
-        "previous": "5.6 mmol/L",
+        "previous": "5.6 mmol/L (3 mo ago)",
         "ref": "3.0-8.0"
       },
       {
         "id": "l5",
         "name": "Na",
         "today": "138 mmol/L",
-        "previous": "139 mmol/L",
+        "previous": "139 mmol/L (3 mo ago)",
         "ref": "135-145"
       },
       {
         "id": "l6",
         "name": "K",
         "today": "4.7 mmol/L",
-        "previous": "4.2 mmol/L",
+        "previous": "4.2 mmol/L (3 mo ago)",
         "ref": "3.5-5.0"
       },
       {
@@ -180,7 +180,7 @@
         "id": "l8",
         "name": "Glucose (Random)",
         "today": "8.1 mmol/L",
-        "previous": "6.9 mmol/L (fasting)",
+        "previous": "6.9 mmol/L (fasting, 3 mo ago)",
         "ref": "3.9-7.8"
       },
       {
@@ -194,21 +194,21 @@
         "id": "l10",
         "name": "WBC",
         "today": "11.8 x 10^9/L",
-        "previous": "6.9 x 10^9/L",
+        "previous": "6.9 x 10^9/L (3 mo ago)",
         "ref": "4.0-11.0"
       },
       {
         "id": "l11",
         "name": "Hgb",
         "today": "142 g/L",
-        "previous": "145 g/L",
+        "previous": "145 g/L (3 mo ago)",
         "ref": "135-175"
       },
       {
         "id": "l12",
         "name": "ALT",
         "today": "24 U/L",
-        "previous": "22 U/L",
+        "previous": "22 U/L (3 mo ago)",
         "ref": "< 50"
       },
       {
