@@ -1771,6 +1771,148 @@
     .dtp-slot:focus-within {
       border-left-color: var(--cc-bar);
     }
+
+    /* Polish Pass: 1A, 3A, 3B, 4A, 5A */
+    .hint-caption {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .caption-mobile {
+      display: none;
+    }
+
+    @media (max-width: 560px) {
+      .caption-desktop {
+        display: none;
+      }
+
+      .caption-mobile {
+        display: inline;
+      }
+    }
+
+    .jump-pill {
+      gap: 5px;
+    }
+
+    .jump-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    html[data-theme="dark"] .jump-count {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .jump-pill.active .jump-count,
+    .jump-pill:hover .jump-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    @media (max-width: 959px) {
+      .main-grid {
+        padding-bottom: 28px;
+      }
+    }
+
+    /* 5A: Minimal dot for neutral PMHx rows so Suspect & Stable pop cleanly */
+    .pmhx-state.is-neutral {
+      width: 14px;
+      height: 14px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+    }
+
+    /* 3B: Scratchpad header chip cluster + clickable Hints jump chip */
+    .header-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hints-jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hints-jump-chip:hover {
+      border-color: var(--accent);
+    }
+
+    /* 3A & 7A: Compact scratchpad proportions & auto-growing 1-line rec fields */
+    .dtp-slots {
+      gap: 9px;
+    }
+
+    .dtp-slot {
+      padding: 9px 11px;
+    }
+
+    .slot-header {
+      margin-bottom: 5px;
+    }
+
+    .field-group {
+      gap: 5px;
+    }
+
+    .field-label {
+      margin-bottom: 2px;
+    }
+
+    .field-input {
+      padding: 7px 10px;
+    }
+
+    textarea.field-input {
+      resize: none;
+      overflow-y: hidden;
+      min-height: 36px;
+    }
+
+    .confidence-wrap {
+      margin-top: 10px;
+    }
+
+    .conf-btn {
+      min-height: 38px;
+    }
+
+    .copy-actions {
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      min-height: 42px;
+      padding: 9px 14px;
+    }
+
+    .btn-secondary {
+      min-height: 38px;
+      padding: 7px 12px;
+    }
   </style>
 </head>
 <body>
@@ -1856,11 +1998,11 @@
         </div>
 
         <nav class="quick-jump" id="quickJumpNav" aria-label="Chart sections">
-          <a class="jump-pill" href="#sec-hpi">HPI</a>
-          <a class="jump-pill" href="#sec-pmhx">PMHx</a>
-          <a class="jump-pill" href="#sec-meds">Meds</a>
-          <a class="jump-pill" href="#sec-labs">Labs</a>
-          <a class="jump-pill" href="#sec-notes">Notes</a>
+          <a class="jump-pill active" href="#sec-hpi" data-target="sec-hpi">HPI</a>
+          <a class="jump-pill" href="#sec-pmhx" data-target="sec-pmhx">PMHx</a>
+          <a class="jump-pill" href="#sec-meds" data-target="sec-meds">Meds</a>
+          <a class="jump-pill" href="#sec-labs" data-target="sec-labs">Labs</a>
+          <a class="jump-pill" href="#sec-notes" data-target="sec-notes">Notes <span class="jump-count" id="navNotesCount">0/3</span></a>
         </nav>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -1937,7 +2079,7 @@
             <div class="card-title-group">
               <h2 class="card-title" id="labsHeading">Canadian SI Labs &amp; Diagnostics</h2>
             </div>
-            <span class="hint-caption">Tap row to highlight</span>
+            <span class="hint-caption"><span class="caption-desktop">Tap row to highlight</span><span class="caption-mobile">Tap to highlight</span></span>
           </div>
           <div class="card-body labs-card-body">
             <div class="table-wrap labs-inset">
@@ -1965,7 +2107,10 @@
             <div class="card-title-group">
               <h2 class="card-title" id="scratchpadHeading">Your DTP Scratchpad</h2>
             </div>
-            <span class="count-chip" id="enteredCountChip">0/3 Entered</span>
+            <div class="header-chips">
+              <button id="jumpHintsBtn" class="hints-jump-chip" type="button" title="Jump to Clinical Hints">💡 Hints <span id="hintsJumpCount">0/3</span></button>
+              <span class="count-chip" id="enteredCountChip">0/3 Entered</span>
+            </div>
           </div>
           <div class="card-body">
             <div class="dtp-slots" id="dtpSlots">
@@ -1980,7 +2125,7 @@
                   </div>
                   <div>
                     <label class="field-label" for="dtp-rec-0">1-Line Drug Recommendation</label>
-                    <textarea id="dtp-rec-0" class="field-input" rows="2" data-slot="0" data-field="rec" placeholder="Exact drug, dose, route, frequency, duration"></textarea>
+                    <textarea id="dtp-rec-0" class="field-input" rows="1" data-slot="0" data-field="rec" placeholder="Exact drug, dose, route, frequency, duration"></textarea>
                   </div>
                 </div>
               </div>
@@ -1997,7 +2142,7 @@
                   </div>
                   <div>
                     <label class="field-label" for="dtp-rec-1">1-Line Drug Recommendation</label>
-                    <textarea id="dtp-rec-1" class="field-input" rows="2" data-slot="1" data-field="rec" placeholder="Exact drug, dose, route, frequency, duration"></textarea>
+                    <textarea id="dtp-rec-1" class="field-input" rows="1" data-slot="1" data-field="rec" placeholder="Exact drug, dose, route, frequency, duration"></textarea>
                   </div>
                 </div>
               </div>
@@ -2014,7 +2159,7 @@
                   </div>
                   <div>
                     <label class="field-label" for="dtp-rec-2">1-Line Drug Recommendation</label>
-                    <textarea id="dtp-rec-2" class="field-input" rows="2" data-slot="2" data-field="rec" placeholder="Exact drug, dose, route, frequency, duration"></textarea>
+                    <textarea id="dtp-rec-2" class="field-input" rows="1" data-slot="2" data-field="rec" placeholder="Exact drug, dose, route, frequency, duration"></textarea>
                   </div>
                 </div>
               </div>
@@ -2039,7 +2184,7 @@
           </div>
         </section>
 
-        <section class="card" aria-labelledby="hintsHeading">
+        <section id="hintsCard" class="card" aria-labelledby="hintsHeading">
           <div class="card-header">
             <div class="card-title-group">
               <h2 class="card-title" id="hintsHeading">Clinical Hints</h2>
@@ -2053,12 +2198,6 @@
       </aside>
     </main>
   </div>
-
-  <!-- Floating Mobile Jump-to-Notes Button -->
-  <button id="mobileNotesFab" class="mobile-fab" type="button" aria-label="Jump to DTP Scratchpad">
-    <span>Notes</span>
-    <span class="btn-pill-count" id="fabCountBadge">0/3</span>
-  </button>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -2462,19 +2601,24 @@
         toggleHpiBtn.textContent = state.hpiCollapsed ? "Expand HPI" : "Collapse HPI";
         toggleHpiBtn.setAttribute("aria-expanded", String(!state.hpiCollapsed));
 
-        // PMHx flags
+        // PMHx flags (5A: minimal dot when neutral; Suspect/Stable pill once flagged)
         document.querySelectorAll(".pmhx-item").forEach((btn) => {
           const flag = state.pmhxFlags[btn.dataset.id] || "neutral";
           btn.classList.remove("state-suspect", "state-stable");
           const badge = btn.querySelector(".pmhx-state");
+          badge.classList.remove("is-neutral");
           if (flag === "suspect") {
             btn.classList.add("state-suspect");
             badge.textContent = "Suspect";
+            badge.setAttribute("aria-label", "Suspect");
           } else if (flag === "stable") {
             btn.classList.add("state-stable");
             badge.textContent = "Stable";
+            badge.setAttribute("aria-label", "Stable");
           } else {
-            badge.textContent = "Neutral";
+            badge.classList.add("is-neutral");
+            badge.textContent = "";
+            badge.setAttribute("aria-label", "Unflagged");
           }
         });
 
@@ -2488,19 +2632,20 @@
           tr.classList.toggle("highlighted", !!state.labHighlights[tr.dataset.id]);
         });
 
-        // Scratchpad inputs
+        // Scratchpad inputs & auto-resize (3A & 7A)
         document.querySelectorAll("#dtpSlots .field-input").forEach((input) => {
           const slot = Number(input.dataset.slot);
           const field = input.dataset.field;
           const val = (state.dtps[slot] && state.dtps[slot][field]) || "";
           if (input.value !== val) input.value = val;
+          if (input.tagName === "TEXTAREA") autoResizeTextarea(input);
         });
 
-        // Entered count
+        // Entered count (1A)
         const enteredCount = getFilledDtps().length;
         el("enteredCountChip").textContent = enteredCount + "/3 Entered";
         el("copyCountBadge").textContent = enteredCount + "/3";
-        el("fabCountBadge").textContent = enteredCount + "/3";
+        el("navNotesCount").textContent = enteredCount + "/3";
 
         // Confidence
         document.querySelectorAll("#confidenceGrid .conf-btn").forEach((btn) => {
@@ -2509,7 +2654,7 @@
           btn.setAttribute("aria-checked", String(sel));
         });
 
-        // Hints
+        // Hints (3B synced chip)
         let revealedCount = 0;
         document.querySelectorAll(".hint-box").forEach((box) => {
           const isRev = !!state.revealedHints[box.dataset.id];
@@ -2520,9 +2665,16 @@
           trigger.setAttribute("aria-expanded", String(isRev));
           action.textContent = isRev ? "Revealed" : "Reveal";
         });
-        el("hintsCounter").textContent = revealedCount + " / " + PUZZLE_DATA.publicCase.hints.length + " Used";
+        const totalHints = PUZZLE_DATA.publicCase.hints.length;
+        el("hintsCounter").textContent = revealedCount + " / " + totalHints + " Used";
+        el("hintsJumpCount").textContent = revealedCount + "/" + totalHints;
 
         renderTimer();
+      }
+
+      function autoResizeTextarea(ta) {
+        ta.style.height = "auto";
+        ta.style.height = Math.max(36, ta.scrollHeight) + "px";
       }
 
       function cyclePmhxFlag(id) {
@@ -2591,9 +2743,13 @@
         return header + "\n" + body;
       }
 
-      async function copyText(text, successMsg) {
+      async function copyText(text, baseSuccessMsg) {
+        // 6A: Auto-pause timer on copy to lock in sprint time
+        const wasRunning = isRunning;
+        if (wasRunning) stopTimer();
         state.copiedAt = new Date().toISOString();
         saveState();
+        const successMsg = wasRunning ? (baseSuccessMsg + " Timer paused.") : baseSuccessMsg;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           try {
@@ -2661,17 +2817,34 @@
         renderInteractiveState();
       });
 
+      // 3B: Clickable Hints jump chip in Scratchpad header
+      el("jumpHintsBtn").addEventListener("click", () => {
+        el("hintsCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
       document.querySelectorAll("#dtpSlots .field-input").forEach((input) => {
         input.addEventListener("input", () => {
           const slot = Number(input.dataset.slot);
           const field = input.dataset.field;
           state.dtps[slot][field] = input.value;
+          if (input.tagName === "TEXTAREA") autoResizeTextarea(input);
           saveState();
           const count = getFilledDtps().length;
           el("enteredCountChip").textContent = count + "/3 Entered";
           el("copyCountBadge").textContent = count + "/3";
-          el("fabCountBadge").textContent = count + "/3";
+          el("navNotesCount").textContent = count + "/3";
         });
+
+        // 7A: Enter in DTP input moves focus smoothly to its 1-Line Recommendation field
+        if (input.dataset.field === "problem") {
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              const recEl = el("dtp-rec-" + input.dataset.slot);
+              if (recEl) requestAnimationFrame(() => recEl.focus());
+            }
+          });
+        }
       });
 
       document.querySelectorAll("#confidenceGrid .conf-btn").forEach((btn) => {
@@ -2700,6 +2873,11 @@
 
       function closeResetModal() {
         el("resetModal").classList.add("hidden");
+        if (state.hasStarted) document.body.classList.remove("modal-open");
+      }
+
+      function closeFallbackModal() {
+        el("copyFallbackModal").classList.add("hidden");
         if (state.hasStarted) document.body.classList.remove("modal-open");
       }
 
@@ -2737,33 +2915,68 @@
         area.select();
       });
 
-      el("closeFallbackBtn").addEventListener("click", () => {
-        el("copyFallbackModal").classList.add("hidden");
-        if (state.hasStarted) document.body.classList.remove("modal-open");
+      el("closeFallbackBtn").addEventListener("click", closeFallbackModal);
+      el("copyFallbackModal").addEventListener("click", (e) => {
+        if (e.target === el("copyFallbackModal")) closeFallbackModal();
       });
 
-      // Mobile Floating Notes Jump
-      el("mobileNotesFab").addEventListener("click", () => {
-        el("sec-notes").scrollIntoView({ behavior: "smooth", block: "start" });
+      // 7A: Escape closes open modals
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!el("resetModal").classList.contains("hidden")) closeResetModal();
+        if (!el("copyFallbackModal").classList.contains("hidden")) closeFallbackModal();
       });
 
-      if ("IntersectionObserver" in window) {
-        const notesSec = el("sec-notes");
-        const fab = el("mobileNotesFab");
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            fab.classList.toggle("hidden", entry.isIntersecting);
-          });
-        }, { threshold: 0.12 });
-        obs.observe(notesSec);
+      // 2A: Mobile Quick-Jump Scroll-Spy
+      const sectionIds = ["sec-hpi", "sec-pmhx", "sec-meds", "sec-labs", "sec-notes"];
+      const jumpPills = Array.from(document.querySelectorAll("#quickJumpNav .jump-pill"));
+      let spyRaf = null;
+
+      function setActiveJumpPill(targetId) {
+        jumpPills.forEach((pill) => {
+          pill.classList.toggle("active", pill.dataset.target === targetId);
+        });
       }
+
+      function updateActiveJumpPill() {
+        spyRaf = null;
+        const bar = el("topBar");
+        const offset = (bar ? bar.offsetHeight : 100) + 28;
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+        if (atBottom) {
+          setActiveJumpPill("sec-notes");
+          return;
+        }
+        let activeId = sectionIds[0];
+        for (const id of sectionIds) {
+          const sec = el(id);
+          if (sec && sec.getBoundingClientRect().top <= offset) {
+            activeId = id;
+          }
+        }
+        setActiveJumpPill(activeId);
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!spyRaf) spyRaf = requestAnimationFrame(updateActiveJumpPill);
+      }, { passive: true });
+
+      jumpPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          setActiveJumpPill(pill.dataset.target);
+        });
+      });
 
       // Initialize
       renderStaticCase();
       applyTheme(state.theme);
       renderInteractiveState();
       updateHeaderHeightVar();
-      window.addEventListener("resize", updateHeaderHeightVar);
+      updateActiveJumpPill();
+      window.addEventListener("resize", () => {
+        updateHeaderHeightVar();
+        updateActiveJumpPill();
+      });
     })();
   </script>
 </body>
