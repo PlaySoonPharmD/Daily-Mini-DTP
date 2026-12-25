@@ -1,0 +1,248 @@
+{
+  "puzzleId": "003",
+  "title": "RxDaily #003",
+  "date": "2026-12-25",
+  "setting": "General Medicine Ward",
+  "publicCase": {
+    "patient": {
+      "initials": "M.B.",
+      "pronouns": "he/him",
+      "age": 71,
+      "sex": "Male",
+      "location": "Vancouver, BC",
+      "weightKg": 76,
+      "heightCm": 176
+    },
+    "allergies": [
+      {
+        "agent": "Trimethoprim-sulfamethoxazole",
+        "reaction": "Stevens-Johnson syndrome — 14 yr ago"
+      }
+    ],
+    "chiefComplaint": "Hospital Day 2 on General Medicine Ward for acute decompensated heart failure and a warm, red right shin.",
+    "hpi": "M.B. was admitted yesterday for worsening orthopnea and bilateral ankle swelling that began 2 weeks ago after a walk-in clinic restarted an old migraine prevention medication (he has had only 1 mild headache in the past year, relieved with acetaminophen). He is diuresing well on IV furosemide with net -1.6 L over 24 hours, remains mostly in bed or sitting at bedside due to fatigue, and has no history of bleeding or recent surgery. On admission he was also noted to have a well-demarcated 8 cm patch of non-purulent erythema and mild warmth on his right anterior shin without fluctuance, fever, or MRSA risk factors, and was started on an oral antibiotic last night. He has been seizure-free for 5 years, reports good urinary flow without nocturia, and takes his weekly osteoporosis tablet upright with plain water 45 minutes before breakfast separately from calcium.",
+    "vitals": {
+      "bp": "114/70 mmHg",
+      "hr": "72 bpm (regular)",
+      "temp": "37.2 C (oral)",
+      "rr": "18 breaths/min",
+      "spo2": "96% RA"
+    },
+    "exam": "Alert, comfortable at rest; JVP 3 cm above sternal angle; faint bibasilar crackles improved from admission; 1+ bilateral pitting ankle edema; well-demarcated erythematous, mildly tender right anterior shin without purulence or abscess.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Heart Failure with Reduced Ejection Fraction (LVEF 32%)",
+        "duration": "x 3 years"
+      },
+      {
+        "id": "c2",
+        "name": "Non-Purulent Cellulitis (Right Shin)",
+        "duration": "x 2 days"
+      },
+      {
+        "id": "c3",
+        "name": "Episodic Migraine",
+        "duration": "x 15 years"
+      },
+      {
+        "id": "c4",
+        "name": "Epilepsy (Focal Seizures)",
+        "duration": "x 12 years"
+      },
+      {
+        "id": "c5",
+        "name": "Benign Prostatic Hyperplasia",
+        "duration": "x 6 years"
+      },
+      {
+        "id": "c6",
+        "name": "Osteoporosis",
+        "duration": "x 4 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Furosemide",
+        "sig": "40 mg IV q12h",
+        "status": "Inpatient Active",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Ciprofloxacin",
+        "sig": "500 mg PO BID x 7 days",
+        "status": "Started Yesterday",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "Verapamil SR",
+        "sig": "120 mg PO daily",
+        "status": "Restarted 2 wks ago",
+        "statusType": "new"
+      },
+      {
+        "id": "m4",
+        "name": "Sacubitril-valsartan (Entresto)",
+        "sig": "49/51 mg PO BID",
+        "status": "PTA x 2 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Bisoprolol",
+        "sig": "5 mg PO daily",
+        "status": "PTA x 3 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m6",
+        "name": "Spironolactone",
+        "sig": "25 mg PO daily",
+        "status": "PTA x 2 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m7",
+        "name": "Dapagliflozin",
+        "sig": "10 mg PO daily",
+        "status": "PTA x 2 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m8",
+        "name": "Levetiracetam",
+        "sig": "500 mg PO BID",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m9",
+        "name": "Tamsulosin CR",
+        "sig": "0.4 mg PO daily after dinner",
+        "status": "PTA x 6 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m10",
+        "name": "Alendronate",
+        "sig": "70 mg PO once weekly",
+        "status": "PTA x 4 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m11",
+        "name": "Calcium carbonate + Vitamin D3",
+        "sig": "500 mg elemental Ca + 1000 units Vit D3 PO daily with dinner",
+        "status": "PTA x 4 yrs",
+        "statusType": "pta"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "96 umol/L",
+        "previous": "92 umol/L (2 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "67 mL/min",
+        "previous": "70 mL/min",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "73 mL/min/1.73m2",
+        "previous": "77 mL/min/1.73m2",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Na",
+        "today": "137 mmol/L",
+        "previous": "139 mmol/L",
+        "ref": "135-145"
+      },
+      {
+        "id": "l5",
+        "name": "K",
+        "today": "4.2 mmol/L",
+        "previous": "4.4 mmol/L",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l6",
+        "name": "Mg",
+        "today": "0.85 mmol/L",
+        "previous": "0.88 mmol/L",
+        "ref": "0.70-1.05"
+      },
+      {
+        "id": "l7",
+        "name": "BNP",
+        "today": "680 ng/L",
+        "previous": "145 ng/L (2 mo ago)",
+        "ref": "< 100"
+      },
+      {
+        "id": "l8",
+        "name": "WBC",
+        "today": "9.8 x 10^9/L",
+        "previous": "6.8 x 10^9/L",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l9",
+        "name": "Hgb",
+        "today": "136 g/L",
+        "previous": "138 g/L",
+        "ref": "135-175"
+      },
+      {
+        "id": "l10",
+        "name": "Platelets",
+        "today": "228 x 10^9/L",
+        "previous": "234 x 10^9/L",
+        "ref": "150-400"
+      },
+      {
+        "id": "l11",
+        "name": "INR",
+        "today": "1.0",
+        "previous": "1.0",
+        "ref": "0.9-1.1"
+      },
+      {
+        "id": "l12",
+        "name": "Corrected Ca",
+        "today": "2.32 mmol/L",
+        "previous": "2.34 mmol/L",
+        "ref": "2.15-2.55"
+      }
+    ],
+    "diagnostics": "Echocardiogram (6 mo ago): LVEF 32%, global hypokinesis. Chest X-ray (Yesterday): Mild bilateral pulmonary vascular congestion. Right Lower-Leg Ultrasound (Yesterday): Negative for DVT or drainable abscess.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Epilepsy is well controlled on levetiracetam 500 mg PO twice daily with a 5-year seizure-free history and preserved renal function (CrCl 67 mL/min)."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Apply CCS Heart Failure contraindicated drug lists for LVEF <= 40%, Thrombosis Canada inpatient medical VTE risk assessment, and Bugs & Drugs streptococcal coverage for non-purulent cellulitis."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Review the medication restarted 2 weeks ago prior to decompensation, check the inpatient MAR for missing hospital-admission prophylaxis, and evaluate the antibiotic spectrum chosen for non-purulent shin cellulitis."
+      }
+    ]
+  }
+}

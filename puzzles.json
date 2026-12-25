@@ -1,5 +1,13 @@
 [
   {
+    "puzzleId": "003",
+    "slug": "rxdaily-003",
+    "title": "RxDaily #003",
+    "date": "2026-12-25",
+    "setting": "General Medicine Ward",
+    "path": "./puzzles/rxdaily-003/"
+  },
+  {
     "puzzleId": "002",
     "slug": "rxdaily-002",
     "title": "RxDaily #002",
