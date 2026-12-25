@@ -1353,7 +1353,55 @@
       }
     }
 
-    @media (max-width: 420px) {
+    /* Short Phone Landscape (e.g., rotated iPhone 13–17 Pro at 844x390 / 874x402) */
+    @media (max-width: 959px) and (max-height: 520px) {
+      .top-bar-inner {
+        padding: 4px 12px 0;
+      }
+
+      .top-row {
+        min-height: 36px;
+      }
+
+      .hub-link {
+        width: 32px;
+        height: 32px;
+      }
+
+      .timer-display {
+        font-size: 18px;
+        min-width: 66px;
+        padding: 1px 6px;
+      }
+
+      .icon-btn {
+        min-width: 34px;
+        min-height: 34px;
+        padding: 0 7px;
+        font-size: 12px;
+      }
+
+      .allergy-row {
+        padding: 3px 0 5px;
+      }
+
+      .allergy-pill {
+        font-size: 12px;
+        padding: 3px 8px;
+      }
+
+      .quick-jump,
+      .mobile-fab {
+        display: none;
+      }
+
+      .main-grid {
+        padding-bottom: 24px;
+      }
+    }
+
+    /* Compact Phone Header for All iPhone Models (Mini through Pro Max, up to 520px) */
+    @media (max-width: 520px) {
       #quickResetTimerBtn {
         display: none;
       }
@@ -1367,20 +1415,26 @@
       }
 
       .brand-title {
-        font-size: 13px;
+        font-size: 13.5px;
       }
 
       .timer-display {
         font-size: 18px;
-        min-width: 64px;
-        padding: 2px 5px;
+        min-width: 66px;
+        padding: 2px 6px;
       }
 
       .icon-btn {
         min-width: 36px;
         min-height: 36px;
-        padding: 0 7px;
+        padding: 0 8px;
         font-size: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-title {
+        font-size: 13px;
       }
 
       .rules-grid {
