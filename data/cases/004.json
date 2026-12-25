@@ -1,0 +1,201 @@
+{
+  "puzzleId": "004",
+  "title": "RxDaily #004",
+  "date": "2026-12-25",
+  "setting": "Community Pharmacy",
+  "publicCase": {
+    "patient": {
+      "initials": "A.P.",
+      "pronouns": "she/her",
+      "age": 49,
+      "sex": "Female",
+      "location": "Richmond, BC",
+      "weightKg": 65,
+      "heightCm": 166
+    },
+    "allergies": [],
+    "chiefComplaint": "Dropping off a new blood pressure prescription from a walk-in clinic and requesting another refill of her blue rescue inhaler.",
+    "hpi": "A.P. brings in a new prescription from a walk-in clinic after 3 months of elevated home blood pressure readings averaging 144/88 mmHg; she has not started the new tablet yet. While at the counter, she asks for her fourth refill of salbutamol in the past 6 months, noting daytime chest tightness and mild wheezing 5 to 6 days per week plus waking up coughing once weekly despite good inhaler technique and no smoking history. Her mood has been completely stable for several years on her maintenance regimen with no tremor, polyuria, or nausea. Her facial rosacea is calm, her mild elbow psoriasis plaques are currently clear, and she only takes occasional heartburn relief once or twice a month after spicy meals with no alarm symptoms.",
+    "vitals": {
+      "bp": "146/90 mmHg (home avg 144/88)",
+      "hr": "74 bpm (regular)",
+      "temp": "36.6 C (oral)",
+      "rr": "16 breaths/min",
+      "spo2": "98% RA"
+    },
+    "exam": "Well-appearing, comfortable at rest; lungs clear to auscultation today; no fine resting hand tremor; mild quiescent skin plaques on elbows; no peripheral edema.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Asthma",
+        "duration": "x 14 years"
+      },
+      {
+        "id": "c2",
+        "name": "Hypertension",
+        "duration": "x 3 months"
+      },
+      {
+        "id": "c3",
+        "name": "Bipolar Disorder (Type I)",
+        "duration": "x 8 years"
+      },
+      {
+        "id": "c4",
+        "name": "Rosacea",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c5",
+        "name": "Psoriasis (Mild Plaque)",
+        "duration": "x 7 years"
+      },
+      {
+        "id": "c6",
+        "name": "Gastroesophageal Reflux Disease (GERD)",
+        "duration": "x 4 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Hydrochlorothiazide",
+        "sig": "25 mg PO daily",
+        "status": "New Rx Today",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Lithium carbonate",
+        "sig": "600 mg PO BID",
+        "status": "PTA x 8 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m3",
+        "name": "Salbutamol MDI",
+        "sig": "100 mcg/puff — 2 puffs INH q4h PRN",
+        "status": "Refill #4 in 6 mo",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Metronidazole 0.75% topical gel",
+        "sig": "Apply thinly to affected facial areas BID",
+        "status": "PTA x 3 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Calcipotriol-betamethasone dipropionate (Dovobet) gel",
+        "sig": "50 mcg/0.5 mg per g — apply thinly to elbow plaques daily PRN",
+        "status": "PTA x 4 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m6",
+        "name": "Famotidine",
+        "sig": "20 mg PO PRN",
+        "status": "OTC 1-2x/month",
+        "statusType": "otc"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "64 umol/L",
+        "previous": "62 umol/L (2 mo ago)",
+        "ref": "45-90"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "96 mL/min",
+        "previous": "99 mL/min (2 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "102 mL/min/1.73m2",
+        "previous": "106 mL/min/1.73m2 (2 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Serum Lithium (12h Trough)",
+        "today": "—",
+        "previous": "0.95 mmol/L (2 mo ago)",
+        "ref": "0.60-1.20"
+      },
+      {
+        "id": "l5",
+        "name": "Na",
+        "today": "140 mmol/L",
+        "previous": "139 mmol/L (2 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l6",
+        "name": "K",
+        "today": "4.1 mmol/L",
+        "previous": "4.2 mmol/L (2 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l7",
+        "name": "Corrected Ca",
+        "today": "2.30 mmol/L",
+        "previous": "2.28 mmol/L (2 mo ago)",
+        "ref": "2.15-2.55"
+      },
+      {
+        "id": "l8",
+        "name": "TSH",
+        "today": "—",
+        "previous": "2.3 mIU/L (2 mo ago)",
+        "ref": "0.35-5.0"
+      },
+      {
+        "id": "l9",
+        "name": "Fasting Glucose",
+        "today": "—",
+        "previous": "5.1 mmol/L (6 mo ago)",
+        "ref": "3.9-5.5"
+      },
+      {
+        "id": "l10",
+        "name": "HbA1c",
+        "today": "—",
+        "previous": "5.4% (6 mo ago)",
+        "ref": "< 6.0%"
+      },
+      {
+        "id": "l11",
+        "name": "LDL-C",
+        "today": "—",
+        "previous": "2.6 mmol/L (6 mo ago)",
+        "ref": "< 3.5"
+      }
+    ],
+    "diagnostics": "Spirometry (1 yr ago): FEV1 84% predicted, +15% bronchodilator reversibility consistent with asthma. Home Blood Pressure Log (Past 2 wks): Average 144/88 mmHg.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Rosacea is well controlled on topical metronidazole 0.75% gel with no irritation or systemic interaction risk."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Apply Canadian Thoracic Society asthma control criteria for frequent SABA refills and screen new antihypertensive classes for renal clearance interactions with mood stabilizers."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Compare the patient's 12-hour lithium trough against the newly prescribed diuretic class, and review the rescue inhaler refill frequency over the past 6 months."
+      }
+    ]
+  }
+}
