@@ -3,59 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>RxDaily — Daily 10-Minute Canadian Pharmacy DTP Puzzles</title>
-  <meta name="description" content="Daily 10-minute Canadian clinical pharmacy Drug Therapy Problem (DTP) sprint puzzles designed for mobile and Discord sharing.">
+  <title>RxDaily — 10-Minute Daily Mini DTP</title>
+  <meta name="description" content="10-Minute Daily Mini DTP — Canadian clinical pharmacy cases built for quick practice and Discord sharing.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='monospace' font-weight='800' font-size='30'%3ERx%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #edf2f6;
+      --bg-glow: radial-gradient(1100px 380px at 50% -90px, rgba(13, 148, 136, 0.09), transparent 72%);
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
+      --surface-subtle: #f4f7fa;
+      --surface-hover: #f8fafc;
+      --header-glass: rgba(255, 255, 255, 0.88);
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --ink: #0f172a;
       --ink-secondary: #475569;
       --ink-muted: #64748b;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-soft: #f0fdfa;
-      --accent-border: #99f6e4;
+      --accent: #0d8a80;
+      --accent-hover: #0b726a;
+      --accent-soft: #ecfdf9;
+      --accent-border: #99e9de;
       --done-bg: #ecfdf5;
       --done-border: #a7f3d0;
-      --done-ink: #065f46;
+      --done-ink: #047857;
       --prog-bg: #fffbeb;
       --prog-border: #fde68a;
-      --prog-ink: #92400e;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --prog-ink: #b45309;
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      --btn-grad: linear-gradient(180deg, #109489 0%, #0b766d 100%);
+      --btn-grad-hover: linear-gradient(180deg, #0d857b 0%, #09665e 100%);
+      --btn-shadow: 0 1px 2px rgba(11, 118, 109, 0.25), 0 6px 16px -4px rgba(13, 148, 136, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-subtle: #1e293b;
-      --border: #1f2937;
+      --bg: #080d18;
+      --bg-glow: radial-gradient(1100px 400px at 50% -90px, rgba(20, 184, 166, 0.13), transparent 72%);
+      --surface: #101827;
+      --surface-subtle: #172235;
+      --surface-hover: #162134;
+      --header-glass: rgba(16, 24, 39, 0.86);
+      --border: #1e293b;
       --border-strong: #334155;
       --ink: #f1f5f9;
       --ink-secondary: #cbd5e1;
       --ink-muted: #94a3b8;
       --accent: #14b8a6;
       --accent-hover: #2dd4bf;
-      --accent-soft: rgba(20, 184, 166, 0.12);
-      --accent-border: rgba(45, 212, 191, 0.35);
-      --done-bg: rgba(16, 185, 129, 0.15);
-      --done-border: rgba(52, 211, 153, 0.35);
+      --accent-soft: rgba(20, 184, 166, 0.13);
+      --accent-border: rgba(45, 212, 191, 0.32);
+      --done-bg: rgba(16, 185, 129, 0.14);
+      --done-border: rgba(52, 211, 153, 0.32);
       --done-ink: #6ee7b7;
-      --prog-bg: rgba(245, 158, 11, 0.15);
-      --prog-border: rgba(251, 191, 36, 0.35);
+      --prog-bg: rgba(245, 158, 11, 0.14);
+      --prog-border: rgba(251, 191, 36, 0.32);
       --prog-ink: #fde68a;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --btn-grad: linear-gradient(180deg, #16b8a6 0%, #0f8f82 100%);
+      --btn-grad-hover: linear-gradient(180deg, #22c7b5 0%, #119e90 100%);
+      --btn-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 20px -6px rgba(20, 184, 166, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     *, *::before, *::after {
@@ -65,27 +72,33 @@
     body {
       margin: 0;
       font-family: var(--font-sans);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.5;
       min-height: 100dvh;
+      overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* Sticky Frosted Glass Top Bar */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--surface);
+      background: var(--header-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top, 0px);
     }
 
     .top-bar-inner {
-      max-width: 1120px;
+      max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 12px clamp(12px, 2vw, 24px);
+      padding: 11px clamp(14px, 3vw, 24px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -96,88 +109,165 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      background: var(--accent);
+      background: var(--btn-grad);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 15px;
+      font-size: 13.5px;
       letter-spacing: -0.04em;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
     .brand-name {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     .brand-tagline {
       display: block;
       font-size: 12px;
+      font-weight: 500;
       color: var(--ink-muted);
+      line-height: 1.25;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      min-height: 32px;
+      padding: 0 13px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
     .theme-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 40px;
-      padding: 0 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--ink);
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--ink);
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px clamp(12px, 2vw, 24px) 64px;
+      padding: clamp(18px, 3vw, 28px) clamp(14px, 3vw, 24px) 56px;
     }
 
+    .tab-panel.hidden {
+      display: none;
+    }
+
+    /* Featured Today's Case Hero */
     .hero-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 26px;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 20px;
+      overflow: hidden;
     }
 
-    .eyebrow {
-      font-size: 11.5px;
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--btn-grad);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 3px 10px;
-      border-radius: 999px;
     }
 
     .hero-title {
@@ -185,29 +275,13 @@
       font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.025em;
+      line-height: 1.2;
     }
 
     .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    .hero-desc {
-      margin: 0;
       font-size: 14px;
+      font-weight: 500;
       color: var(--ink-secondary);
-      max-width: 62ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding-top: 4px;
     }
 
     .cta-btn {
@@ -216,104 +290,42 @@
       justify-content: center;
       gap: 8px;
       min-height: 46px;
-      padding: 0 20px;
-      border-radius: var(--radius-sm);
-      background: var(--accent);
+      padding: 0 22px;
+      border-radius: 11px;
+      background: var(--btn-grad);
       color: #ffffff;
       font-size: 14.5px;
       font-weight: 700;
       text-decoration: none;
-      transition: background-color 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .cta-btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-pill {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .filter-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .archive-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-      gap: 12px;
-    }
-
-    .puzzle-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
-    }
-
-    .puzzle-card:hover {
-      border-color: var(--accent);
+      background: var(--btn-grad-hover);
       transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 4px 18px -4px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .cta-btn:active {
+      transform: translateY(0);
     }
 
-    .card-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+    .cta-arrow {
+      transition: transform 0.15s ease;
     }
 
+    .cta-btn:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Status Pills */
     .status-pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2.5px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
@@ -333,6 +345,135 @@
       color: var(--prog-ink);
     }
 
+    /* Case Archive Section */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-secondary);
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .filter-pill {
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+    }
+
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-id-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .num-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 7px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+    }
+
+    .card-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
     .card-meta {
       font-size: 13px;
       color: var(--ink-secondary);
@@ -345,27 +486,96 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--accent);
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
     }
 
-    .rules-strip {
-      margin-top: 28px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+    /* Concise Rules Tab */
+    .rules-card {
       background: var(--surface);
-      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .rules-header {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rules-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .rules-sub {
+      margin: 0;
+      font-size: 13.5px;
       color: var(--ink-secondary);
     }
 
-    .rules-strip strong {
-      color: var(--ink);
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    @media (max-width: 600px) {
+    .rule-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .rule-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .rule-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .rules-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 660px) {
+      .top-bar-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .theme-label {
+        display: none;
+      }
+
       .hero-card {
-        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 18px 20px 21px;
+        gap: 16px;
       }
 
       .hero-title {
@@ -375,6 +585,30 @@
       .cta-btn {
         width: 100%;
       }
+
+      .rules-card {
+        padding: 18px;
+      }
+
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-row {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+      }
+
+      .filter-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-pill {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
     }
   </style>
 </head>
@@ -382,37 +616,85 @@
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand">
-        <div class="brand-mark">Rx</div>
+        <div class="brand-mark" aria-hidden="true">Rx</div>
         <div>
           <h1 class="brand-name">RxDaily</h1>
-          <span class="brand-tagline">10-Minute Canadian Pharmacy DTP Sprints</span>
+          <span class="brand-tagline">10-Minute Daily Mini DTP</span>
         </div>
       </div>
-      <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Toggle dark mode">
-        <span id="themeIcon">🌙</span>
-        <span id="themeLabel">Dark</span>
-      </button>
+      <div class="header-right">
+        <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+          <button id="tabCases" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panelCases">Cases</button>
+          <button id="tabRules" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panelRules">Rules</button>
+        </nav>
+        <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section id="heroSection" class="hero-card" aria-label="Latest Puzzle"></section>
+    <!-- Cases Tab -->
+    <div id="panelCases" class="tab-panel" role="tabpanel" aria-labelledby="tabCases">
+      <section id="heroSection" class="hero-card" aria-label="Latest Case"></section>
 
-    <section aria-labelledby="archiveHeading">
-      <div class="section-header">
-        <h2 class="section-title" id="archiveHeading">Puzzle Archive</h2>
-        <div class="filter-row" id="filterRow"></div>
-      </div>
-      <div class="archive-grid" id="archiveGrid"></div>
-    </section>
+      <section aria-labelledby="archiveHeading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" id="archiveHeading">Case Archive</h2>
+            <span class="section-count" id="archiveCount"></span>
+          </div>
+          <div class="filter-row" id="filterRow"></div>
+        </div>
+        <div class="archive-grid" id="archiveGrid"></div>
+      </section>
+    </div>
 
-    <section class="rules-strip">
-      <strong>How it works:</strong> New puzzle drops daily at <strong>6:00 AM Pacific</strong>. Each case has 5–6 conditions and 1–3 core pharmacotherapy DTPs (max 3). Spot the DTPs, draft concise Canadian 1-line drug recommendations, and tap <strong>Copy for Discord ||Spoiler||</strong> to share with your group. Zero spoilers on site.
-    </section>
+    <!-- Concise Rules Tab -->
+    <div id="panelRules" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabRules">
+      <section class="rules-card" aria-labelledby="rulesHeading">
+        <div class="rules-header">
+          <h2 class="rules-title" id="rulesHeading">How RxDaily Works</h2>
+          <p class="rules-sub">Quick daily Canadian pharmacy clinical cases made to play solo or with friends on Discord.</p>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <div class="rule-head">⏱️ 10-Minute Timer</div>
+            <p class="rule-body">Review the chart and aim to finish within 10 minutes. The timer starts when you click Start and pauses automatically when you copy.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-head">🩺 5–6 Conditions, 1–3 DTPs</div>
+            <p class="rule-body">Every case has 5–6 medical conditions with <strong>1 to 3</strong> active pharmacotherapy problems (max 3). The rest are stable distractors—leave extra slots blank.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-head">💊 Simple DTP + 1-Line Rec</div>
+            <p class="rule-body">State the problem concisely and give one exact Canadian drug recommendation (drug, dose, route, frequency, and duration).</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-head">🍁 Canadian Practice &amp; Chart Clues</div>
+            <p class="rule-body">All labs use unflagged Canadian SI units (CrCl included). Tap conditions to mark <strong>Suspect</strong> or <strong>Stable</strong>, and tap meds or labs to highlight.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-head">💬 Discord Sharing &amp; Zero Spoilers</div>
+            <p class="rule-body">Pick a Confidence Tag and tap <strong>Copy for Discord ||Spoiler||</strong>. No answers appear on the site—answer keys are shared once everyone finishes.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-head">🕕 New Case Every Morning</div>
+            <p class="rule-body">A fresh randomized PY1–PY3 case drops automatically every day at <strong>6:00 AM Pacific</strong>.</p>
+          </div>
+        </div>
+        <div class="rules-footer">
+          <span>Tip: Optional non-spoiler clinical hints are hidden inside each case if you get stuck.</span>
+          <button id="backToCasesBtn" class="cta-btn" type="button" style="min-height: 40px; padding: 0 16px; font-size: 13.5px;">Go to Today's Case →</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
-    const PUZZLES = {{PUZZLES_MANIFEST_JSON}};
+    const CASES = {{PUZZLES_MANIFEST_JSON}};
 
     (function () {
       const THEME_KEY = "rxdaily_theme_v1";
@@ -436,6 +718,16 @@
         } catch (e) {}
       }
 
+      function setActiveTab(tab) {
+        const isRules = tab === "rules";
+        document.getElementById("tabCases").classList.toggle("active", !isRules);
+        document.getElementById("tabCases").setAttribute("aria-selected", String(!isRules));
+        document.getElementById("tabRules").classList.toggle("active", isRules);
+        document.getElementById("tabRules").setAttribute("aria-selected", String(isRules));
+        document.getElementById("panelCases").classList.toggle("hidden", isRules);
+        document.getElementById("panelRules").classList.toggle("hidden", !isRules);
+      }
+
       function formatDisplayDate(iso) {
         const parts = String(iso).split("-").map(Number);
         if (parts.length !== 3) return iso;
@@ -448,39 +740,45 @@
         });
       }
 
-      function getPuzzleProgress(puzzleId) {
+      function getCaseProgress(puzzleId) {
         try {
           const raw = localStorage.getItem("rxdaily_" + puzzleId + "_v1");
-          if (!raw) return { label: "Not Started", cls: "" };
+          if (!raw) return null;
           const s = JSON.parse(raw);
           if (s.copiedAt) return { label: "Completed", cls: "done" };
           if (s.hasStarted) return { label: "In Progress", cls: "progress" };
-          return { label: "Not Started", cls: "" };
+          return null;
         } catch (e) {
-          return { label: "Not Started", cls: "" };
+          return null;
         }
       }
 
       function renderHero() {
         const hero = document.getElementById("heroSection");
-        if (!PUZZLES.length) {
-          hero.innerHTML = "<h2 class=\"hero-title\">No puzzles published yet</h2><p class=\"hero-desc\">Check back at 6:00 AM Pacific for RxDaily #001.</p>";
+        if (!CASES.length) {
+          hero.innerHTML = "<div class=\"hero-left\"><span class=\"hero-kicker\">Coming Soon</span><h2 class=\"hero-title\">No cases published yet</h2><div class=\"hero-meta\">Check back at 6:00 AM Pacific for RxDaily #001.</div></div>";
           return;
         }
-        const latest = PUZZLES[0];
-        const prog = getPuzzleProgress(latest.puzzleId);
+        const latest = CASES[0];
+        const prog = getCaseProgress(latest.puzzleId);
         hero.innerHTML = "";
 
-        const top = document.createElement("div");
-        top.className = "hero-top";
-        const eye = document.createElement("span");
-        eye.className = "eyebrow";
-        eye.textContent = "Today's Featured Puzzle";
-        const pill = document.createElement("span");
-        pill.className = "status-pill " + prog.cls;
-        pill.textContent = prog.label;
-        top.appendChild(eye);
-        top.appendChild(pill);
+        const left = document.createElement("div");
+        left.className = "hero-left";
+
+        const kickerRow = document.createElement("div");
+        kickerRow.className = "hero-kicker-row";
+        const kicker = document.createElement("span");
+        kicker.className = "hero-kicker";
+        kicker.textContent = "Today's Case";
+        kickerRow.appendChild(kicker);
+
+        if (prog) {
+          const pill = document.createElement("span");
+          pill.className = "status-pill " + prog.cls;
+          pill.textContent = prog.label;
+          kickerRow.appendChild(pill);
+        }
 
         const title = document.createElement("h2");
         title.className = "hero-title";
@@ -490,28 +788,31 @@
         meta.className = "hero-meta";
         meta.textContent = latest.setting + " • " + formatDisplayDate(latest.date);
 
-        const desc = document.createElement("p");
-        desc.className = "hero-desc";
-        desc.textContent = "10-minute clinical sprint • Canadian SI labs with CrCl • Zero spoilers • 1-tap Discord spoiler copy.";
+        left.appendChild(kickerRow);
+        left.appendChild(title);
+        left.appendChild(meta);
 
-        const actions = document.createElement("div");
-        actions.className = "hero-actions";
         const cta = document.createElement("a");
         cta.className = "cta-btn";
         cta.href = latest.path;
-        cta.textContent = prog.label === "In Progress" ? ("Resume " + latest.title) : ("Open " + latest.title);
-        actions.appendChild(cta);
+        const label = prog && prog.cls === "progress"
+          ? ("Resume " + latest.title)
+          : ("Open " + latest.title);
+        cta.innerHTML = "<span>" + label + "</span><span class=\"cta-arrow\" aria-hidden=\"true\">→</span>";
 
-        hero.appendChild(top);
-        hero.appendChild(title);
-        hero.appendChild(meta);
-        hero.appendChild(desc);
-        hero.appendChild(actions);
+        hero.appendChild(left);
+        hero.appendChild(cta);
       }
 
       function renderFilters() {
         const row = document.getElementById("filterRow");
-        const settings = ["All", ...Array.from(new Set(PUZZLES.map((p) => p.setting)))];
+        const unique = Array.from(new Set(CASES.map((c) => c.setting)));
+        if (unique.length < 2) {
+          row.style.display = "none";
+          return;
+        }
+        row.style.display = "flex";
+        const settings = ["All", ...unique];
         row.innerHTML = "";
         settings.forEach((s) => {
           const btn = document.createElement("button");
@@ -530,34 +831,47 @@
       function renderArchive() {
         const grid = document.getElementById("archiveGrid");
         const list = activeSetting === "All"
-          ? PUZZLES
-          : PUZZLES.filter((p) => p.setting === activeSetting);
+          ? CASES
+          : CASES.filter((c) => c.setting === activeSetting);
 
+        document.getElementById("archiveCount").textContent = String(list.length);
         grid.innerHTML = "";
-        list.forEach((p) => {
-          const prog = getPuzzleProgress(p.puzzleId);
+
+        list.forEach((c) => {
+          const prog = getCaseProgress(c.puzzleId);
           const a = document.createElement("a");
-          a.className = "puzzle-card";
-          a.href = p.path;
+          a.className = "case-card";
+          a.href = c.path;
 
           const top = document.createElement("div");
           top.className = "card-top";
+
+          const idGroup = document.createElement("div");
+          idGroup.className = "card-id-group";
+          const num = document.createElement("span");
+          num.className = "num-badge";
+          num.textContent = "#" + c.puzzleId;
           const name = document.createElement("span");
           name.className = "card-name";
-          name.textContent = p.title;
-          const badge = document.createElement("span");
-          badge.className = "status-pill " + prog.cls;
-          badge.textContent = prog.label;
-          top.appendChild(name);
-          top.appendChild(badge);
+          name.textContent = c.title;
+          idGroup.appendChild(num);
+          idGroup.appendChild(name);
+          top.appendChild(idGroup);
+
+          if (prog) {
+            const badge = document.createElement("span");
+            badge.className = "status-pill " + prog.cls;
+            badge.textContent = prog.label;
+            top.appendChild(badge);
+          }
 
           const meta = document.createElement("div");
           meta.className = "card-meta";
-          meta.textContent = p.setting + " • " + formatDisplayDate(p.date);
+          meta.textContent = c.setting + " • " + formatDisplayDate(c.date);
 
           const footer = document.createElement("div");
           footer.className = "card-footer";
-          footer.innerHTML = "<span>Open Puzzle</span><span>→</span>";
+          footer.innerHTML = "<span>Open Case</span><span>→</span>";
 
           a.appendChild(top);
           a.appendChild(meta);
@@ -566,6 +880,9 @@
         });
       }
 
+      document.getElementById("tabCases").addEventListener("click", () => setActiveTab("cases"));
+      document.getElementById("tabRules").addEventListener("click", () => setActiveTab("rules"));
+      document.getElementById("backToCasesBtn").addEventListener("click", () => setActiveTab("cases"));
       document.getElementById("themeToggleBtn").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme");
         applyTheme(cur === "dark" ? "light" : "dark");
