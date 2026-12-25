@@ -66,7 +66,7 @@ function main() {
   const medLines = c.medications.map((m, i) => `${i + 1}. ${m.name} — ${m.sig} [${m.status}]`);
   const hintLines = c.hints.map((h) => `- ${h.label}: ||${h.text}||`);
 
-  const puzzleUrl = `${BASE_URL}/rxdaily-${puzzleId}/`;
+  const puzzleUrl = `${BASE_URL}/puzzles/rxdaily-${puzzleId}/`;
   const answerKeyUrl = `${BASE_URL}/answer-keys/reveal-${puzzleId}/`;
 
   const morningDrop = [

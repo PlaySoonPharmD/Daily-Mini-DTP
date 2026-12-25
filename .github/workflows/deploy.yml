@@ -24,17 +24,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Stage public static site
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build and validate static site
         run: |
-          mkdir -p _site
-          cp index.html puzzles.json _site/
-          touch _site/.nojekyll
-          for dir in rxdaily-*; do
-            [ -d "$dir" ] && cp -r "$dir" _site/
-          done
-          if [ -d answer-keys ]; then
-            cp -r answer-keys _site/
-          fi
+          node scripts/build.mjs
+          node scripts/validate.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -10,7 +10,13 @@ const CASES_DIR = path.join(ROOT, "data", "cases");
 const KEYS_DIR = path.join(ROOT, "data", "keys");
 const TEMPLATES_DIR = path.join(ROOT, "templates");
 const ANSWER_KEY_MD_DIR = path.join(ROOT, "Answer Key");
-const ANSWER_KEY_WEB_DIR = path.join(ROOT, "answer-keys");
+
+const SITE_DIR = path.join(ROOT, "_site");
+const SITE_PUZZLES_DIR = path.join(SITE_DIR, "puzzles");
+const SITE_KEYS_DIR = path.join(SITE_DIR, "answer-keys");
+
+// Preserve legacy root paths shared before moving puzzles under /puzzles/
+const LEGACY_REDIRECT_IDS = new Set(["001", "002"]);
 
 function safeJsonForScript(obj) {
   return JSON.stringify(obj)
@@ -48,6 +54,25 @@ function formatDiscordAnswerKey(meta, privateAnswerKey) {
   ].join("\n");
 }
 
+function buildRedirectHtml(targetRelUrl, title) {
+  const safeTarget = escapeHtml(targetRelUrl);
+  const safeTitle = escapeHtml(title);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=${safeTarget}">
+  <link rel="canonical" href="${safeTarget}">
+  <title>Redirecting to ${safeTitle}</title>
+</head>
+<body>
+  <p>Redirecting to <a href="${safeTarget}">${safeTitle}</a>…</p>
+  <script>location.replace(${JSON.stringify(targetRelUrl)});</script>
+</body>
+</html>
+`;
+}
+
 function build() {
   const puzzleTpl = fs.readFileSync(path.join(TEMPLATES_DIR, "puzzle.html"), "utf8");
   const hubTpl = fs.readFileSync(path.join(TEMPLATES_DIR, "hub.html"), "utf8");
@@ -57,13 +82,18 @@ function build() {
     throw new Error(`Cases directory not found: ${CASES_DIR}`);
   }
 
+  // Clean _site output directory on every build
+  fs.rmSync(SITE_DIR, { recursive: true, force: true });
+  fs.mkdirSync(SITE_PUZZLES_DIR, { recursive: true });
+  fs.mkdirSync(SITE_KEYS_DIR, { recursive: true });
+  fs.mkdirSync(ANSWER_KEY_MD_DIR, { recursive: true });
+  fs.writeFileSync(path.join(SITE_DIR, ".nojekyll"), "", "utf8");
+
   const caseFiles = fs.readdirSync(CASES_DIR)
     .filter((f) => f.endsWith(".json"))
     .sort((a, b) => Number(path.basename(a, ".json")) - Number(path.basename(b, ".json")));
 
   const manifest = [];
-  fs.mkdirSync(ANSWER_KEY_MD_DIR, { recursive: true });
-  fs.mkdirSync(ANSWER_KEY_WEB_DIR, { recursive: true });
 
   for (const file of caseFiles) {
     const raw = JSON.parse(fs.readFileSync(path.join(CASES_DIR, file), "utf8"));
@@ -79,7 +109,7 @@ function build() {
       publicCase: raw.publicCase
     };
 
-    const puzzleDir = path.join(ROOT, slug);
+    const puzzleDir = path.join(SITE_PUZZLES_DIR, slug);
     fs.mkdirSync(puzzleDir, { recursive: true });
 
     const pageTitle = `${raw.title} • ${raw.setting}`;
@@ -92,13 +122,23 @@ function build() {
 
     fs.writeFileSync(path.join(puzzleDir, "index.html"), puzzleHtml, "utf8");
 
+    if (LEGACY_REDIRECT_IDS.has(puzzleId)) {
+      const legacyDir = path.join(SITE_DIR, slug);
+      fs.mkdirSync(legacyDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(legacyDir, "index.html"),
+        buildRedirectHtml(`../puzzles/${slug}/`, raw.title),
+        "utf8"
+      );
+    }
+
     manifest.push({
       puzzleId,
       slug,
       title: raw.title,
       date: raw.date,
       setting: raw.setting,
-      path: `./${slug}/`
+      path: `./puzzles/${slug}/`
     });
 
     // Build Answer Key outputs if key file exists
@@ -107,12 +147,12 @@ function build() {
       const keyData = JSON.parse(fs.readFileSync(keyPath, "utf8"));
       const discordKeyMd = formatDiscordAnswerKey(publicPayload, keyData.privateAnswerKey);
 
-      // 1. Markdown file in "Answer Key/Reveal #XXX.md"
+      // 1. Tracked Markdown file in "Answer Key/Reveal #XXX.md"
       const mdPath = path.join(ANSWER_KEY_MD_DIR, `Reveal #${puzzleId}.md`);
       fs.writeFileSync(mdPath, discordKeyMd + "\n", "utf8");
 
-      // 2. Unlisted mobile-friendly web page in "answer-keys/reveal-XXX/index.html"
-      const webKeyDir = path.join(ANSWER_KEY_WEB_DIR, `reveal-${puzzleId}`);
+      // 2. Unlisted mobile-friendly web page in "_site/answer-keys/reveal-XXX/index.html"
+      const webKeyDir = path.join(SITE_KEYS_DIR, `reveal-${puzzleId}`);
       fs.mkdirSync(webKeyDir, { recursive: true });
 
       const keyPayload = {
@@ -137,19 +177,17 @@ function build() {
   // Sort manifest newest-first for Hub display
   manifest.sort((a, b) => Number(b.puzzleId) - Number(a.puzzleId));
 
-  fs.writeFileSync(
-    path.join(ROOT, "puzzles.json"),
-    JSON.stringify(manifest, null, 2) + "\n",
-    "utf8"
-  );
+  const manifestJson = JSON.stringify(manifest, null, 2) + "\n";
+  fs.writeFileSync(path.join(ROOT, "puzzles.json"), manifestJson, "utf8");
+  fs.writeFileSync(path.join(SITE_DIR, "puzzles.json"), manifestJson, "utf8");
 
   const hubHtml = hubTpl.replace(
     "{{PUZZLES_MANIFEST_JSON}}",
     safeJsonForScript(manifest)
   );
-  fs.writeFileSync(path.join(ROOT, "index.html"), hubHtml, "utf8");
+  fs.writeFileSync(path.join(SITE_DIR, "index.html"), hubHtml, "utf8");
 
-  console.log(`Built ${manifest.length} puzzle(s), Hub index.html, and Answer Keys.`);
+  console.log(`Built ${manifest.length} puzzle(s) into _site/ (puzzles/rxdaily-XXX, Hub, Answer Keys) and updated Answer Key/*.md + puzzles.json.`);
 }
 
 build();

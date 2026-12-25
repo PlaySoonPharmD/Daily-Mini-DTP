@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
+const SITE_DIR = path.join(ROOT, "_site");
 
 const errors = [];
 const warnings = [];
@@ -32,8 +33,8 @@ function checkNoExternalDeps(filePath, html) {
 function validateCaseAndKey(puzzleId) {
   const casePath = path.join(ROOT, "data", "cases", `${puzzleId}.json`);
   const keyPath = path.join(ROOT, "data", "keys", `${puzzleId}.json`);
-  const puzzleHtmlPath = path.join(ROOT, `rxdaily-${puzzleId}`, "index.html");
-  const keyWebPath = path.join(ROOT, "answer-keys", `reveal-${puzzleId}`, "index.html");
+  const puzzleHtmlPath = path.join(SITE_DIR, "puzzles", `rxdaily-${puzzleId}`, "index.html");
+  const keyWebPath = path.join(SITE_DIR, "answer-keys", `reveal-${puzzleId}`, "index.html");
   const keyMdPath = path.join(ROOT, "Answer Key", `Reveal #${puzzleId}.md`);
 
   const caseData = JSON.parse(fs.readFileSync(casePath, "utf8"));
@@ -86,18 +87,18 @@ function validateCaseAndKey(puzzleId) {
     fail(`Case ${puzzleId}: US units (mg/dL or mEq/L) found in publicCase`);
   }
 
-  // Check generated puzzle HTML
+  // Check generated puzzle HTML inside _site/
   if (!fs.existsSync(puzzleHtmlPath)) {
     fail(`Case ${puzzleId}: missing rendered file ${puzzleHtmlPath}`);
   } else {
     const html = fs.readFileSync(puzzleHtmlPath, "utf8");
-    checkNoExternalDeps(`rxdaily-${puzzleId}/index.html`, html);
+    checkNoExternalDeps(`_site/puzzles/rxdaily-${puzzleId}/index.html`, html);
 
     if (/privateAnswerKey|dtpCount|answer-keys\/|Reveal #/i.test(html)) {
-      fail(`rxdaily-${puzzleId}/index.html: contains forbidden answer-key reference`);
+      fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: contains forbidden answer-key reference`);
     }
     if (/\bNESA\b/.test(html)) {
-      fail(`rxdaily-${puzzleId}/index.html: must not contain NESA labels`);
+      fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: must not contain NESA labels`);
     }
   }
 
@@ -130,11 +131,11 @@ function validateCaseAndKey(puzzleId) {
     if (fs.existsSync(puzzleHtmlPath)) {
       const html = fs.readFileSync(puzzleHtmlPath, "utf8");
       if (rec.length >= 16 && html.includes(rec)) {
-        fail(`rxdaily-${puzzleId}/index.html: SPOILER LEAK — recommendation found in puzzle HTML!`);
+        fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: SPOILER LEAK — recommendation found in puzzle HTML!`);
       }
       const rat = String(d.rationale || "");
       if (rat.length >= 20 && html.includes(rat)) {
-        fail(`rxdaily-${puzzleId}/index.html: SPOILER LEAK — rationale found in puzzle HTML!`);
+        fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: SPOILER LEAK — rationale found in puzzle HTML!`);
       }
     }
   }
@@ -144,33 +145,41 @@ function validateCaseAndKey(puzzleId) {
     fail(`Key ${puzzleId}: missing Markdown file Answer Key/Reveal #${puzzleId}.md`);
   }
   if (!fs.existsSync(keyWebPath)) {
-    fail(`Key ${puzzleId}: missing web page answer-keys/reveal-${puzzleId}/index.html`);
+    fail(`Key ${puzzleId}: missing web page _site/answer-keys/reveal-${puzzleId}/index.html`);
   } else {
-    checkNoExternalDeps(`answer-keys/reveal-${puzzleId}/index.html`, fs.readFileSync(keyWebPath, "utf8"));
+    checkNoExternalDeps(`_site/answer-keys/reveal-${puzzleId}/index.html`, fs.readFileSync(keyWebPath, "utf8"));
   }
 }
 
 function validateHubAndManifest() {
-  const hubPath = path.join(ROOT, "index.html");
-  const manifestPath = path.join(ROOT, "puzzles.json");
+  const hubPath = path.join(SITE_DIR, "index.html");
+  const rootManifestPath = path.join(ROOT, "puzzles.json");
+  const siteManifestPath = path.join(SITE_DIR, "puzzles.json");
 
   if (!fs.existsSync(hubPath)) {
-    fail("Missing root index.html");
+    fail("Missing _site/index.html");
   } else {
     const hubHtml = fs.readFileSync(hubPath, "utf8");
-    checkNoExternalDeps("index.html", hubHtml);
+    checkNoExternalDeps("_site/index.html", hubHtml);
     if (/answer-keys\/|privateAnswerKey|dtpCount/i.test(hubHtml)) {
-      fail("index.html: must not link to answer-keys or expose dtpCount");
+      fail("_site/index.html: must not link to answer-keys or expose dtpCount");
     }
   }
 
-  if (!fs.existsSync(manifestPath)) {
-    fail("Missing puzzles.json");
-  } else {
-    const mStr = fs.readFileSync(manifestPath, "utf8");
-    if (/answer-keys\/|privateAnswerKey|dtpCount/i.test(mStr)) {
-      fail("puzzles.json: must not contain answer key fields or dtpCount");
+  for (const [label, p] of [["puzzles.json", rootManifestPath], ["_site/puzzles.json", siteManifestPath]]) {
+    if (!fs.existsSync(p)) {
+      fail(`Missing ${label}`);
+    } else {
+      const mStr = fs.readFileSync(p, "utf8");
+      if (/answer-keys\/|privateAnswerKey|dtpCount/i.test(mStr)) {
+        fail(`${label}: must not contain answer key fields or dtpCount`);
+      }
     }
+  }
+
+  // Ensure data/keys is never copied into _site/
+  if (fs.existsSync(path.join(SITE_DIR, "data"))) {
+    fail("_site/data must NOT exist (keep private data out of published Pages bundle)");
   }
 }
 
@@ -198,7 +207,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`Validation PASSED for ${files.length} puzzle(s): zero spoilers, Canadian SI/CrCl verified, ISMP Canada compliant, offline-ready.`);
+  console.log(`Validation PASSED for ${files.length} puzzle(s): zero spoilers, Canadian SI/CrCl verified, ISMP Canada compliant, _site/ ready.`);
 }
 
 main();
