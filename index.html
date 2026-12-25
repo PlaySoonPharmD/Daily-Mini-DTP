@@ -82,9 +82,10 @@
     }
 
     .top-bar-inner {
-      max-width: 960px;
+      max-width: 1120px;
+      width: 100%;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 12px clamp(12px, 2vw, 24px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -141,9 +142,10 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1120px;
+      width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 20px clamp(12px, 2vw, 24px) 64px;
     }
 
     .hero-card {
@@ -270,7 +272,7 @@
 
     .archive-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
       gap: 12px;
     }
 
