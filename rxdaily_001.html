@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RxDaily #001 — Pharmacy DTP Puzzle</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --bg-card: #162033;
+      --bg-subtle: #1e293b;
+      --border: #26354d;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-border: rgba(20, 184, 166, 0.4);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.45);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --red-border: rgba(244, 63, 94, 0.4);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.1);
+      --accent-border: rgba(13, 148, 136, 0.35);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-border: rgba(217, 119, 6, 0.4);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.1);
+      --red-border: rgba(225, 29, 72, 0.35);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.1);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Sticky EMR Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 750;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 8px 4px 12px;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 48px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .timer-display.warn { color: var(--amber); }
+    .timer-display.danger { color: var(--red); }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn.mini {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-card);
+    }
+
+    .icon-btn.primary {
+      background: var(--accent);
+      color: #042f2e;
+      border-color: var(--accent);
+    }
+
+    .icon-btn.primary:hover {
+      filter: brightness(1.08);
+      color: #042f2e;
+    }
+
+    .pace-bar-wrap {
+      height: 3px;
+      width: 100%;
+      background: var(--bg-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pace-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      transition: width 0.5s linear, background 0.3s ease;
+    }
+
+    .pace-bar-fill.warn { background: var(--amber); }
+    .pace-bar-fill.danger { background: var(--red); }
+
+    .pace-marker {
+      position: absolute;
+      left: 70%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--text-dim);
+      opacity: 0.7;
+    }
+
+    /* Main Grid */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 14px 12px 48px;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* Patient Banner */
+    .patient-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .patient-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .patient-name {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .patient-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .allergy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .cc-box {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+    }
+
+    .cc-box strong { color: var(--accent); }
+
+    /* Chart Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .tab-panel { display: none; padding: 16px; }
+    .tab-panel.active { display: block; }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+
+    .section-label:first-child { margin-top: 0; }
+
+    .prose {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Vitals Grid */
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .vital-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .vital-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-weight: 650;
+    }
+
+    .vital-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .vital-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Tap-to-Flag PMHx */
+    .clue-tip {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pmhx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pmhx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .pmhx-item:hover { border-color: var(--border-strong); }
+
+    .pmhx-item.suspect {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .pmhx-item.stable {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+
+    .pmhx-item.stable .pmhx-name {
+      text-decoration: line-through;
+    }
+
+    .pmhx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pmhx-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .pmhx-item.suspect .pmhx-dot { background: var(--amber); }
+    .pmhx-item.stable .pmhx-dot { background: var(--green); }
+
+    .pmhx-name { font-size: 14px; font-weight: 600; }
+    .pmhx-dur { font-size: 12px; color: var(--text-muted); }
+
+    .flag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--bg-card);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    .pmhx-item.suspect .flag-pill {
+      background: var(--amber);
+      color: #1c1917;
+      border-color: var(--amber);
+    }
+
+    .pmhx-item.stable .flag-pill {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* Medications */
+    .med-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .med-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      transition: all 0.15s ease;
+    }
+
+    .med-item.flagged {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .med-name { font-size: 14px; font-weight: 700; }
+    .med-sig { font-size: 13px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 2px; }
+
+    .med-tag {
+      font-size: 11px;
+      font-weight: 650;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .med-tag.new-rx {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .med-tag.self {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    /* Lab Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 9px 11px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    td:first-child {
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:hover { background: var(--bg-subtle); }
+    tbody tr.flagged { background: var(--amber-soft); }
+
+    .ua-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* Right Column: Workspace */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Hints */
+    .hints-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .hint-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .hint-trigger:hover { color: var(--accent); }
+
+    .hint-content {
+      display: none;
+      padding: 0 13px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      line-height: 1.5;
+    }
+
+    .hint-box.revealed .hint-content { display: block; }
+    .hint-box.revealed .hint-status { color: var(--amber); }
+
+    .hint-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* Scratchpad */
+    .dtp-slot {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .dtp-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .priority-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 7px;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-field:last-child { margin-bottom: 0; }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+      color: #042f2e;
+      border: none;
+      grid-column: 1 / -1;
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .btn.primary:hover { filter: brightness(1.08); color: #042f2e; }
+
+    /* Modal / Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title { font-size: 15px; font-weight: 750; }
+
+    .close-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body { padding: 16px; }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-results {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .calc-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .calc-tile.highlight {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .calc-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Share Modal */
+    .score-pills {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      flex: 1;
+      min-width: 70px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .score-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .share-preview-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .share-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">Rx</div>
+        <div>
+          <div class="brand-title">
+            RxDaily #001
+            <span class="badge">Community Pharmacy</span>
+          </div>
+          <div class="brand-sub">Dec 25, 2026 &bull; 7&ndash;10 Min DTP Sprint &bull; Max 3 Core DTPs</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="timer-pill" title="10-minute sprint timer (7-min pace marker)">
+          <span class="timer-display" id="timerDisplay">10:00</span>
+          <button class="icon-btn mini" id="timerToggleBtn" type="button">Start</button>
+          <button class="icon-btn mini" id="timerResetBtn" type="button">Reset</button>
+        </div>
+        <button class="icon-btn" id="openCalcBtn" type="button">CrCl Calc</button>
+        <button class="icon-btn" id="themeToggleBtn" type="button">Light</button>
+        <button class="icon-btn" id="openResetModalBtn" type="button" title="Reset puzzle progress">Clear</button>
+      </div>
+    </div>
+    <div class="pace-bar-wrap" title="7-minute pace marker at 70%">
+      <div class="pace-bar-fill" id="paceBarFill"></div>
+      <div class="pace-marker"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Mini-EMR Chart -->
+    <section>
+      <div class="patient-banner">
+        <div class="patient-top">
+          <div>
+            <div class="patient-name">M.K. (she/her) &bull; 74 yo Female</div>
+            <div class="patient-meta">Victoria, BC &bull; 56 kg &bull; 158 cm &bull; Community Pharmacy Counter</div>
+          </div>
+          <div class="allergy-pill">Allergy: TMP-SMX (hives, lip swelling &mdash; 3 yr ago)</div>
+        </div>
+        <div class="cc-box">
+          <strong>CC:</strong> Burning with urination &times; 2 days; dropping off new urgent care prescription and picking up regular refills.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="overview" type="button">HPI &amp; Vitals</button>
+          <button class="tab-btn" data-tab="pmhx" type="button">PMHx (6)</button>
+          <button class="tab-btn" data-tab="meds" type="button">Meds (6)</button>
+          <button class="tab-btn" data-tab="labs" type="button">SI Labs</button>
+        </div>
+
+        <!-- Tab 1: Overview -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="section-label">History of Present Illness</div>
+          <p class="prose">
+            M.K. developed dysuria, urinary frequency, and suprapubic discomfort 2 days ago. She denies fever, chills, flank pain, nausea, or vomiting. At an urgent care clinic this morning, a urine dipstick was positive for leukocyte esterase and nitrites, and she received a new prescription for nitrofurantoin. At the counter, she mentions her right knee has been aching more this past week and asks if she can keep taking naproxen from an old bottle at home that she restarted 2 weeks ago; it helps her knee, though she has noticed mild indigestion. She reports good adherence to all regular medications, home BP averages 126/74 mmHg, and she has no fatigue, dyspnea, bleeding, or bruising.
+          </p>
+
+          <div class="section-label">Vitals &amp; Physical Exam (Today)</div>
+          <div class="vitals-grid">
+            <div class="vital-tile">
+              <div class="vital-label">Blood Pressure</div>
+              <div class="vital-val">128/76</div>
+              <div class="vital-note">mmHg (home 126/74)</div>
+            </div>
+            <div class="vital-tile">
+              <div class="vital-label">Heart Rate</div>
+              <div class="vital-val">72 bpm</div>
+              <div class="vital-note">Irregularly irregular</div>
+            </div>
+            <div class="vital-tile">
+              <div class="vital-label">Temp</div>
+              <div class="vital-val">36.7 &deg;C</div>
+              <div class="vital-note">Oral, afebrile</div>
+            </div>
+            <div class="vital-tile">
+              <div class="vital-label">RR / SpO2</div>
+              <div class="vital-val">16 / 98%</div>
+              <div class="vital-note">Room air</div>
+            </div>
+          </div>
+
+          <div class="section-label">Pertinent Exam</div>
+          <p class="prose">
+            Alert, oriented, no acute distress. No CVA tenderness; mild suprapubic tenderness. Lungs clear bilaterally; no peripheral edema.
+          </p>
+        </div>
+
+        <!-- Tab 2: PMHx -->
+        <div class="tab-panel" id="tab-pmhx">
+          <div class="clue-tip">
+            <span>Tap any condition to flag: <strong>Neutral &rarr; Suspect &rarr; Stable</strong></span>
+            <span id="pmhxSummary" class="badge">0 Suspect &bull; 0 Stable</span>
+          </div>
+          <div class="pmhx-list" id="pmhxList"></div>
+        </div>
+
+        <!-- Tab 3: Meds -->
+        <div class="tab-panel" id="tab-meds">
+          <div class="clue-tip">
+            <span>Tap any medication to highlight while reviewing (indications intentionally omitted).</span>
+          </div>
+          <div class="med-list" id="medList"></div>
+        </div>
+
+        <!-- Tab 4: Labs -->
+        <div class="tab-panel" id="tab-labs">
+          <div class="clue-tip">
+            <span>Canadian SI units (unflagged). Tap any row to highlight.</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Today</th>
+                  <th>4 Mo Ago</th>
+                  <th>Ref Range</th>
+                </tr>
+              </thead>
+              <tbody id="labTableBody"></tbody>
+            </table>
+          </div>
+          <div class="ua-box">
+            <strong>Urine Dipstick (Today):</strong> Leukocyte esterase (+), Nitrites (+), Blood (trace), Glucose (&minus;), Ketones (&minus;).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Hints & Workspace -->
+    <aside class="stack">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Clinical Hints (No Spoilers)</div>
+          <span class="badge" id="hintCounterBadge">0 / 3 Used</span>
+        </div>
+        <div class="card-body">
+          <div class="hints-grid" id="hintsContainer"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Your DTP Scratchpad</div>
+          <span class="badge">Core Pharmacotherapy Only</span>
+        </div>
+        <div class="card-body">
+          <div class="dtp-slot">
+            <div class="dtp-slot-head">
+              <span class="priority-tag">Priority #1 (Highest)</span>
+            </div>
+            <input class="input-field" id="dtp1" type="text" placeholder="Simple DTP (problem + NESA category)..." />
+            <input class="input-field" id="rec1" type="text" placeholder="1-line drug recommendation (drug, dose, route, freq, duration)..." />
+          </div>
+
+          <div class="dtp-slot">
+            <div class="dtp-slot-head">
+              <span class="priority-tag">Priority #2</span>
+            </div>
+            <input class="input-field" id="dtp2" type="text" placeholder="Simple DTP (problem + NESA category)..." />
+            <input class="input-field" id="rec2" type="text" placeholder="1-line drug recommendation..." />
+          </div>
+
+          <div class="dtp-slot">
+            <div class="dtp-slot-head">
+              <span class="priority-tag">Priority #3</span>
+            </div>
+            <input class="input-field" id="dtp3" type="text" placeholder="Simple DTP (problem + NESA category)..." />
+            <input class="input-field" id="rec3" type="text" placeholder="1-line drug recommendation..." />
+          </div>
+
+          <div class="action-row">
+            <button class="btn primary" id="openShareBtn" type="button">Finish &amp; Share Result Card (PNG)</button>
+            <button class="btn" id="copySpoilerBtn" type="button">Copy for Discord ||Spoiler||</button>
+            <button class="btn" id="copyPlainBtn" type="button">Copy Plain Text</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- CrCl & IBW Calculator Modal -->
+  <div class="backdrop" id="calcModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">CrCl (Cockcroft-Gault) &amp; IBW Calculator</div>
+        <button class="close-btn" data-close="calcModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 12.5px; color: var(--text-muted);">Canadian SI units (&micro;mol/L)</span>
+          <button class="icon-btn mini" id="loadPatientCalcBtn" type="button" style="background: var(--accent-soft); color: var(--accent);">Load M.K.'s Values</button>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <label class="calc-label" for="calcAge">Age (years)</label>
+            <input class="input-field" id="calcAge" type="number" min="18" max="120" value="74" />
+          </div>
+          <div>
+            <label class="calc-label" for="calcSex">Sex</label>
+            <select class="input-field" id="calcSex">
+              <option value="F" selected>Female (&times; 1.04)</option>
+              <option value="M">Male (&times; 1.23)</option>
+            </select>
+          </div>
+          <div>
+            <label class="calc-label" for="calcWeight">Actual Weight (kg)</label>
+            <input class="input-field" id="calcWeight" type="number" step="0.1" min="20" max="300" value="56" />
+          </div>
+          <div>
+            <label class="calc-label" for="calcHeight">Height (cm)</label>
+            <input class="input-field" id="calcHeight" type="number" step="0.5" min="100" max="230" value="158" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="calc-label" for="calcScr">Serum Creatinine (&micro;mol/L)</label>
+            <input class="input-field" id="calcScr" type="number" step="1" min="10" max="2000" value="168" />
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="calc-tile highlight">
+            <div class="vital-label">CrCl (Actual BW)</div>
+            <div class="calc-val" id="resCrclActual">--</div>
+            <div class="vital-note">mL/min</div>
+          </div>
+          <div class="calc-tile">
+            <div class="vital-label">CrCl (IBW)</div>
+            <div class="calc-val" id="resCrclIbw">--</div>
+            <div class="vital-note">mL/min</div>
+          </div>
+          <div class="calc-tile">
+            <div class="vital-label">Ideal Body Weight</div>
+            <div class="calc-val" id="resIbw">--</div>
+            <div class="vital-note">kg (Devine)</div>
+          </div>
+          <div class="calc-tile">
+            <div class="vital-label">BMI</div>
+            <div class="calc-val" id="resBmi">--</div>
+            <div class="vital-note">kg/m&sup2;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Result Card (PNG) Modal -->
+  <div class="backdrop" id="shareModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Share RxDaily #001 Card (PNG)</div>
+        <button class="close-btn" data-close="shareModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="calc-label">Optional Self-Score (Option A &mdash; add after checking answers):</div>
+        <div class="score-pills" id="scorePills">
+          <button class="score-pill active" data-score="" type="button">Completed</button>
+          <button class="score-pill" data-score="1/3" type="button">1 / 3</button>
+          <button class="score-pill" data-score="2/3" type="button">2 / 3</button>
+          <button class="score-pill" data-score="3/3" type="button">3 / 3</button>
+        </div>
+
+        <canvas id="shareCanvas" width="1080" height="1220" style="display:none;"></canvas>
+        <img id="sharePreviewImg" class="share-preview-img" alt="RxDaily #001 Shareable Result Card" />
+
+        <div class="action-row">
+          <button class="btn primary" id="nativeShareBtn" type="button">Share PNG (iPhone / Discord)</button>
+          <button class="btn" id="downloadPngBtn" type="button" style="grid-column: 1 / -1;">Download PNG Image</button>
+        </div>
+        <div class="share-note" id="shareFallbackNote">
+          Spoiler-free card. On iPhone, tapping Share opens the native iOS Share Sheet &mdash; or press &amp; hold the image above to save or copy directly to Discord.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="backdrop" id="resetModal">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-head">
+        <div class="modal-title">Reset Puzzle Progress?</div>
+        <button class="close-btn" data-close="resetModal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="prose" style="margin-bottom: 14px; font-size: 13.5px;">
+          This clears your timer, condition flags, revealed hints, and scratchpad notes for RxDaily #001.
+        </p>
+        <div class="action-row">
+          <button class="btn" data-close="resetModal" type="button">Cancel</button>
+          <button class="btn" id="confirmResetBtn" type="button" style="background: var(--red-soft); color: var(--red); border-color: var(--red-border);">Reset All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'rxdaily_001_state_v1';
+      const TOTAL_SECONDS = 600;
+
+      const PMHX_DATA = [
+        { id: 'c1', name: 'Uncomplicated Urinary Tract Infection', dur: 'x 2 days' },
+        { id: 'c2', name: 'Chronic Kidney Disease', dur: 'x 5 years' },
+        { id: 'c3', name: 'Osteoarthritis (Right Knee)', dur: 'x 6 years' },
+        { id: 'c4', name: 'Non-Valvular Atrial Fibrillation', dur: 'x 4 years' },
+        { id: 'c5', name: 'Hypertension', dur: 'x 10 years' },
+        { id: 'c6', name: 'Hypothyroidism', dur: 'x 12 years' }
+      ];
+
+      const MEDS_DATA = [
+        { id: 'm1', name: 'Nitrofurantoin macrocrystals (MacroBID)', sig: '100 mg PO BID x 5 days', tag: 'New Rx Today', tagClass: 'new-rx' },
+        { id: 'm2', name: 'Apixaban', sig: '5 mg PO BID', tag: 'PTA x 4 yrs', tagClass: '' },
+        { id: 'm3', name: 'Ramipril', sig: '5 mg PO daily', tag: 'PTA x 10 yrs', tagClass: '' },
+        { id: 'm4', name: 'Bisoprolol', sig: '2.5 mg PO daily', tag: 'PTA x 4 yrs', tagClass: '' },
+        { id: 'm5', name: 'Levothyroxine', sig: '75 mcg PO daily', tag: 'PTA x 12 yrs', tagClass: '' },
+        { id: 'm6', name: 'Naproxen', sig: '500 mg PO BID', tag: 'Old Bottle x 2 wks', tagClass: 'self' }
+      ];
+
+      const LABS_DATA = [
+        { id: 'l1', name: 'Sodium (Na+)', today: '139 mmol/L', prev: '140 mmol/L', ref: '135-145' },
+        { id: 'l2', name: 'Potassium (K+)', today: '4.8 mmol/L', prev: '4.5 mmol/L', ref: '3.5-5.0' },
+        { id: 'l3', name: 'Serum Creatinine', today: '168 umol/L', prev: '142 umol/L', ref: '45-90' },
+        { id: 'l4', name: 'eGFR', today: '26 mL/min/1.73m2', prev: '32 mL/min/1.73m2', ref: '>= 60' },
+        { id: 'l5', name: 'Hemoglobin', today: '124 g/L', prev: '126 g/L', ref: '120-160' },
+        { id: 'l6', name: 'Platelets', today: '235 x 10^9/L', prev: '242 x 10^9/L', ref: '150-400' },
+        { id: 'l7', name: 'TSH', today: '2.1 mIU/L', prev: '2.3 mIU/L', ref: '0.4-4.0' }
+      ];
+
+      const HINTS_DATA = [
+        {
+          id: 'h1',
+          title: 'Rule-Out Hint (Clear 1 Stable Condition)',
+          text: 'Hypothyroidism is well-controlled (TSH 2.1 mIU/L on levothyroxine 75 mcg PO daily, asymptomatic) — no therapy changes needed here.'
+        },
+        {
+          id: 'h2',
+          title: 'Clinical Lens Hint (Renal & Criteria Check)',
+          text: 'Calculate M.K.\'s Cockcroft-Gault CrCl using today\'s SCr and weight, then check renal cutoffs and Canadian dose-reduction criteria across her medications.'
+        },
+        {
+          id: 'h3',
+          title: 'Clinical Nudge (Trend & Interaction Check)',
+          text: 'Compare today\'s SCr against 4 months ago alongside any recent medication additions and concurrent renal or bleeding risks.'
+        }
+      ];
+
+      const defaultState = () => ({
+        theme: 'dark',
+        secondsLeft: TOTAL_SECONDS,
+        timerRunning: false,
+        pmhxFlags: {},
+        medFlags: {},
+        labFlags: {},
+        hintsRevealed: {},
+        notes: { dtp1: '', rec1: '', dtp2: '', rec2: '', dtp3: '', rec3: '' },
+        selfScore: ''
+      });
+
+      let state = loadState();
+      let timerInterval = null;
+      let latestPngDataUrl = '';
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return { ...defaultState(), ...parsed, timerRunning: false };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, timerRunning: false }));
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function getElapsedFormatted() {
+        const elapsed = Math.max(0, TOTAL_SECONDS - state.secondsLeft);
+        if (elapsed === 0) return 'Untimed';
+        return formatTime(elapsed);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? 'Light' : 'Dark';
+      }
+
+      function renderTimer() {
+        const disp = document.getElementById('timerDisplay');
+        const fill = document.getElementById('paceBarFill');
+        const btn = document.getElementById('timerToggleBtn');
+        disp.textContent = formatTime(state.secondsLeft);
+
+        const elapsedPct = ((TOTAL_SECONDS - state.secondsLeft) / TOTAL_SECONDS) * 100;
+        fill.style.width = Math.min(100, Math.max(0, elapsedPct)) + '%';
+
+        disp.classList.remove('warn', 'danger');
+        fill.classList.remove('warn', 'danger');
+        if (state.secondsLeft <= 120) {
+          disp.classList.add('danger');
+          fill.classList.add('danger');
+        } else if (state.secondsLeft <= 180) {
+          disp.classList.add('warn');
+          fill.classList.add('warn');
+        }
+
+        btn.textContent = state.timerRunning ? 'Pause' : (state.secondsLeft < TOTAL_SECONDS && state.secondsLeft > 0 ? 'Resume' : 'Start');
+      }
+
+      function toggleTimer() {
+        if (state.timerRunning) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          state.timerRunning = false;
+        } else {
+          if (state.secondsLeft <= 0) state.secondsLeft = TOTAL_SECONDS;
+          state.timerRunning = true;
+          clearInterval(timerInterval);
+          timerInterval = setInterval(() => {
+            if (state.secondsLeft > 0) {
+              state.secondsLeft -= 1;
+              renderTimer();
+              saveState();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              state.timerRunning = false;
+              renderTimer();
+              showToast('10:00 Time is up! Wrap up your DTPs.');
+            }
+          }, 1000);
+        }
+        renderTimer();
+      }
+
+      function resetTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        state.timerRunning = false;
+        state.secondsLeft = TOTAL_SECONDS;
+        renderTimer();
+        saveState();
+      }
+
+      function renderPmhx() {
+        const list = document.getElementById('pmhxList');
+        list.innerHTML = '';
+        let suspectCount = 0;
+        let stableCount = 0;
+
+        PMHX_DATA.forEach((item, idx) => {
+          const status = state.pmhxFlags[item.id] || 'neutral';
+          if (status === 'suspect') suspectCount++;
+          if (status === 'stable') stableCount++;
+
+          const div = document.createElement('div');
+          div.className = 'pmhx-item' + (status !== 'neutral' ? ' ' + status : '');
+          div.innerHTML = `
+            <div class="pmhx-left">
+              <span class="pmhx-dot"></span>
+              <div>
+                <div class="pmhx-name">${idx + 1}. ${item.name}</div>
+                <div class="pmhx-dur">${item.dur}</div>
+              </div>
+            </div>
+            <span class="flag-pill">${status === 'suspect' ? 'Suspect' : status === 'stable' ? 'Stable' : 'Tap'}</span>
+          `;
+          div.addEventListener('click', () => {
+            const next = status === 'neutral' ? 'suspect' : status === 'suspect' ? 'stable' : 'neutral';
+            state.pmhxFlags[item.id] = next;
+            saveState();
+            renderPmhx();
+          });
+          list.appendChild(div);
+        });
+
+        document.getElementById('pmhxSummary').textContent = `${suspectCount} Suspect • ${stableCount} Stable`;
+      }
+
+      function renderMeds() {
+        const list = document.getElementById('medList');
+        list.innerHTML = '';
+        MEDS_DATA.forEach((m, idx) => {
+          const flagged = !!state.medFlags[m.id];
+          const div = document.createElement('div');
+          div.className = 'med-item' + (flagged ? ' flagged' : '');
+          div.innerHTML = `
+            <div>
+              <div class="med-name">${idx + 1}. ${m.name}</div>
+              <div class="med-sig">${m.sig}</div>
+            </div>
+            <span class="med-tag ${m.tagClass}">${m.tag}</span>
+          `;
+          div.addEventListener('click', () => {
+            state.medFlags[m.id] = !flagged;
+            saveState();
+            renderMeds();
+          });
+          list.appendChild(div);
+        });
+      }
+
+      function renderLabs() {
+        const tbody = document.getElementById('labTableBody');
+        tbody.innerHTML = '';
+        LABS_DATA.forEach((l) => {
+          const flagged = !!state.labFlags[l.id];
+          const tr = document.createElement('tr');
+          if (flagged) tr.classList.add('flagged');
+          tr.innerHTML = `
+            <td>${l.name}</td>
+            <td>${l.today}</td>
+            <td>${l.prev}</td>
+            <td>${l.ref}</td>
+          `;
+          tr.addEventListener('click', () => {
+            state.labFlags[l.id] = !flagged;
+            saveState();
+            renderLabs();
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderHints() {
+        const container = document.getElementById('hintsContainer');
+        container.innerHTML = '';
+        let usedCount = 0;
+
+        HINTS_DATA.forEach((h) => {
+          const revealed = !!state.hintsRevealed[h.id];
+          if (revealed) usedCount++;
+
+          const box = document.createElement('div');
+          box.className = 'hint-box' + (revealed ? ' revealed' : '');
+          box.innerHTML = `
+            <button class="hint-trigger" type="button">
+              <span>${h.title}</span>
+              <span class="hint-status">${revealed ? 'Revealed' : 'Tap to Reveal'}</span>
+            </button>
+            <div class="hint-content">${h.text}</div>
+          `;
+          box.querySelector('.hint-trigger').addEventListener('click', () => {
+            if (!state.hintsRevealed[h.id]) {
+              state.hintsRevealed[h.id] = true;
+              saveState();
+              renderHints();
+            }
+          });
+          container.appendChild(box);
+        });
+
+        document.getElementById('hintCounterBadge').textContent = `${usedCount} / ${HINTS_DATA.length} Used`;
+      }
+
+      function bindScratchpad() {
+        ['dtp1', 'rec1', 'dtp2', 'rec2', 'dtp3', 'rec3'].forEach((id) => {
+          const el = document.getElementById(id);
+          el.value = state.notes[id] || '';
+          el.addEventListener('input', () => {
+            state.notes[id] = el.value;
+            saveState();
+          });
+        });
+      }
+
+      function buildAnswerText(withSpoilers) {
+        const lines = [];
+        const hintsUsed = Object.values(state.hintsRevealed).filter(Boolean).length;
+        lines.push(`**RxDaily #001** | Time: ${getElapsedFormatted()} | Hints: ${hintsUsed}/3`);
+
+        const entries = [
+          { n: 1, dtp: state.notes.dtp1.trim(), rec: state.notes.rec1.trim() },
+          { n: 2, dtp: state.notes.dtp2.trim(), rec: state.notes.rec2.trim() },
+          { n: 3, dtp: state.notes.dtp3.trim(), rec: state.notes.rec3.trim() }
+        ].filter((e) => e.dtp || e.rec);
+
+        if (entries.length === 0) {
+          lines.push('(No DTPs entered yet)');
+          return lines.join('\n');
+        }
+
+        const body = entries.map((e) => {
+          const d = e.dtp || '—';
+          const r = e.rec || '—';
+          return `${e.n}. DTP: ${d}\n   Rec: ${r}`;
+        }).join('\n');
+
+        if (withSpoilers) {
+          lines.push('||' + body + '||');
+        } else {
+          lines.push(body);
+        }
+        return lines.join('\n');
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copy failed — please select and copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // CrCl Calculator
+      function computeCalc() {
+        const age = parseFloat(document.getElementById('calcAge').value);
+        const sex = document.getElementById('calcSex').value;
+        const wt = parseFloat(document.getElementById('calcWeight').value);
+        const ht = parseFloat(document.getElementById('calcHeight').value);
+        const scr = parseFloat(document.getElementById('calcScr').value);
+
+        const factor = sex === 'M' ? 1.23 : 1.04;
+        const baseIbw = sex === 'M' ? 50 : 45.5;
+
+        if (!isFinite(ht) || ht <= 0) {
+          document.getElementById('resIbw').textContent = '--';
+          document.getElementById('resBmi').textContent = '--';
+          document.getElementById('resCrclIbw').textContent = '--';
+        } else {
+          const ibw = Math.max(20, baseIbw + 0.9 * (ht - 152.4));
+          document.getElementById('resIbw').textContent = ibw.toFixed(1);
+          if (isFinite(wt) && wt > 0) {
+            const bmi = wt / Math.pow(ht / 100, 2);
+            document.getElementById('resBmi').textContent = bmi.toFixed(1);
+          } else {
+            document.getElementById('resBmi').textContent = '--';
+          }
+          if (isFinite(age) && isFinite(scr) && scr > 0 && age < 140) {
+            const crclIbw = ((140 - age) * ibw * factor) / scr;
+            document.getElementById('resCrclIbw').textContent = crclIbw.toFixed(1);
+          } else {
+            document.getElementById('resCrclIbw').textContent = '--';
+          }
+        }
+
+        if (isFinite(age) && isFinite(wt) && isFinite(scr) && wt > 0 && scr > 0 && age < 140) {
+          const crclAct = ((140 - age) * wt * factor) / scr;
+          document.getElementById('resCrclActual').textContent = crclAct.toFixed(1);
+        } else {
+          document.getElementById('resCrclActual').textContent = '--';
+        }
+      }
+
+      // Render Spoiler-Free High-Res PNG Card
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function renderShareCard() {
+        const canvas = document.getElementById('shareCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#0b1120');
+        grad.addColorStop(1, '#111c33');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle outer border
+        ctx.strokeStyle = '#26354d';
+        ctx.lineWidth = 4;
+        drawRoundedRect(ctx, 36, 36, W - 72, H - 72, 40);
+        ctx.stroke();
+
+        // Top Brand Pill
+        const logoGrad = ctx.createLinearGradient(90, 90, 174, 174);
+        logoGrad.addColorStop(0, '#14b8a6');
+        logoGrad.addColorStop(1, '#0284c7');
+        ctx.fillStyle = logoGrad;
+        drawRoundedRect(ctx, 90, 96, 84, 84, 22);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 38px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Rx', 132, 140);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 52px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.fillText('RxDaily #001', 198, 126);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 26px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.fillText('Dec 25, 2026  •  Community Pharmacy', 198, 168);
+
+        // Status / Score Banner
+        const statusText = state.selfScore ? `SCORE: ${state.selfScore} DTPs` : 'SPRINT COMPLETED';
+        ctx.fillStyle = 'rgba(20, 184, 166, 0.14)';
+        ctx.strokeStyle = 'rgba(20, 184, 166, 0.5)';
+        ctx.lineWidth = 3;
+        drawRoundedRect(ctx, 90, 232, W - 180, 108, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#2dd4bf';
+        ctx.font = '800 42px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(statusText, W / 2, 288);
+
+        // 3 Stat Cards
+        const hintsUsed = Object.values(state.hintsRevealed).filter(Boolean).length;
+        const dtpsLogged = [1, 2, 3].filter((n) => (state.notes['dtp' + n] || '').trim() || (state.notes['rec' + n] || '').trim()).length;
+
+        const stats = [
+          { label: 'TIME', val: getElapsedFormatted(), color: '#38bdf8' },
+          { label: 'HINTS USED', val: `${hintsUsed} / 3`, color: hintsUsed === 0 ? '#10b981' : '#f59e0b' },
+          { label: 'DTPs LOGGED', val: `${dtpsLogged} / 3`, color: '#f8fafc' }
+        ];
+
+        const boxW = 280;
+        const gap = 30;
+        const startX = 90;
+        stats.forEach((st, i) => {
+          const x = startX + i * (boxW + gap);
+          ctx.fillStyle = '#162033';
+          ctx.strokeStyle = '#26354d';
+          ctx.lineWidth = 3;
+          drawRoundedRect(ctx, x, 384, boxW, 184, 24);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 22px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(st.label, x + boxW / 2, 434);
+
+          ctx.fillStyle = st.color;
+          ctx.font = '800 48px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText(st.val, x + boxW / 2, 504);
+        });
+
+        // Spoiler-Free Clinical Clue Grid (6 anonymized condition tiles)
+        ctx.fillStyle = '#162033';
+        ctx.strokeStyle = '#26354d';
+        ctx.lineWidth = 3;
+        drawRoundedRect(ctx, 90, 616, W - 180, 396, 28);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 26px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('CLINICAL TRIAGE GRID (SPOILER-FREE)', W / 2, 676);
+
+        const tileSize = 112;
+        const tileGap = 24;
+        const gridW = 6 * tileSize + 5 * tileGap;
+        const gridStartX = (W - gridW) / 2;
+
+        PMHX_DATA.forEach((item, i) => {
+          const flag = state.pmhxFlags[item.id] || 'neutral';
+          const x = gridStartX + i * (tileSize + tileGap);
+          const y = 736;
+
+          if (flag === 'suspect') {
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+            ctx.strokeStyle = '#f59e0b';
+          } else if (flag === 'stable') {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+            ctx.strokeStyle = '#10b981';
+          } else {
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#334155';
+          }
+          ctx.lineWidth = 4;
+          drawRoundedRect(ctx, x, y, tileSize, tileSize, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = flag === 'suspect' ? '#fbbf24' : flag === 'stable' ? '#34d399' : '#64748b';
+          ctx.font = '800 36px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText(flag === 'suspect' ? '!' : flag === 'stable' ? '✓' : '·', x + tileSize / 2, y + tileSize / 2 + 2);
+        });
+
+        // Legend
+        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('! Flagged Suspect', W / 2 - 230, 922);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('✓ Ruled Out / Stable', W / 2 + 10, 922);
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('· Unmarked', W / 2 + 245, 922);
+
+        // Footer
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 24px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('7-10 Min Pharmacy DTP Puzzle  •  Canadian Clinical Practice', W / 2, 1106);
+
+        latestPngDataUrl = canvas.toDataURL('image/png');
+        document.getElementById('sharePreviewImg').src = latestPngDataUrl;
+      }
+
+      async function handleNativeShare() {
+        const canvas = document.getElementById('shareCanvas');
+        if (!canvas.toBlob) {
+          showToast('Use Download PNG or press & hold the image.');
+          return;
+        }
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], 'RxDaily-001-Result.png', { type: 'image/png' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'RxDaily #001',
+                text: `RxDaily #001 • Time: ${getElapsedFormatted()}`
+              });
+              showToast('Shared!');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          showToast('Direct share unavailable here — tap Download PNG or long-press the image!');
+        }, 'image/png');
+      }
+
+      function handleDownloadPng() {
+        if (!latestPngDataUrl) renderShareCard();
+        const a = document.createElement('a');
+        a.href = latestPngDataUrl;
+        a.download = 'RxDaily-001-Result.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('PNG downloaded!');
+      }
+
+      // Modal Helpers
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('openCalcBtn').addEventListener('click', () => {
+        computeCalc();
+        openModal('calcModal');
+      });
+
+      document.getElementById('loadPatientCalcBtn').addEventListener('click', () => {
+        document.getElementById('calcAge').value = 74;
+        document.getElementById('calcSex').value = 'F';
+        document.getElementById('calcWeight').value = 56;
+        document.getElementById('calcHeight').value = 158;
+        document.getElementById('calcScr').value = 168;
+        computeCalc();
+        showToast("Loaded M.K.'s values");
+      });
+
+      ['calcAge', 'calcSex', 'calcWeight', 'calcHeight', 'calcScr'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', computeCalc);
+        document.getElementById(id).addEventListener('change', computeCalc);
+      });
+
+      document.getElementById('copySpoilerBtn').addEventListener('click', () => {
+        copyText(buildAnswerText(true), 'Copied with Discord ||spoilers||!');
+      });
+
+      document.getElementById('copyPlainBtn').addEventListener('click', () => {
+        copyText(buildAnswerText(false), 'Copied plain text!');
+      });
+
+      document.getElementById('openShareBtn').addEventListener('click', () => {
+        if (state.timerRunning) toggleTimer();
+        renderShareCard();
+        openModal('shareModal');
+      });
+
+      document.querySelectorAll('.score-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.score-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          state.selfScore = pill.dataset.score;
+          saveState();
+          renderShareCard();
+        });
+      });
+
+      document.getElementById('nativeShareBtn').addEventListener('click', handleNativeShare);
+      document.getElementById('downloadPngBtn').addEventListener('click', handleDownloadPng);
+
+      document.getElementById('openResetModalBtn').addEventListener('click', () => openModal('resetModal'));
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        const keepTheme = state.theme;
+        state = defaultState();
+        state.theme = keepTheme;
+        saveState();
+        renderTimer();
+        renderPmhx();
+        renderMeds();
+        renderLabs();
+        renderHints();
+        bindScratchpad();
+        document.querySelectorAll('.score-pill').forEach((p) => p.classList.toggle('active', p.dataset.score === ''));
+        closeModal('resetModal');
+        showToast('Puzzle reset.');
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      // Init
+      applyTheme();
+      renderTimer();
+      renderPmhx();
+      renderMeds();
+      renderLabs();
+      renderHints();
+      bindScratchpad();
+      computeCalc();
+    })();
+  </script>
+</body>
+</html>
