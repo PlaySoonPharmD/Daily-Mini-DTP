@@ -2287,6 +2287,26 @@
       box-shadow: inset 3px 0 0 var(--cc-bar);
     }
 
+    @media (min-width: 521px) {
+      .top-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+      }
+
+      .brand-group {
+        justify-self: start;
+      }
+
+      .timer-cluster {
+        justify-self: center;
+      }
+
+      .utility-group {
+        justify-self: end;
+      }
+    }
+
     @media (max-width: 520px) {
       .brand-mark {
         display: none;
