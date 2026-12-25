@@ -559,6 +559,16 @@
       border-color: var(--border-strong);
     }
 
+    .collapse-btn.is-collapsed {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hpi-body {
+      margin-top: 14px;
+    }
+
     .hpi-text {
       margin: 0 0 14px;
       font-size: 14.5px;
@@ -1573,30 +1583,28 @@
     <main class="main-grid">
       <!-- Left Column: Zero-Tab Continuous Mini-EMR Chart -->
       <div class="chart-col">
-        <!-- 1. Patient Banner & Chief Complaint -->
-        <section class="card patient-banner" aria-label="Patient Summary">
-          <div class="patient-top">
-            <h1 class="patient-name" id="patientHeadline"></h1>
-            <div class="patient-demographics" id="patientDemographics"></div>
-          </div>
-          <div class="cc-box">
-            <span class="cc-label">CC</span>
-            <span id="chiefComplaint"></span>
-          </div>
-        </section>
-
-        <!-- 2. Collapsible HPI & Vitals -->
+        <!-- 1. Unified Patient Chart & Collapsible HPI/Vitals -->
         <section id="sec-hpi" class="card anchor-section" aria-labelledby="hpiHeading">
           <div class="card-header">
             <div class="card-title-group">
-              <h2 class="card-title" id="hpiHeading">HPI, Vitals &amp; Exam</h2>
+              <h2 class="card-title" id="hpiHeading">Patient Chart &amp; HPI</h2>
             </div>
             <button id="toggleHpiBtn" class="collapse-btn" type="button" aria-expanded="true">Collapse HPI</button>
           </div>
-          <div id="hpiBody" class="card-body hpi-body">
-            <p class="hpi-text" id="hpiText"></p>
-            <div class="vitals-grid" id="vitalsGrid"></div>
-            <p class="exam-line"><strong>Physical Exam:</strong> <span id="examText"></span></p>
+          <div class="card-body">
+            <div class="patient-top">
+              <h1 class="patient-name" id="patientHeadline"></h1>
+              <div class="patient-demographics" id="patientDemographics"></div>
+            </div>
+            <div class="cc-box">
+              <span class="cc-label">CC</span>
+              <span id="chiefComplaint"></span>
+            </div>
+            <div id="hpiBody" class="hpi-body">
+              <p class="hpi-text" id="hpiText"></p>
+              <div class="vitals-grid" id="vitalsGrid"></div>
+              <p class="exam-line"><strong>Physical Exam:</strong> <span id="examText"></span></p>
+            </div>
           </div>
         </section>
 
@@ -2151,6 +2159,7 @@
         const hpiBody = el("hpiBody");
         const toggleHpiBtn = el("toggleHpiBtn");
         hpiBody.classList.toggle("collapsed", !!state.hpiCollapsed);
+        toggleHpiBtn.classList.toggle("is-collapsed", !!state.hpiCollapsed);
         toggleHpiBtn.textContent = state.hpiCollapsed ? "Expand HPI" : "Collapse HPI";
         toggleHpiBtn.setAttribute("aria-expanded", String(!state.hpiCollapsed));
 
