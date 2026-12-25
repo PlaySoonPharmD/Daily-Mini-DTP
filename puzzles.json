@@ -1,5 +1,13 @@
 [
   {
+    "puzzleId": "002",
+    "slug": "rxdaily-002",
+    "title": "RxDaily #002",
+    "date": "2026-12-25",
+    "setting": "Community Pharmacy",
+    "path": "./rxdaily-002/"
+  },
+  {
     "puzzleId": "001",
     "slug": "rxdaily-001",
     "title": "RxDaily #001",

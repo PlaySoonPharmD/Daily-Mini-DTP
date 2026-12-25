@@ -1,0 +1,206 @@
+{
+  "puzzleId": "002",
+  "title": "RxDaily #002",
+  "date": "2026-12-25",
+  "setting": "Community Pharmacy",
+  "publicCase": {
+    "patient": {
+      "initials": "S.N.",
+      "pronouns": "she/her",
+      "age": 66,
+      "sex": "Female",
+      "location": "Burnaby, BC",
+      "weightKg": 61,
+      "heightCm": 162
+    },
+    "allergies": [
+      {
+        "agent": "Sulfonamides",
+        "reaction": "maculopapular rash — 12 yr ago"
+      }
+    ],
+    "chiefComplaint": "4 days of watery diarrhea after recent dental antibiotics; dropping off a new walk-in clinic prescription and picking up regular refills.",
+    "hpi": "S.N. completed a 7-day course of oral clindamycin 10 days ago for a dental abscess and developed 5 to 6 loose watery stools per day with mild lower abdominal cramping over the past 4 days. She is afebrile, denies bloody stools or severe abdominal pain, is keeping up with oral fluids, and is dropping off a new prescription after her stool test returned positive this morning. She also mentions feeling occasionally lightheaded over the past 5 weeks since a locum physician doubled her antidepressant dose, and reports 2 months of fatigue for which her family doctor completed bloodwork and a reassuring colonoscopy showing only grade 1 internal hemorrhoids with no new treatment started yet. She has had no gout flares in 18 months, had intraocular pressures of 15 mmHg in both eyes last month, and reports well-controlled nasal congestion.",
+    "vitals": {
+      "bp": "122/74 mmHg",
+      "hr": "70 bpm (regular)",
+      "temp": "37.3 C (oral)",
+      "rr": "16 breaths/min",
+      "spo2": "99% RA"
+    },
+    "exam": "Alert, hydrated mucous membranes; mild conjunctival pallor; abdomen soft with mild diffuse lower tenderness and no guarding; no joint swelling.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Clostridioides difficile Infection (Initial Episode)",
+        "duration": "x 4 days"
+      },
+      {
+        "id": "c2",
+        "name": "Major Depressive Disorder",
+        "duration": "x 4 years"
+      },
+      {
+        "id": "c3",
+        "name": "Iron Deficiency Anemia",
+        "duration": "x 2 months"
+      },
+      {
+        "id": "c4",
+        "name": "Chronic Gout (Intercritical)",
+        "duration": "x 6 years"
+      },
+      {
+        "id": "c5",
+        "name": "Primary Open-Angle Glaucoma",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c6",
+        "name": "Allergic Rhinitis",
+        "duration": "x 12 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Metronidazole",
+        "sig": "500 mg PO TID x 10 days",
+        "status": "New Rx Today",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Citalopram",
+        "sig": "40 mg PO daily",
+        "status": "Increased 5 wks ago",
+        "statusType": "pta"
+      },
+      {
+        "id": "m3",
+        "name": "Allopurinol",
+        "sig": "200 mg PO daily",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Latanoprost 0.005% ophthalmic solution",
+        "sig": "1 drop both eyes at bedtime",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Fluticasone furoate (Avamys)",
+        "sig": "27.5 mcg/spray — 2 sprays each nostril daily",
+        "status": "PTA x 4 yrs",
+        "statusType": "pta"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "72 umol/L",
+        "previous": "68 umol/L (6 mo ago)",
+        "ref": "45-90"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "65 mL/min",
+        "previous": "69 mL/min",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "79 mL/min/1.73m2",
+        "previous": "85 mL/min/1.73m2",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "WBC",
+        "today": "11.4 x 10^9/L",
+        "previous": "6.2 x 10^9/L",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l5",
+        "name": "Hgb",
+        "today": "96 g/L",
+        "previous": "124 g/L (1 yr ago)",
+        "ref": "115-155"
+      },
+      {
+        "id": "l6",
+        "name": "MCV",
+        "today": "73 fL",
+        "previous": "86 fL (1 yr ago)",
+        "ref": "80-100"
+      },
+      {
+        "id": "l7",
+        "name": "Ferritin",
+        "today": "8 ug/L",
+        "previous": "46 ug/L (1 yr ago)",
+        "ref": "15-200"
+      },
+      {
+        "id": "l8",
+        "name": "Platelets",
+        "today": "345 x 10^9/L",
+        "previous": "260 x 10^9/L",
+        "ref": "150-400"
+      },
+      {
+        "id": "l9",
+        "name": "Na",
+        "today": "138 mmol/L",
+        "previous": "140 mmol/L",
+        "ref": "135-145"
+      },
+      {
+        "id": "l10",
+        "name": "K",
+        "today": "3.9 mmol/L",
+        "previous": "4.1 mmol/L",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l11",
+        "name": "Mg",
+        "today": "0.86 mmol/L",
+        "previous": "0.88 mmol/L",
+        "ref": "0.70-1.05"
+      },
+      {
+        "id": "l12",
+        "name": "Serum Urate",
+        "today": "—",
+        "previous": "310 umol/L (3 mo ago)",
+        "ref": "150-360"
+      }
+    ],
+    "diagnostics": "Stool Clostridioides difficile toxin B PCR (Today): Positive. 12-Lead ECG (1 wk ago): Sinus rhythm 68 bpm, QTc 482 ms. Colonoscopy (3 wk ago): Grade 1 internal hemorrhoids, no polyps or malignancy.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Chronic gout is well controlled on current allopurinol therapy with serum urate at target (< 360 umol/L) and no flares in 18 months."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Review current Canadian/IDSA first-line therapy for initial non-severe Clostridioides difficile infection and Health Canada age-based maximum dosing limits for QT-prolonging SSRIs."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Check the ECG QTc alongside the recent antidepressant dose increase, and compare the CBC/ferritin indices against the active medication list."
+      }
+    ]
+  }
+}
