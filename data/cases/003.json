@@ -20,7 +20,7 @@
       }
     ],
     "chiefComplaint": "Hospital Day 2 on General Medicine Ward for acute decompensated heart failure and a warm, red right shin.",
-    "hpi": "M.B. was admitted yesterday for worsening orthopnea and bilateral ankle swelling that began 2 weeks ago after a walk-in clinic restarted an old migraine prevention medication (he has had only 1 mild headache in the past year, relieved with acetaminophen). He is diuresing well on IV furosemide with net -1.6 L over 24 hours, remains mostly in bed or sitting at bedside due to fatigue, and has no history of bleeding or recent surgery. On admission he was also noted to have a well-demarcated 8 cm patch of non-purulent erythema and mild warmth on his right anterior shin without fluctuance, fever, or MRSA risk factors, and was started on an oral antibiotic last night. He has been seizure-free for 5 years, reports good urinary flow without nocturia, and takes his weekly osteoporosis tablet upright with plain water 45 minutes before breakfast separately from calcium.",
+    "hpi": "M.B. was admitted yesterday for worsening orthopnea and bilateral ankle swelling that began 2 weeks ago after a walk-in clinic restarted an old migraine prevention medication (he has had only 1 mild headache in the past year, relieved with acetaminophen). He is diuresing well on IV furosemide with net -1.6 L over 24 hours, remains mostly in bed or sitting at bedside due to fatigue, and has no history of bleeding or recent surgery. On admission he was also noted to have a well-demarcated 8 cm patch of non-purulent erythema and mild warmth on his right anterior shin without fluctuance, fever, or MRSA risk factors, and was started on an oral antibiotic last night. He has been seizure-free for 5 years, his chronic eye dryness is comfortable on preservative-free lubricating drops, and he takes his weekly osteoporosis tablet upright with plain water 45 minutes before breakfast separately from calcium.",
     "vitals": {
       "bp": "114/70 mmHg",
       "hr": "72 bpm (regular)",
@@ -52,7 +52,7 @@
       },
       {
         "id": "c5",
-        "name": "Benign Prostatic Hyperplasia",
+        "name": "Dry Eye",
         "duration": "x 6 years"
       },
       {
@@ -120,8 +120,8 @@
       },
       {
         "id": "m9",
-        "name": "Tamsulosin CR",
-        "sig": "0.4 mg PO daily after dinner",
+        "name": "Carboxymethylcellulose 0.5% preservative-free drops (Refresh Plus)",
+        "sig": "1 drop both eyes QID PRN",
         "status": "PTA x 6 yrs",
         "statusType": "pta"
       },

@@ -51,6 +51,32 @@ function validateCaseAndKey(puzzleId) {
   // Structural clinical rules
   if (!Array.isArray(c.pmhx) || c.pmhx.length < 5 || c.pmhx.length > 6) {
     fail(`Case ${puzzleId}: pmhx must have 5 to 6 conditions (found ${c.pmhx?.length || 0})`);
+  } else {
+    const PY1_PY3_POOL = [
+      // PY1 ID, DERM, MSK, HEME, HEENT
+      /\b(?:cap|community[- ]acquired pneumonia|vulvovaginal candidiasis|vvc|urinary tract infection|uti|clostridioides difficile|c\.?\s*difficile|cdi)\b/i,
+      /\b(?:acne|lice|scabies|impetigo|cellulitis|bite wound|rosacea|psoriasis|onychomycosis|dermatitis)\b/i,
+      /\b(?:neck pain|back pain|sports injur|osteoarthritis|gout|bone.{0,8}joint infection|osteomyelitis|septic arthritis|rheumatoid arthritis)\b/i,
+      /\b(?:iron deficiency anemia|vte|deep vein thrombosis|dvt|pulmonary embolism|drug[- ]associated bleeding|heparin[- ]induced thrombocytopenia|hit)\b/i,
+      /\b(?:sinusitis|allergic rhinitis|pharyngitis|oral candidiasis|otitis media|otitis externa|glaucoma|conjunctivitis|blepharitis|dry eye)\b/i,
+      // PY2 RESP, CV, NEPHRO, ENDO, NEURO
+      /\b(?:asthma|influenza|pertussis|croup|bronchitis|copd|hospital[- ]acquired pneumonia|hap|cystic fibrosis)\b/i,
+      /\b(?:hypertension|hyponatremia|hypernatremia|sodium|dyslipidemia|heart failure|hfref|hfpef|acs|angina|myocardial infarction|atrial fibrillation|pericarditis)\b/i,
+      /\b(?:chronic kidney disease|ckd|acute kidney injury|aki|ckd[- ]mbd|hypophosphatemia|hypercalcemia|metabolic acidosis)\b/i,
+      /\b(?:hypothyroidism|hyperthyroidism|thyroid|osteoporosis|adrenal|addison|cushing|diabetes mellitus|diabetic nephropathy)\b/i,
+      /\b(?:insomnia|epilepsy|seizure|chronic pain|acute pain|migraine|stroke|parkinson|multiple sclerosis|dementia|alzheimer)\b/i,
+      // PY3 PSYC, GI, ONC
+      /\b(?:major depressive|depression|anxiety|schizophrenia|bipolar|adhd|alcohol use disorder|opioid use disorder)\b/i,
+      /\b(?:diarrhea|constipation|nausea|vomiting|peptic ulcer|pud|h\.?\s*pylori|gerd|gastroesophageal reflux|herpes labialis|aphthous ulcer|portal htn|portal hypertension|ascites|hepatic encephalopathy|spontaneous bacterial peritonitis|sbp|gi bleed|ibd|ulcerative colitis|crohn|hemorrhoids|irritable bowel|ibs)\b/i,
+      /\b(?:febrile neutropenia|cinv|mucositis|thrombocytopenia|palliative|cancer|oncology)\b/i
+    ];
+    for (const item of c.pmhx) {
+      const name = String(item.name || "");
+      const matched = PY1_PY3_POOL.some((re) => re.test(name));
+      if (!matched) {
+        fail(`Case ${puzzleId}: PMHx "${name}" is NOT in the allowed PY1–PY3 condition pool (docs/BLUEPRINT.md Section 2.3)`);
+      }
+    }
   }
   if (!Array.isArray(c.hints) || c.hints.length !== 3) {
     fail(`Case ${puzzleId}: must have exactly 3 non-spoiler hints`);

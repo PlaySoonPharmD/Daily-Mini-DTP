@@ -18,7 +18,7 @@ A portable, implementation-ready specification for **RxDaily**: a 10-minute dail
 
 ### 2.1 Structural Constraints
 - **Puzzle Identity:** Every puzzle has a sequential ID, date, and care setting (e.g., `RxDaily #001 • Dec 25, 2026 • Community Pharmacy`).
-- **Randomized Topics:** No fixed weekly curriculum. Randomly draw and combine conditions across **PY1, PY2, and PY3** therapeutic areas and settings (Community Pharmacy, General Medicine Ward, Outpatient Clinic, Emergency Department).
+- **Randomized Topics (Strict PY1–PY3 Only):** No fixed weekly curriculum. **Every single PMHx condition (both active DTPs and stable distractors) must come strictly from the Section 2.3 PY1, PY2, and PY3 condition pool—never include conditions outside PY1–PY3** (e.g., no BPH or out-of-curriculum topics). Randomly combine across settings (Community Pharmacy, General Medicine Ward, Outpatient Clinic, Emergency Department).
 - **Medical Conditions (PMHx):** Include **5 to 6 medical conditions** per patient:
   - **1 to 3 conditions** have active, solvable pharmacotherapy problems (matching the DTP count below).
   - Remaining conditions are well-controlled, stable distractors requiring no therapy changes.

@@ -12,5 +12,5 @@
 **Rec:** Start enoxaparin 40 mg subcutaneously daily for VTE prophylaxis while hospitalized.
 *Why:* M.B. has a high inpatient VTE risk (Padua score 5: acute heart failure, reduced mobility, age >= 70) with low bleeding risk (platelets 228 x 10^9/L, INR 1.0, no bleeding) and adequate renal function (CrCl 67 mL/min >= 30 mL/min), meeting Thrombosis Canada criteria for daily LMWH prophylaxis.
 
-**Stable / No Change Needed:** Epilepsy (seizure-free 5 years on levetiracetam 500 mg twice daily, CrCl 67 mL/min), Benign Prostatic Hyperplasia (controlled urinary flow on tamsulosin CR 0.4 mg daily), Osteoporosis (proper weekly alendronate administration separated from calcium/vitamin D3, normal corrected calcium)
+**Stable / No Change Needed:** Epilepsy (seizure-free 5 years on levetiracetam 500 mg twice daily, CrCl 67 mL/min), Dry Eye (comfortable on preservative-free carboxymethylcellulose 0.5% drops PRN), Osteoporosis (proper weekly alendronate administration separated from calcium/vitamin D3, normal corrected calcium)
 ||
