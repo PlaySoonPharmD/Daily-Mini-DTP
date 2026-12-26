@@ -1,0 +1,264 @@
+{
+  "puzzleId": "005",
+  "title": "RxDaily #005",
+  "date": "2026-12-26",
+  "setting": "Outpatient Clinic",
+  "publicCase": {
+    "patient": {
+      "initials": "R.B.",
+      "pronouns": "he/him",
+      "age": 72,
+      "sex": "Male",
+      "location": "Surrey, BC",
+      "weightKg": 73,
+      "heightCm": 173
+    },
+    "allergies": [],
+    "chiefComplaint": "Follow-up in outpatient internal medicine clinic for blood pressure check, routine diabetes lab review, and medication reconciliation following a walk-in clinic visit.",
+    "hpi": "R.B. is a 72-year-old male attending the outpatient clinic for a scheduled 3-month comprehensive review. Three weeks ago, he visited a walk-in clinic for mild headaches and elevated home blood pressure readings averaging 152/92 mmHg, where an additional blood pressure prescription was initiated. Over the past two weeks, he reports intermittent episodes of shakiness, diaphoresis, and lightheadedness in the late afternoon, which resolve after drinking fruit juice; his home glucometer logs show afternoon readings between 3.2 and 3.6 mmol/L. He denies chest pain, shortness of breath, palpitations, syncope, or overt bleeding, and confirms he takes all his oral tablets every morning with breakfast as prescribed. His left knee joint stiffness is mild, manageable with occasional acetaminophen after gardening, and his seasonal nasal congestion is currently quiescent.",
+    "vitals": {
+      "bp": "134/78 mmHg (home avg 132/76)",
+      "hr": "74 bpm (irregularly irregular)",
+      "temp": "36.8 C (oral)",
+      "rr": "16 breaths/min",
+      "spo2": "98% RA"
+    },
+    "exam": "Alert and oriented x 3, in no acute distress; heart sounds irregularly irregular with normal S1/S2 and no murmurs; chest clear to auscultation bilaterally; abdomen soft, non-tender; mild crepitus in left knee on flexion without joint effusion or warmth; trace bilateral ankle edema (+1); no petechiae, purpura, or spontaneous bruising.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Non-Valvular Atrial Fibrillation",
+        "duration": "x 3 years"
+      },
+      {
+        "id": "c2",
+        "name": "Type 2 Diabetes Mellitus",
+        "duration": "x 9 years"
+      },
+      {
+        "id": "c3",
+        "name": "Hypertension",
+        "duration": "x 12 years"
+      },
+      {
+        "id": "c4",
+        "name": "Chronic Kidney Disease",
+        "duration": "x 4 years"
+      },
+      {
+        "id": "c5",
+        "name": "Osteoarthritis (Left Knee)",
+        "duration": "x 7 years"
+      },
+      {
+        "id": "c6",
+        "name": "Allergic Rhinitis",
+        "duration": "x 15 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Ramipril",
+        "sig": "10 mg PO daily",
+        "status": "PTA x 6 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m2",
+        "name": "Candesartan",
+        "sig": "8 mg PO daily",
+        "status": "Started 3 wks ago at walk-in",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "Glyburide",
+        "sig": "5 mg PO daily with breakfast",
+        "status": "PTA x 3 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Metformin",
+        "sig": "500 mg PO BID",
+        "status": "PTA x 8 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "ASA (Aspirin)",
+        "sig": "81 mg PO daily",
+        "status": "PTA x 3 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m6",
+        "name": "Atorvastatin",
+        "sig": "20 mg PO daily at bedtime",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m7",
+        "name": "Acetaminophen",
+        "sig": "500 mg PO PRN for joint discomfort",
+        "status": "PRN",
+        "statusType": "prn"
+      },
+      {
+        "id": "m8",
+        "name": "Fluticasone propionate",
+        "sig": "50 mcg/spray, 1 spray each nostril daily",
+        "status": "PTA x 2 yrs",
+        "statusType": "pta"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "Sodium",
+        "today": "139 mmol/L",
+        "previous": "140 mmol/L (3 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l2",
+        "name": "Potassium",
+        "today": "5.3 mmol/L",
+        "previous": "4.6 mmol/L (3 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l3",
+        "name": "Chloride",
+        "today": "102 mmol/L",
+        "previous": "103 mmol/L (3 mo ago)",
+        "ref": "98-106"
+      },
+      {
+        "id": "l4",
+        "name": "Bicarbonate",
+        "today": "24 mmol/L",
+        "previous": "25 mmol/L (3 mo ago)",
+        "ref": "22-29"
+      },
+      {
+        "id": "l5",
+        "name": "Urea",
+        "today": "9.2 mmol/L",
+        "previous": "7.1 mmol/L (3 mo ago)",
+        "ref": "3.0-7.1"
+      },
+      {
+        "id": "l6",
+        "name": "SCr",
+        "today": "136 umol/L",
+        "previous": "118 umol/L (3 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l7",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "45 mL/min",
+        "previous": "52 mL/min (3 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l8",
+        "name": "eGFR",
+        "today": "48 mL/min/1.73m2",
+        "previous": "57 mL/min/1.73m2 (3 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l9",
+        "name": "Fasting Blood Glucose",
+        "today": "3.5 mmol/L",
+        "previous": "6.8 mmol/L (3 mo ago)",
+        "ref": "4.0-7.0"
+      },
+      {
+        "id": "l10",
+        "name": "HbA1c",
+        "today": "6.9%",
+        "previous": "7.4% (3 mo ago)",
+        "ref": "< 7.0"
+      },
+      {
+        "id": "l11",
+        "name": "Urine Albumin-to-Creatinine Ratio (ACR)",
+        "today": "8.4 mg/mmol",
+        "previous": "8.1 mg/mmol (3 mo ago)",
+        "ref": "< 2.0"
+      },
+      {
+        "id": "l12",
+        "name": "Hemoglobin",
+        "today": "138 g/L",
+        "previous": "140 g/L (3 mo ago)",
+        "ref": "130-175"
+      },
+      {
+        "id": "l13",
+        "name": "Platelets",
+        "today": "224 x 10^9/L",
+        "previous": "230 x 10^9/L (3 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l14",
+        "name": "ALT",
+        "today": "24 U/L",
+        "previous": "22 U/L (3 mo ago)",
+        "ref": "10-40"
+      },
+      {
+        "id": "l15",
+        "name": "Total Cholesterol",
+        "today": "3.7 mmol/L",
+        "previous": "3.8 mmol/L (3 mo ago)",
+        "ref": "< 4.0"
+      },
+      {
+        "id": "l16",
+        "name": "LDL-C",
+        "today": "1.7 mmol/L",
+        "previous": "1.8 mmol/L (3 mo ago)",
+        "ref": "< 2.0"
+      },
+      {
+        "id": "l17",
+        "name": "HDL-C",
+        "today": "1.2 mmol/L",
+        "previous": "1.2 mmol/L (3 mo ago)",
+        "ref": "> 1.0"
+      },
+      {
+        "id": "l18",
+        "name": "Triglycerides",
+        "today": "1.8 mmol/L",
+        "previous": "1.7 mmol/L (3 mo ago)",
+        "ref": "< 1.7"
+      }
+    ],
+    "diagnostics": "12-Lead ECG (Today): Atrial fibrillation with controlled ventricular response, mean ventricular rate 74 bpm; no acute ST-T wave abnormalities; QTc 428 ms.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Osteoarthritis of the left knee is stable on as-needed acetaminophen; no intra-articular interventions or oral systemic NSAIDs are indicated."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Review the Canadian Cardiovascular Society (CCS) algorithm for stroke prevention in non-valvular atrial fibrillation (CHADS-65), as well as clinical criteria for DOAC dose reduction."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Cross-reference recent outpatient prescription additions with R.B.'s long-standing baseline antihypertensive regimen, serum potassium trend, and late-afternoon symptomatic blood glucose logs."
+      }
+    ]
+  }
+}

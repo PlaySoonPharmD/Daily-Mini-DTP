@@ -1,5 +1,13 @@
 [
   {
+    "puzzleId": "005",
+    "slug": "rxdaily-005",
+    "title": "RxDaily #005",
+    "date": "2026-12-26",
+    "setting": "Outpatient Clinic",
+    "path": "./puzzles/rxdaily-005/"
+  },
+  {
     "puzzleId": "004",
     "slug": "rxdaily-004",
     "title": "RxDaily #004",
