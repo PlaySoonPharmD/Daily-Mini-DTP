@@ -15,7 +15,7 @@
     },
     "allergies": [],
     "chiefComplaint": "Follow-up in outpatient internal medicine clinic for blood pressure check, routine diabetes lab review, and medication reconciliation following a walk-in clinic visit.",
-    "hpi": "R.B. is a 72-year-old male attending the outpatient clinic for a scheduled 3-month comprehensive review. Three weeks ago, he visited a walk-in clinic for mild headaches and elevated home blood pressure readings averaging 152/92 mmHg, where an additional blood pressure prescription was initiated. Over the past two weeks, he reports intermittent episodes of shakiness, diaphoresis, and lightheadedness in the late afternoon, which resolve after drinking fruit juice; his home glucometer logs show afternoon readings between 3.2 and 3.6 mmol/L. He denies chest pain, shortness of breath, palpitations, syncope, or overt bleeding, and confirms he takes all his oral tablets every morning with breakfast as prescribed. His left knee joint stiffness is mild, manageable with occasional acetaminophen after gardening, and his seasonal nasal congestion is currently quiescent.",
+    "hpi": "R.B. is a 72-year-old male attending the outpatient clinic for a scheduled 3-month comprehensive review. Three weeks ago, he visited a walk-in clinic for mild headaches and elevated home blood pressure readings averaging 152/92 mmHg, where an additional blood pressure prescription was initiated. Over the past two weeks, he reports intermittent episodes of shakiness, diaphoresis, and lightheadedness in the late afternoon, which resolve after drinking fruit juice; his home glucometer logs show afternoon readings between 3.2 and 3.6 mmol/L. He denies chest pain, shortness of breath, palpitations, syncope, or overt bleeding, and confirms he takes all his oral tablets every morning with breakfast as prescribed. His left knee joint stiffness is mild, manageable with occasional acetaminophen after gardening, and his chronic nasal allergy symptoms remain well controlled.",
     "vitals": {
       "bp": "134/78 mmHg (home avg 132/76)",
       "hr": "74 bpm (irregularly irregular)",
@@ -23,7 +23,7 @@
       "rr": "16 breaths/min",
       "spo2": "98% RA"
     },
-    "exam": "Alert and oriented x 3, in no acute distress; heart sounds irregularly irregular with normal S1/S2 and no murmurs; chest clear to auscultation bilaterally; abdomen soft, non-tender; mild crepitus in left knee on flexion without joint effusion or warmth; trace bilateral ankle edema (+1); no petechiae, purpura, or spontaneous bruising.",
+    "exam": "Alert and oriented x 3, in no acute distress; heart sounds irregularly irregular with normal S1/S2 and no murmurs; chest clear to auscultation bilaterally; abdomen soft, non-tender; mild crepitus in left knee on flexion without joint effusion or warmth; no peripheral edema; no petechiae, purpura, or spontaneous bruising.",
     "pmhx": [
       {
         "id": "c1",
@@ -102,7 +102,7 @@
       {
         "id": "m7",
         "name": "Acetaminophen",
-        "sig": "500 mg PO PRN for joint discomfort",
+        "sig": "500 mg PO q6h PRN",
         "status": "PRN",
         "statusType": "prn"
       },
@@ -216,29 +216,29 @@
       {
         "id": "l15",
         "name": "Total Cholesterol",
-        "today": "3.7 mmol/L",
-        "previous": "3.8 mmol/L (3 mo ago)",
+        "today": "3.5 mmol/L",
+        "previous": "3.6 mmol/L (3 mo ago)",
         "ref": "< 4.0"
       },
       {
         "id": "l16",
         "name": "LDL-C",
-        "today": "1.7 mmol/L",
-        "previous": "1.8 mmol/L (3 mo ago)",
+        "today": "1.6 mmol/L",
+        "previous": "1.7 mmol/L (3 mo ago)",
         "ref": "< 2.0"
       },
       {
         "id": "l17",
         "name": "HDL-C",
-        "today": "1.2 mmol/L",
-        "previous": "1.2 mmol/L (3 mo ago)",
+        "today": "1.3 mmol/L",
+        "previous": "1.3 mmol/L (3 mo ago)",
         "ref": "> 1.0"
       },
       {
         "id": "l18",
         "name": "Triglycerides",
-        "today": "1.8 mmol/L",
-        "previous": "1.7 mmol/L (3 mo ago)",
+        "today": "1.3 mmol/L",
+        "previous": "1.3 mmol/L (3 mo ago)",
         "ref": "< 1.7"
       }
     ],
@@ -252,12 +252,12 @@
       {
         "id": "h2",
         "label": "Clinical Lens Hint",
-        "text": "Review the Canadian Cardiovascular Society (CCS) algorithm for stroke prevention in non-valvular atrial fibrillation (CHADS-65), as well as clinical criteria for DOAC dose reduction."
+        "text": "Apply the Canadian Cardiovascular Society (CCS) CHADS-65 algorithm and DOAC dose-reduction criteria for atrial fibrillation, plus Diabetes Canada and KDIGO cardiorenal therapy standards for diabetic kidney disease."
       },
       {
         "id": "h3",
         "label": "Clinical Nudge",
-        "text": "Cross-reference recent outpatient prescription additions with R.B.'s long-standing baseline antihypertensive regimen, serum potassium trend, and late-afternoon symptomatic blood glucose logs."
+        "text": "Cross-reference the recent walk-in blood pressure prescription with R.B.'s baseline antihypertensive and potassium trend, and evaluate how his renal function impacts both his diabetes regimen and antihypertensive replacement."
       }
     ]
   }
