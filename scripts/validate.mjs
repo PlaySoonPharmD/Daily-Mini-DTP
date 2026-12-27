@@ -30,6 +30,70 @@ function checkNoExternalDeps(filePath, html) {
   }
 }
 
+function parseFirstNumber(str) {
+  const m = String(str || "").match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+
+function computeCkdEpi2021Egfr(scrUmol, age, sex) {
+  const scrMgDl = scrUmol / 88.4;
+  const isFemale = /^f/i.test(String(sex || ""));
+  const kappa = isFemale ? 0.7 : 0.9;
+  const alpha = isFemale ? -0.241 : -0.302;
+  const sexFactor = isFemale ? 1.012 : 1.0;
+  return (
+    142 *
+    Math.pow(Math.min(scrMgDl / kappa, 1), alpha) *
+    Math.pow(Math.max(scrMgDl / kappa, 1), -1.2) *
+    Math.pow(0.9938, age) *
+    sexFactor
+  );
+}
+
+function computeCockcroftGaultCandidates(scrUmol, age, sex, weightKg, heightCm) {
+  const isFemale = /^f/i.test(String(sex || ""));
+  const factor = isFemale ? 1.04 : 1.23; // Equivalent to (88.4/72) * (0.85 if F else 1.0)
+  const calc = (wt) => ((140 - age) * wt * factor) / scrUmol;
+
+  const ibwKg = (isFemale ? 45.5 : 50) + 0.9055 * (heightCm - 152.4);
+  const adjBwKg = ibwKg + 0.4 * (weightKg - ibwKg);
+  const bmi = weightKg / Math.pow(heightCm / 100, 2);
+
+  // Standard pharmacy Cockcroft-Gault weight selection:
+  // - Underweight (ABW < IBW): use ABW
+  // - Obese (ABW >= 1.2 * IBW or BMI >= 30): use AdjBW (or IBW)
+  // - Normal / mild overweight: use ABW or IBW
+  if (weightKg < ibwKg) {
+    return { candidates: [calc(weightKg)], label: `ABW=${calc(weightKg).toFixed(1)}` };
+  }
+  if (weightKg >= 1.2 * ibwKg || bmi >= 30) {
+    return {
+      candidates: [calc(adjBwKg), calc(ibwKg)],
+      label: `AdjBW=${calc(adjBwKg).toFixed(1)} or IBW=${calc(ibwKg).toFixed(1)}`
+    };
+  }
+  return {
+    candidates: [calc(weightKg), calc(ibwKg)],
+    label: `ABW=${calc(weightKg).toFixed(1)} or IBW=${calc(ibwKg).toFixed(1)}`
+  };
+}
+
+function validateOrderIsmp(label, text) {
+  const rec = String(text || "").trim();
+  if (!rec) {
+    fail(`${label}: recommendation text cannot be empty`);
+    return;
+  }
+  if (/\bD\/C\b/i.test(rec)) fail(`${label}: ISMP error-prone abbreviation "D/C" (use "Discontinue")`);
+  if (/\bQD\b|\bQOD\b/i.test(rec)) fail(`${label}: ISMP error-prone abbreviation QD/QOD`);
+  if (/\b\d+\.0+\s*(?:mg|mcg|g|mL|units|L)\b/i.test(rec)) fail(`${label}: trailing zero detected in "${rec}"`);
+  if (/\b\d+\s*U\b/.test(rec)) fail(`${label}: use "units" instead of "U" in "${rec}"`);
+  if (/\bOR\b/.test(rec)) fail(`${label}: avoid "OR" inside a single recommendation ("${rec}")`);
+  if (/\b\d+\s*[-–]\s*\d+\s*(?:mg|mcg|g|mL|units)\b/i.test(rec)) {
+    fail(`${label}: avoid dosing ranges in recommendation ("${rec}")`);
+  }
+}
+
 function validateCaseAndKey(puzzleId) {
   const casePath = path.join(ROOT, "data", "cases", `${puzzleId}.json`);
   const keyPath = path.join(ROOT, "data", "keys", `${puzzleId}.json`);
@@ -44,11 +108,11 @@ function validateCaseAndKey(puzzleId) {
     fail(`Case ${puzzleId}: missing publicCase`);
     return;
   }
-  if (caseData.privateAnswerKey) {
-    fail(`Case ${puzzleId}: privateAnswerKey must NOT be inside data/cases/${puzzleId}.json`);
+  if (caseData.privateAnswerKey || caseData.clinicalAudit) {
+    fail(`Case ${puzzleId}: privateAnswerKey/clinicalAudit must NOT be inside data/cases/${puzzleId}.json`);
   }
 
-  // Structural clinical rules
+  // Structural clinical rules: 5–6 PMHx strictly within PY1–PY3 pool
   if (!Array.isArray(c.pmhx) || c.pmhx.length < 5 || c.pmhx.length > 6) {
     fail(`Case ${puzzleId}: pmhx must have 5 to 6 conditions (found ${c.pmhx?.length || 0})`);
   } else {
@@ -78,14 +142,31 @@ function validateCaseAndKey(puzzleId) {
       }
     }
   }
+
   if (!Array.isArray(c.hints) || c.hints.length !== 3) {
     fail(`Case ${puzzleId}: must have exactly 3 non-spoiler hints`);
   }
+
+  // Medications: PRN-only indication guard
   if (!Array.isArray(c.medications) || c.medications.length < 3) {
     fail(`Case ${puzzleId}: expected at least 3 medications`);
+  } else {
+    const scheduledIndicationRe = /\bfor\s+(?:pain|joint|knee|hip|back|blood pressure|hypertension|bp|diabetes|glucose|asthma|copd|gerd|heartburn|reflux|sleep|insomnia|anxiety|depression|infection|cellulitis|uti|allergy|rhinitis|gout|cholesterol|lipids|migraine|seizure|vte|clot|symptom|wheez|cough|plaque|dry eye|rash|itch|nausea|constipation|diarrhea|headache|fever|edema|heart failure|afib|atrial fibrillation)\b/i;
+    for (const m of c.medications) {
+      const sig = String(m.sig || "");
+      const status = String(m.status || "");
+      const isPrn = m.statusType === "prn" || /\bPRN\b|\bas needed\b/i.test(sig) || /\bPRN\b/i.test(status);
+      if (isPrn) {
+        if (!/\bfor\s+\S+/i.test(sig)) {
+          fail(`Case ${puzzleId}: PRN medication "${m.name}" must include an indication in sig (e.g., "PRN for ..."): "${sig}"`);
+        }
+      } else if (scheduledIndicationRe.test(sig)) {
+        fail(`Case ${puzzleId}: scheduled (non-PRN) medication "${m.name}" must NOT include an indication in sig: "${sig}"`);
+      }
+    }
   }
 
-  // Labs: Canadian SI only + CrCl required + no H/L flags
+  // Labs: Canadian SI only + CrCl required + no H/L flags + prior timeframes + renal math verification
   if (!Array.isArray(c.labs) || c.labs.length === 0) {
     fail(`Case ${puzzleId}: missing labs array`);
   } else {
@@ -109,6 +190,46 @@ function validateCaseAndKey(puzzleId) {
         fail(`Case ${puzzleId}: prior lab "${l.name}" must include when it was taken (e.g., "(3 mo ago)"): "${prevStr}"`);
       }
     }
+
+    // Mechanical Renal Math Verification (Cockcroft-Gault CrCl & CKD-EPI 2021 eGFR)
+    const p = c.patient || {};
+    const scrRow = c.labs.find((l) => /^scr\b|^serum creatinine/i.test(String(l.name || "")));
+    const crclRow = c.labs.find((l) => /crcl/i.test(String(l.name || "")));
+    const egfrRow = c.labs.find((l) => /^egfr\b/i.test(String(l.name || "")));
+
+    if (p.age && p.sex && p.weightKg && p.heightCm && scrRow) {
+      for (const [period, field] of [["today", "today"], ["previous", "previous"]]) {
+        const scrVal = parseFirstNumber(scrRow[field]);
+        if (!scrVal) continue;
+
+        if (crclRow) {
+          const repCrcl = parseFirstNumber(crclRow[field]);
+          if (repCrcl !== null) {
+            const { candidates, label } = computeCockcroftGaultCandidates(
+              scrVal,
+              Number(p.age),
+              p.sex,
+              Number(p.weightKg),
+              Number(p.heightCm)
+            );
+            const ok = candidates.some((expected) => Math.abs(repCrcl - expected) <= 2.5);
+            if (!ok) {
+              fail(`Case ${puzzleId} (${period}): reported CrCl ${repCrcl} mL/min does not match Cockcroft-Gault (${label}) for SCr ${scrVal} umol/L`);
+            }
+          }
+        }
+
+        if (egfrRow) {
+          const repEgfr = parseFirstNumber(egfrRow[field]);
+          if (repEgfr !== null) {
+            const expectedEgfr = computeCkdEpi2021Egfr(scrVal, Number(p.age), p.sex);
+            if (Math.abs(repEgfr - expectedEgfr) > 2.5) {
+              fail(`Case ${puzzleId} (${period}): reported eGFR ${repEgfr} does not match CKD-EPI 2021 (${expectedEgfr.toFixed(1)}) for SCr ${scrVal} umol/L`);
+            }
+          }
+        }
+      }
+    }
   }
 
   // Check entire publicCase string for US units
@@ -124,8 +245,8 @@ function validateCaseAndKey(puzzleId) {
     const html = fs.readFileSync(puzzleHtmlPath, "utf8");
     checkNoExternalDeps(`_site/puzzles/rxdaily-${puzzleId}/index.html`, html);
 
-    if (/privateAnswerKey|dtpCount|answer-keys\/|Reveal #/i.test(html)) {
-      fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: contains forbidden answer-key reference`);
+    if (/privateAnswerKey|dtpCount|clinicalAudit|acceptableAlternatives|answer-keys\/|Reveal #/i.test(html)) {
+      fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: contains forbidden answer-key or audit reference`);
     }
     if (/\bNESA\b/.test(html)) {
       fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: must not contain NESA labels`);
@@ -145,26 +266,45 @@ function validateCaseAndKey(puzzleId) {
     return;
   }
 
-  // ISMP Canada checks on recommendations
+  // Dual-Reviewer Clinical Audit Sign-Off Gate
+  const audit = k.clinicalAudit;
+  if (!audit || typeof audit !== "object") {
+    fail(`Key ${puzzleId}: missing clinicalAudit sign-off object (complete docs/CLINICAL_AUDIT_CHECKLIST.md first)`);
+  } else {
+    if (audit.pass1MathAndGuidelines !== true) fail(`Key ${puzzleId}: clinicalAudit.pass1MathAndGuidelines must be true`);
+    if (audit.pass2ChartAndDistractors !== true) fail(`Key ${puzzleId}: clinicalAudit.pass2ChartAndDistractors must be true`);
+    if (audit.pass3DualIndependentReview !== true) fail(`Key ${puzzleId}: clinicalAudit.pass3DualIndependentReview must be true`);
+    if (audit.reviewer1Verdict !== "APPROVED") fail(`Key ${puzzleId}: clinicalAudit.reviewer1Verdict must be "APPROVED"`);
+    if (audit.reviewer2Verdict !== "APPROVED") fail(`Key ${puzzleId}: clinicalAudit.reviewer2Verdict must be "APPROVED"`);
+    if (!Array.isArray(audit.guidelinesChecked) || audit.guidelinesChecked.length === 0) {
+      fail(`Key ${puzzleId}: clinicalAudit.guidelinesChecked must list at least one verified Canadian guideline/reference`);
+    }
+  }
+
+  const puzzleHtml = fs.existsSync(puzzleHtmlPath) ? fs.readFileSync(puzzleHtmlPath, "utf8") : "";
+
+  // ISMP Canada + Schema + Zero-Spoiler checks on primary recommendation AND acceptableAlternatives
   for (const d of k.dtps) {
     const rec = String(d.recommendation || "");
-    if (/\bD\/C\b/i.test(rec)) fail(`Key ${puzzleId} Priority #${d.priority}: ISMP error-prone abbreviation "D/C" (use "Discontinue")`);
-    if (/\bQD\b|\bQOD\b/i.test(rec)) fail(`Key ${puzzleId} Priority #${d.priority}: ISMP error-prone abbreviation QD/QOD`);
-    if (/\b\d+\.0+\s*(?:mg|mcg|g|mL|units|L)\b/i.test(rec)) fail(`Key ${puzzleId} Priority #${d.priority}: trailing zero detected in "${rec}"`);
-    if (/\b\d+\s*U\b/.test(rec)) fail(`Key ${puzzleId} Priority #${d.priority}: use "units" instead of "U" in "${rec}"`);
-    if (/\bOR\b/.test(rec)) fail(`Key ${puzzleId} Priority #${d.priority}: avoid "OR" alternatives in primary recommendation`);
-    if (/\b\d+\s*[-–]\s*\d+\s*(?:mg|mcg|g|mL|units)\b/i.test(rec)) {
-      fail(`Key ${puzzleId} Priority #${d.priority}: avoid dosing ranges in primary recommendation ("${rec}")`);
+    validateOrderIsmp(`Key ${puzzleId} Priority #${d.priority} rec`, rec);
+
+    if (!Array.isArray(d.acceptableAlternatives)) {
+      fail(`Key ${puzzleId} Priority #${d.priority}: acceptableAlternatives must be an array (use [] if none)`);
+    } else {
+      d.acceptableAlternatives.forEach((alt, idx) => {
+        validateOrderIsmp(`Key ${puzzleId} Priority #${d.priority} acceptableAlternatives[${idx}]`, alt);
+        if (puzzleHtml && String(alt).length >= 16 && puzzleHtml.includes(String(alt))) {
+          fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: SPOILER LEAK — acceptableAlternative found in puzzle HTML!`);
+        }
+      });
     }
 
-    // Zero-spoiler check: answer strings must not leak into puzzle HTML
-    if (fs.existsSync(puzzleHtmlPath)) {
-      const html = fs.readFileSync(puzzleHtmlPath, "utf8");
-      if (rec.length >= 16 && html.includes(rec)) {
+    if (puzzleHtml) {
+      if (rec.length >= 16 && puzzleHtml.includes(rec)) {
         fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: SPOILER LEAK — recommendation found in puzzle HTML!`);
       }
       const rat = String(d.rationale || "");
-      if (rat.length >= 20 && html.includes(rat)) {
+      if (rat.length >= 20 && puzzleHtml.includes(rat)) {
         fail(`_site/puzzles/rxdaily-${puzzleId}/index.html: SPOILER LEAK — rationale found in puzzle HTML!`);
       }
     }
@@ -186,24 +326,45 @@ function validateHubAndManifest() {
   const rootManifestPath = path.join(ROOT, "puzzles.json");
   const siteManifestPath = path.join(SITE_DIR, "puzzles.json");
 
-  if (!fs.existsSync(hubPath)) {
-    fail("Missing _site/index.html");
-  } else {
-    const hubHtml = fs.readFileSync(hubPath, "utf8");
-    checkNoExternalDeps("_site/index.html", hubHtml);
-    if (/answer-keys\/|privateAnswerKey|dtpCount/i.test(hubHtml)) {
-      fail("_site/index.html: must not link to answer-keys or expose dtpCount");
-    }
-  }
+  let latestId = null;
 
   for (const [label, p] of [["puzzles.json", rootManifestPath], ["_site/puzzles.json", siteManifestPath]]) {
     if (!fs.existsSync(p)) {
       fail(`Missing ${label}`);
     } else {
       const mStr = fs.readFileSync(p, "utf8");
-      if (/answer-keys\/|privateAnswerKey|dtpCount/i.test(mStr)) {
-        fail(`${label}: must not contain answer key fields or dtpCount`);
+      if (/privateAnswerKey|dtpCount|clinicalAudit|acceptableAlternatives/i.test(mStr)) {
+        fail(`${label}: must not contain private answer key or audit fields`);
       }
+      const arr = JSON.parse(mStr);
+      if (Array.isArray(arr) && arr.length > 0) {
+        const newest = arr[0];
+        latestId = newest.puzzleId;
+        if (newest.answerKeyPath) {
+          fail(`${label}: newest/today's case (#${newest.puzzleId}) must NOT expose answerKeyPath`);
+        }
+        for (const item of arr.slice(1)) {
+          if (item.answerKeyPath) {
+            const expectedKeyFile = path.join(SITE_DIR, "answer-keys", `reveal-${item.puzzleId}`, "index.html");
+            if (!fs.existsSync(expectedKeyFile)) {
+              fail(`${label}: answerKeyPath for #${item.puzzleId} points to missing file ${expectedKeyFile}`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (!fs.existsSync(hubPath)) {
+    fail("Missing _site/index.html");
+  } else {
+    const hubHtml = fs.readFileSync(hubPath, "utf8");
+    checkNoExternalDeps("_site/index.html", hubHtml);
+    if (/privateAnswerKey|dtpCount|clinicalAudit|acceptableAlternatives/i.test(hubHtml)) {
+      fail("_site/index.html: must not expose private answer key fields or dtpCount");
+    }
+    if (latestId && new RegExp(`reveal-${latestId}`, "i").test(hubHtml)) {
+      fail(`_site/index.html: must NOT expose Answer Key link (reveal-${latestId}) for newest/today's case`);
     }
   }
 
@@ -237,7 +398,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`Validation PASSED for ${files.length} puzzle(s): zero spoilers, Canadian SI/CrCl verified, ISMP Canada compliant, _site/ ready.`);
+  console.log(`Validation PASSED for ${files.length} case(s): zero spoilers, renal math & Canadian SI/CrCl verified, PRN-only indications enforced, ISMP Canada & dual-reviewer audit compliant, _site/ ready.`);
 }
 
 main();

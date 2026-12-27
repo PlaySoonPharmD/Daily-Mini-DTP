@@ -86,7 +86,7 @@
       {
         "id": "m4",
         "name": "Salbutamol MDI",
-        "sig": "100 mcg/puff — 2 puffs INH q4h PRN",
+        "sig": "100 mcg/puff — 2 puffs INH q4h PRN for shortness of breath or wheezing",
         "status": "PTA x 7 yrs",
         "statusType": "pta"
       },
@@ -107,7 +107,7 @@
       {
         "id": "m7",
         "name": "Simvastatin",
-        "sig": "40 mg PO daily at bedtime",
+        "sig": "20 mg PO daily at bedtime",
         "status": "PTA x 8 yrs",
         "statusType": "pta"
       },

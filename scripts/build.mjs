@@ -18,6 +18,9 @@ const SITE_KEYS_DIR = path.join(SITE_DIR, "answer-keys");
 // Preserve legacy root paths shared before moving puzzles under /puzzles/
 const LEGACY_REDIRECT_IDS = new Set(["001", "002"]);
 
+// Option 1 toggle: show spoiler-shielded Answer Key pill on Hub for previous cases only (never the newest case)
+const SHOW_PAST_ANSWER_KEYS_ON_HUB = true;
+
 function safeJsonForScript(obj) {
   return JSON.stringify(obj)
     .replace(/</g, "\\u003c")
@@ -36,11 +39,20 @@ function escapeHtml(str) {
 
 function formatDiscordAnswerKey(meta, privateAnswerKey) {
   const dtpWord = privateAnswerKey.dtpCount === 1 ? "DTP" : "DTPs";
-  const blocks = privateAnswerKey.dtps.map((d) => [
-    `**Priority #${d.priority}:** ${d.problem}`,
-    `**Rec:** ${d.recommendation}`,
-    `*Why:* ${d.rationale}`
-  ].join("\n"));
+  const blocks = privateAnswerKey.dtps.map((d) => {
+    const lines = [
+      `**Priority #${d.priority}:** ${d.problem}`,
+      `**Rec:** ${d.recommendation}`
+    ];
+    if (Array.isArray(d.acceptableAlternatives) && d.acceptableAlternatives.length > 0) {
+      lines.push(`**Also Acceptable:**`);
+      for (const alt of d.acceptableAlternatives) {
+        lines.push(`- ${alt}`);
+      }
+    }
+    lines.push(`*Why:* ${d.rationale}`);
+    return lines.join("\n");
+  });
 
   const stableList = (privateAnswerKey.stableConditions || []).join(", ");
 
@@ -93,6 +105,10 @@ function build() {
     .filter((f) => f.endsWith(".json"))
     .sort((a, b) => Number(path.basename(a, ".json")) - Number(path.basename(b, ".json")));
 
+  const latestPuzzleId = caseFiles.length
+    ? String(path.basename(caseFiles[caseFiles.length - 1], ".json")).padStart(3, "0")
+    : null;
+
   const manifest = [];
 
   for (const file of caseFiles) {
@@ -113,7 +129,7 @@ function build() {
     fs.mkdirSync(puzzleDir, { recursive: true });
 
     const pageTitle = `${raw.title} • ${raw.setting}`;
-    const metaDesc = `${raw.title} (${raw.setting}) — 10-minute Canadian pharmacy DTP sprint puzzle.`;
+    const metaDesc = `${raw.title} (${raw.setting}) — 10-minute Canadian pharmacy DTP sprint case.`;
 
     const puzzleHtml = puzzleTpl
       .replaceAll("{{PAGE_TITLE}}", escapeHtml(pageTitle))
@@ -132,18 +148,27 @@ function build() {
       );
     }
 
-    manifest.push({
+    const keyPath = path.join(KEYS_DIR, `${puzzleId}.json`);
+    const hasKey = fs.existsSync(keyPath);
+
+    const manifestEntry = {
       puzzleId,
       slug,
       title: raw.title,
       date: raw.date,
       setting: raw.setting,
       path: `./puzzles/${slug}/`
-    });
+    };
+
+    // Option 1 (Newest-case rule): unlock spoiler-shielded Answer Key link for previous cases only
+    if (SHOW_PAST_ANSWER_KEYS_ON_HUB && hasKey && puzzleId !== latestPuzzleId) {
+      manifestEntry.answerKeyPath = `./answer-keys/reveal-${puzzleId}/`;
+    }
+
+    manifest.push(manifestEntry);
 
     // Build Answer Key outputs if key file exists
-    const keyPath = path.join(KEYS_DIR, `${puzzleId}.json`);
-    if (fs.existsSync(keyPath)) {
+    if (hasKey) {
       const keyData = JSON.parse(fs.readFileSync(keyPath, "utf8"));
       const discordKeyMd = formatDiscordAnswerKey(publicPayload, keyData.privateAnswerKey);
 

@@ -74,7 +74,7 @@
       {
         "id": "m3",
         "name": "Salbutamol MDI",
-        "sig": "100 mcg/puff — 2 puffs INH q4h PRN",
+        "sig": "100 mcg/puff — 2 puffs INH q4h PRN for shortness of breath or wheezing",
         "status": "Refill #4 in 6 mo",
         "statusType": "pta"
       },
@@ -88,14 +88,14 @@
       {
         "id": "m5",
         "name": "Calcipotriol-betamethasone dipropionate (Dovobet) gel",
-        "sig": "50 mcg/0.5 mg per g — apply thinly to elbow plaques daily PRN",
+        "sig": "50 mcg/0.5 mg per g — apply thinly to elbow plaques daily PRN for psoriasis flares",
         "status": "PTA x 4 yrs",
         "statusType": "pta"
       },
       {
         "id": "m6",
         "name": "Famotidine",
-        "sig": "20 mg PO PRN",
+        "sig": "20 mg PO q12h PRN for occasional heartburn",
         "status": "OTC 1-2x/month",
         "statusType": "otc"
       }

@@ -184,7 +184,7 @@
         "ref": "150-360"
       }
     ],
-    "diagnostics": "Stool Clostridioides difficile toxin B PCR (Today): Positive. 12-Lead ECG (1 wk ago): Sinus rhythm 68 bpm, QTc 482 ms. Colonoscopy (3 wk ago): Grade 1 internal hemorrhoids, no polyps or malignancy.",
+    "diagnostics": "Stool Clostridioides difficile toxin B PCR (Today): Positive. 12-Lead ECG (1 wk ago): Sinus rhythm 68 bpm, QTc 482 ms (prior baseline ECG 1 yr ago: QTc 422 ms). Colonoscopy (3 wk ago): Grade 1 internal hemorrhoids, no polyps or malignancy.",
     "hints": [
       {
         "id": "h1",

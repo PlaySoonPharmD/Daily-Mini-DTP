@@ -102,7 +102,7 @@
       {
         "id": "m7",
         "name": "Acetaminophen",
-        "sig": "500 mg PO q6h PRN",
+        "sig": "500 mg PO q6h PRN for mild left knee pain",
         "status": "PRN",
         "statusType": "prn"
       },

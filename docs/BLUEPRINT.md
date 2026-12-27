@@ -41,11 +41,12 @@ A portable, implementation-ready specification for **RxDaily**: a 10-minute dail
   - WBC, Platelets: `x 10^9/L`
   - TSH: `mIU/L`, HbA1c: `%`, iPTH: `pmol/L`, ACR: `mg/mmol`
   - **Prior Lab Timing:** Always include when each prior lab value was taken in parentheses (e.g., `94 umol/L (3 mo ago)`, `124 g/L (1 yr ago)`) on **every** non-empty `previous` lab row.
-- **ISMP Canada Safety Conventions (Answer Key):** Never use error-prone abbreviations (`D/C`, `U`, `QD`, `QOD`, trailing zeros like `5.0 mg`). Always write `Discontinue`, `units`, `daily`, and `5 mg`. Never offer dosing ranges or `"OR"` alternatives in the primary recommendation.
+- **ISMP Canada Safety Conventions (Answer Key):** Never use error-prone abbreviations (`D/C`, `U`, `QD`, `QOD`, trailing zeros like `5.0 mg`). Always write `Discontinue`, `units`, `daily`, and `5 mg`. Never offer dosing ranges or `"OR"` alternatives inside `recommendation` or any individual `acceptableAlternatives` string. Keep `recommendation` as one crisp Canadian first-line order, and list all clinically equivalent **Canadian guideline-recommended first-line regimens ONLY** in `acceptableAlternatives[]` (each as its own complete 1-line ISMP-safe order).
 - **Strict No-Spoiler Chart Rules:**
   - Never bold abnormal lab values or attach `H`/`L` flags.
-  - Never list drug indications inside the medication list.
+  - **PRN-Only Medication Indications:** Never list drug indications on scheduled (non-PRN) medications. For **PRN medications ONLY**, always include the indication in `sig` for clinical clarification (e.g., `500 mg PO q6h PRN for mild knee pain`, `20 mg PO PRN for occasional heartburn`).
   - Never embed hints or answers inside the patient chart prose.
+- **Mandatory 3-Pass Clinical Triple-Check Gate:** Every case must pass all 3 verification passes in `docs/CLINICAL_AUDIT_CHECKLIST.md` — including live Canadian guideline verification (Pass 1), whole-chart/distractor audit (Pass 2), and **two independent blind-solve pharmacist subagents** returning unanimous `2/2 APPROVED` consensus (Pass 3) — before committing or pushing.
 
 ### 2.3 Randomized Condition Pool (PY1–PY3)
 
@@ -134,11 +135,22 @@ Keep `publicCase` and `privateAnswerKey` strictly separated so inspecting the fr
       {
         "priority": 1,
         "problem": "Concise DTP summary",
-        "recommendation": "Single exact 1-line Canadian drug recommendation (drug, dose, route, frequency, duration)",
+        "recommendation": "Single exact 1-line Canadian first-line drug recommendation (drug, dose, route, frequency, duration)",
+        "acceptableAlternatives": [
+          "Additional Canadian guideline-recommended first-line 1-line order (same ISMP safety rules; empty [] if only one action applies)"
+        ],
         "rationale": "1-2 sentence clinical why referencing patient labs/vitals/guidelines"
       }
     ],
-    "stableConditions": ["Hypertension", "Hypothyroidism"]
+    "stableConditions": ["Hypertension", "Hypothyroidism"],
+    "clinicalAudit": {
+      "pass1MathAndGuidelines": true,
+      "pass2ChartAndDistractors": true,
+      "pass3DualIndependentReview": true,
+      "reviewer1Verdict": "APPROVED",
+      "reviewer2Verdict": "APPROVED",
+      "guidelinesChecked": ["Relevant Canadian guidelines / monographs"]
+    }
   }
 }
 ```
@@ -245,7 +257,9 @@ Triggered manually when the group is ready (e.g., `"Reveal #001 key"`):
 # ✅ RxDaily #001 — Answer Key (3 DTPs)
 ||
 **Priority #1:** [Concise DTP]
-**Rec:** [Exact Canadian drug, dose, route, frequency, duration]
+**Rec:** [Exact Canadian first-line drug, dose, route, frequency, duration]
+**Also Acceptable:**
+- [Additional Canadian first-line equivalent order, if any]
 *Why:* [1-2 sentence patient-specific clinical rationale]
 
 **Priority #2:** ...

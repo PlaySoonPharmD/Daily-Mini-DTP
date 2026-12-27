@@ -263,6 +263,36 @@
       margin-bottom: 10px;
     }
 
+    .dtp-alts {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .dtp-alts-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .dtp-alts-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dtp-alts-list li + li {
+      margin-top: 4px;
+    }
+
     .dtp-why {
       margin: 0;
       font-size: 14px;
@@ -335,7 +365,7 @@
     <div class="top-bar-inner">
       <div class="nav-links">
         <a class="pill-link" href="../../">← Archive</a>
-        <a class="pill-link" id="puzzleBackLink" href="#">Open Puzzle</a>
+        <a class="pill-link" id="puzzleBackLink" href="#">Open Case</a>
       </div>
       <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Toggle dark mode">
         <span id="themeIcon">🌙</span>
@@ -441,6 +471,28 @@
         rec.className = "dtp-rec";
         rec.textContent = "Rec: " + d.recommendation;
 
+        card.appendChild(badge);
+        card.appendChild(prob);
+        card.appendChild(rec);
+
+        if (Array.isArray(d.acceptableAlternatives) && d.acceptableAlternatives.length > 0) {
+          const altsBox = document.createElement("div");
+          altsBox.className = "dtp-alts";
+          const altsLabel = document.createElement("div");
+          altsLabel.className = "dtp-alts-label";
+          altsLabel.textContent = "Also Acceptable (First-Line)";
+          const altsUl = document.createElement("ul");
+          altsUl.className = "dtp-alts-list";
+          d.acceptableAlternatives.forEach((alt) => {
+            const li = document.createElement("li");
+            li.textContent = alt;
+            altsUl.appendChild(li);
+          });
+          altsBox.appendChild(altsLabel);
+          altsBox.appendChild(altsUl);
+          card.appendChild(altsBox);
+        }
+
         const why = document.createElement("p");
         why.className = "dtp-why";
         why.innerHTML = "<strong>Why:</strong> ";
@@ -448,9 +500,6 @@
         whySpan.textContent = d.rationale;
         why.appendChild(whySpan);
 
-        card.appendChild(badge);
-        card.appendChild(prob);
-        card.appendChild(rec);
         card.appendChild(why);
         list.appendChild(card);
       });

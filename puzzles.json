@@ -13,7 +13,8 @@
     "title": "RxDaily #004",
     "date": "2026-12-25",
     "setting": "Community Pharmacy",
-    "path": "./puzzles/rxdaily-004/"
+    "path": "./puzzles/rxdaily-004/",
+    "answerKeyPath": "./answer-keys/reveal-004/"
   },
   {
     "puzzleId": "003",
@@ -21,7 +22,8 @@
     "title": "RxDaily #003",
     "date": "2026-12-25",
     "setting": "General Medicine Ward",
-    "path": "./puzzles/rxdaily-003/"
+    "path": "./puzzles/rxdaily-003/",
+    "answerKeyPath": "./answer-keys/reveal-003/"
   },
   {
     "puzzleId": "002",
@@ -29,7 +31,8 @@
     "title": "RxDaily #002",
     "date": "2026-12-25",
     "setting": "Community Pharmacy",
-    "path": "./puzzles/rxdaily-002/"
+    "path": "./puzzles/rxdaily-002/",
+    "answerKeyPath": "./answer-keys/reveal-002/"
   },
   {
     "puzzleId": "001",
@@ -37,6 +40,7 @@
     "title": "RxDaily #001",
     "date": "2026-12-25",
     "setting": "Emergency Department",
-    "path": "./puzzles/rxdaily-001/"
+    "path": "./puzzles/rxdaily-001/",
+    "answerKeyPath": "./answer-keys/reveal-001/"
   }
 ]
