@@ -1,0 +1,215 @@
+{
+  "puzzleId": "006",
+  "title": "RxDaily #006",
+  "date": "2026-12-27",
+  "setting": "Emergency Department",
+  "publicCase": {
+    "patient": {
+      "initials": "K.T.",
+      "pronouns": "he/him",
+      "age": 34,
+      "sex": "Male",
+      "location": "Halifax, NS",
+      "weightKg": 76,
+      "heightCm": 180
+    },
+    "allergies": [],
+    "chiefComplaint": "3 days of productive cough, fever, and mild right-sided chest discomfort; ready for ED discharge with a new prescription.",
+    "hpi": "K.T. presented to the Emergency Department with 3 days of fever, productive cough with thick yellow sputum, and mild right-sided pleuritic chest pain. He is tolerating oral fluids and tablets well, reports no antibiotics in the past 3 months and no recent hospitalizations, does not smoke or vape, and abstains from alcohol; he is cleared for outpatient ED discharge with a new oral antibiotic prescription. On medication reconciliation, he reports 4 weeks of worsening persistent nasal congestion that returns within hours unless he uses his over-the-counter nasal spray twice every day (no sinus pressure, maxillary tenderness, or anosmia). Three weeks ago, a walk-in physician diagnosed him with moderate major depressive disorder (PHQ-9 score 14, low mood and energy interfering with work; no suicidal ideation or history of mania) and initiated a new oral antidepressant; he has been seizure-free for 4 years with consistent adherence to his antiseizure therapy. His mild eczema has been quiescent with rare flares, his last cold sore was 9 months ago with no active lesions, and he denies any other OTC medications, vitamins, or herbal supplements.",
+    "vitals": {
+      "bp": "120/76 mmHg",
+      "hr": "86 bpm (regular)",
+      "temp": "38.1 C (oral)",
+      "rr": "18 breaths/min",
+      "spo2": "97% RA"
+    },
+    "exam": "Alert and oriented x 3, comfortable at rest; focal bronchial breath sounds and inspiratory crackles at the right lower lung base without dullness or accessory muscle use; boggy, erythematous bilateral inferior nasal turbinates without purulent drainage; lips clear without vesicles or ulcers; skin clear with no active eczematous plaques; neurologic exam intact.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Community-Acquired Pneumonia (Mild, Outpatient)",
+        "duration": "x 3 days"
+      },
+      {
+        "id": "c2",
+        "name": "Major Depressive Disorder",
+        "duration": "x 3 weeks"
+      },
+      {
+        "id": "c3",
+        "name": "Epilepsy (Generalized Tonic-Clonic Seizures)",
+        "duration": "x 8 years"
+      },
+      {
+        "id": "c4",
+        "name": "Allergic Rhinitis (Perennial)",
+        "duration": "x 6 years"
+      },
+      {
+        "id": "c5",
+        "name": "Atopic Dermatitis (Mild)",
+        "duration": "x 10 years"
+      },
+      {
+        "id": "c6",
+        "name": "Herpes Labialis (Recurrent)",
+        "duration": "x 5 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Ciprofloxacin",
+        "sig": "500 mg PO BID x 5 days",
+        "status": "New Discharge Rx",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Bupropion XL (Wellbutrin XL)",
+        "sig": "150 mg PO daily",
+        "status": "Started 3 wks ago at walk-in",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "Lamotrigine",
+        "sig": "150 mg PO BID",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Xylometazoline 0.1% nasal spray (Otrivin)",
+        "sig": "2 sprays each nostril BID",
+        "status": "OTC daily x 4 wks",
+        "statusType": "otc"
+      },
+      {
+        "id": "m5",
+        "name": "Hydrocortisone 1% cream",
+        "sig": "Apply thinly to affected areas BID PRN for mild itchy eczema flares",
+        "status": "OTC PRN",
+        "statusType": "prn"
+      },
+      {
+        "id": "m6",
+        "name": "Valacyclovir",
+        "sig": "2 g PO q12h x 1 day PRN for cold sore prodrome",
+        "status": "PTA PRN",
+        "statusType": "prn"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "82 umol/L",
+        "previous": "80 umol/L (6 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "120 mL/min",
+        "previous": "123 mL/min (6 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "111 mL/min/1.73m2",
+        "previous": "114 mL/min/1.73m2 (6 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Urea",
+        "today": "4.9 mmol/L",
+        "previous": "4.6 mmol/L (6 mo ago)",
+        "ref": "3.0-8.0"
+      },
+      {
+        "id": "l5",
+        "name": "Na",
+        "today": "139 mmol/L",
+        "previous": "140 mmol/L (6 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l6",
+        "name": "K",
+        "today": "4.1 mmol/L",
+        "previous": "4.2 mmol/L (6 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l7",
+        "name": "Glucose (Random)",
+        "today": "5.4 mmol/L",
+        "previous": "5.1 mmol/L (fasting, 6 mo ago)",
+        "ref": "3.9-7.8"
+      },
+      {
+        "id": "l8",
+        "name": "WBC",
+        "today": "12.6 x 10^9/L",
+        "previous": "6.4 x 10^9/L (6 mo ago)",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l9",
+        "name": "Hgb",
+        "today": "148 g/L",
+        "previous": "150 g/L (6 mo ago)",
+        "ref": "135-175"
+      },
+      {
+        "id": "l10",
+        "name": "Platelets",
+        "today": "246 x 10^9/L",
+        "previous": "240 x 10^9/L (6 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l11",
+        "name": "ALT",
+        "today": "22 U/L",
+        "previous": "20 U/L (6 mo ago)",
+        "ref": "< 50"
+      },
+      {
+        "id": "l12",
+        "name": "CRP",
+        "today": "64 mg/L",
+        "previous": "—",
+        "ref": "< 10"
+      },
+      {
+        "id": "l13",
+        "name": "TSH",
+        "today": "—",
+        "previous": "1.8 mIU/L (6 mo ago)",
+        "ref": "0.35-5.0"
+      }
+    ],
+    "diagnostics": "Chest X-ray (Today): Small focal right lower lobe consolidation; no pleural effusion or cavitation. Rapid Respiratory Viral Panel (Today): Negative for influenza A/B, SARS-CoV-2, and RSV. 12-Lead ECG (3 wk ago): Sinus rhythm 68 bpm, QTc 412 ms. Regional Surveillance Note (Nova Scotia): S. pneumoniae macrolide resistance 28%.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Herpes labialis is inactive (last outbreak 9 months ago, no active lip lesions) with an appropriate PRN valacyclovir regimen requiring no changes."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Cross-check acute discharge antibiotic selection against local resistance patterns, and apply Health Canada monograph contraindications and safe duration limits across K.T.'s full medication list."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Review the newly prescribed ED and walk-in medications against K.T.'s neurological history, and check how long every OTC product has been used continuously."
+      }
+    ]
+  }
+}

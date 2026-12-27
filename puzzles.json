@@ -1,11 +1,20 @@
 [
   {
+    "puzzleId": "006",
+    "slug": "rxdaily-006",
+    "title": "RxDaily #006",
+    "date": "2026-12-27",
+    "setting": "Emergency Department",
+    "path": "./puzzles/rxdaily-006/"
+  },
+  {
     "puzzleId": "005",
     "slug": "rxdaily-005",
     "title": "RxDaily #005",
     "date": "2026-12-26",
     "setting": "Outpatient Clinic",
-    "path": "./puzzles/rxdaily-005/"
+    "path": "./puzzles/rxdaily-005/",
+    "answerKeyPath": "./answer-keys/reveal-005/"
   },
   {
     "puzzleId": "004",
