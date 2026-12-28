@@ -1,0 +1,64 @@
+{
+  "puzzleId": "007",
+  "privateAnswerKey": {
+    "dtpCount": 3,
+    "dtps": [
+      {
+        "priority": 1,
+        "problem": "Clinically significant CYP2C19 drug-drug interaction between newly initiated omeprazole (for symptomatic GERD) and chronic clopidogrel (dual antiplatelet therapy 4 months post-NSTEMI with drug-eluting stent), risking reduced antiplatelet efficacy and stent thrombosis",
+        "recommendation": "Discontinue omeprazole 20 mg PO daily and start pantoprazole 40 mg PO daily.",
+        "acceptableAlternatives": [],
+        "rationale": "Clopidogrel is a prodrug requiring hepatic CYP2C19 bioactivation; Health Canada clopidogrel product monographs (updated Sept 2026) advise avoiding strong or moderate CYP2C19 inhibitors such as omeprazole (even if separated by 12 hours, per Plavix Canadian and FDA labeling) and substituting an acid-reducing agent with minimal CYP2C19 inhibitory activity such as pantoprazole (preferred over rabeprazole or lansoprazole based on monograph guidance and Juurlink et al., CMAJ 2009, which found no excess reinfarction with pantoprazole unlike pooled non-pantoprazole PPIs). Active daily symptomatic GERD (only partially relieved on omeprazole 20 mg daily) is the primary indication for continuing a PPI, which also provides GI bleed protection during DAPT (ASA plus clopidogrel 4 months post-DES); per Health Canada pantoprazole monographs and RxFiles equivalency, pantoprazole 40 mg PO daily is the standard adult dose for active symptomatic GERD (step-down to pantoprazole 20 mg PO daily may be considered only for maintenance after symptom control, reassessing at 4 weeks)."
+      },
+      {
+        "priority": 2,
+        "problem": "Inadequate empiric antibiotic choice (amoxicillin) for acute uncomplicated cystitis due to high E. coli resistance (44% resistant locally)",
+        "recommendation": "Discontinue amoxicillin 500 mg PO three times daily and start nitrofurantoin monohydrate/macrocrystals 100 mg PO twice daily for 5 days.",
+        "acceptableAlternatives": [
+          "Discontinue amoxicillin 500 mg PO three times daily and start nitrofurantoin macrocrystals 50 mg PO four times daily for 5 days.",
+          "Discontinue amoxicillin 500 mg PO three times daily and start fosfomycin 3 g PO as a single dose.",
+          "Discontinue amoxicillin 500 mg PO three times daily and start trimethoprim-sulfamethoxazole 160/800 mg PO twice daily for 3 days.",
+          "Discontinue amoxicillin 500 mg PO three times daily and start trimethoprim 100 mg PO twice daily for 3 days.",
+          "Discontinue amoxicillin 500 mg PO three times daily and start trimethoprim 200 mg PO daily for 3 days."
+        ],
+        "rationale": "Amoxicillin is not recommended empirically for acute uncomplicated cystitis in Canadian or IDSA guidelines because outpatient E. coli resistance exceeds 40% (56% susceptible on the Ottawa antibiogram). L.C. is afebrile without flank pain, structural abnormality, diabetes, recent antibiotics, drug allergies, or renal impairment (CrCl 76 mL/min), and regional E. coli resistance to TMP-SMX and trimethoprim is 12% (< 20% empiric threshold); first-line Canadian regimens (OCP algorithm / O. Reg. 256/24 / Beahm et al. CPJ 2017) include nitrofurantoin (100 mg modified-release twice daily or 50 mg immediate-release macrocrystals four times daily for 5 days), single-dose fosfomycin 3 g (remains first-line though Huttner et al. JAMA 2018 found lower clinical resolution than 5-day nitrofurantoin), TMP-SMX 160/800 mg twice daily for 3 days, or trimethoprim (100 mg twice daily or 200 mg once daily for 3 days). Pivmecillinam (Selexid 200 mg) is approved but not actively marketed in Canada."
+      },
+      {
+        "priority": 3,
+        "problem": "Subtherapeutic statin intensity (pravastatin 20 mg PO daily) for secondary prevention post-NSTEMI, with LDL-C (2.4 mmol/L), non-HDL-C (2.9 mmol/L), and ApoB (0.85 g/L) all above CCS 2021 ASCVD intensification thresholds",
+        "recommendation": "Discontinue pravastatin 20 mg PO daily and start atorvastatin 80 mg PO daily.",
+        "acceptableAlternatives": [
+          "Discontinue pravastatin 20 mg PO daily and start atorvastatin 40 mg PO daily.",
+          "Discontinue pravastatin 20 mg PO daily and start rosuvastatin 40 mg PO daily.",
+          "Discontinue pravastatin 20 mg PO daily and start rosuvastatin 20 mg PO daily."
+        ],
+        "rationale": "Per the CCS 2021 Dyslipidemia Guidelines, patients with established ASCVD (recent NSTEMI s/p DES 4 months ago) require high-intensity statin therapy, with intensification thresholds of LDL-C >= 1.8 mmol/L, non-HDL-C >= 2.4 mmol/L, or ApoB >= 0.7 g/L on maximally tolerated statin therapy (ACC/AHA high-intensity statin guidelines also target >= 50% LDL-C reduction from baseline, here 3.3 mmol/L). L.C. remained on low-intensity pravastatin 20 mg daily (27.3% LDL-C reduction) with normal ALT (22 U/L), normal CK (88 U/L), and no myalgias; switching to atorvastatin 40 mg or 80 mg daily (no clinically significant interaction with clopidogrel) or rosuvastatin 20 mg or 40 mg daily is first-line and expected to achieve ~48% to 60% LDL-C reduction (projected LDL-C ~1.3 to 1.7 mmol/L), with repeat lipids in 4 to 12 weeks (2025 ACC/AHA ACS: 4 to 8 weeks) before adding ezetimibe 10 mg daily (TG 1.2 mmol/L < 1.5 mmol/L, so REDUCE-IT icosapent ethyl criteria [fasting TG 1.5 to 5.6 mmol/L] are not met)."
+      }
+    ],
+    "stableConditions": [
+      "Primary Open-Angle Glaucoma (IOP 14 mmHg bilaterally on nightly latanoprost 0.005% ophthalmic solution)",
+      "Rosacea (calm skin with minimal baseline erythema on topical metronidazole 0.75% gel twice daily)",
+      "Other / Addressed Above: Non-ST-Elevation Myocardial Infarction (s/p LAD Drug-Eluting Stent; preserved LVEF 58%, home BP 112/68 mmHg, no HTN/DM/CKD/HF, HR 64 bpm on ASA 81 mg daily, clopidogrel 75 mg daily, bisoprolol 5 mg daily [reassess at 1 yr per 2023 AHA/ACC CCD guideline], and PRN nitroglycerin SL spray; ACEi/ARB Class 2a conditional/not mandated given non-high-risk preserved LVEF and modest BP) is directly protected by Priority #1 (removing omeprazole CYP2C19 interaction while preserving PPI therapy) and Priority #3 (intensifying statin therapy)"
+    ],
+    "clinicalAudit": {
+      "pass1MathAndGuidelines": true,
+      "pass2ChartAndDistractors": true,
+      "pass3DualIndependentReview": true,
+      "reviewer1Verdict": "APPROVED",
+      "reviewer2Verdict": "APPROVED",
+      "guidelinesChecked": [
+        "Health Canada Product Monographs: Clopidogrel Tablets (Sept 2026, 00086034/00086056) & Plavix (00044222: CYP2C19 / omeprazole / pantoprazole; staggered 12-hr dosing ineffective; no significant atorvastatin interaction)",
+        "Health Canada Product Monographs: Pantoprazole sodium / Pantoloc (00065310: 40 mg symptomatic GERD, 20 mg maintenance only) and Tecta / pantoprazole magnesium (00041226: 40 mg tablets only)",
+        "FDA Plavix Prescribing Information (020839s078lbl, Sept 2022) & Juurlink et al., CMAJ 2009 (pooled non-pantoprazole PPIs vs pantoprazole)",
+        "RxFiles Acid Suppression Chart & Clopidogrel-PPI Q&A",
+        "Ontario College of Pharmacists (OCP) Uncomplicated UTI Algorithm & Schedule 4 O. Reg. 256/24 Item 18 (2026)",
+        "Beahm et al., Can Pharm J 2017; Huttner et al., JAMA 2018; IDSA / AMMI Canada / Bugs & Drugs Uncomplicated Cystitis Guidance",
+        "Health Canada DPD/DHPP: Auro-Nitrofurantoin BID 100 mg (DIN 02466392, Marketed), Teva-Nitrofurantoin 50 mg macrocrystals (DIN 02231015, Marketed), Trimethoprim 100 mg (DIN 02243116, Marketed) & 200 mg (DIN 02243117, Marketed), Monurol 3 g (DIN 02240335, Marketed), Selexid/pivmecillinam 200 mg (DIN 02456664, Approved — not Marketed)",
+        "Health Canada Product Monograph: MetroGel 0.75% (00044252, twice daily dosing)",
+        "CCS 2021 Dyslipidemia Guidelines & CPJ 2023 Focused Update (ASCVD intensification thresholds: LDL-C >= 1.8 / non-HDL-C >= 2.4 / ApoB >= 0.7 g/L; high-intensity statins)",
+        "2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS Guideline (DAPT, PPI for high GI bleed risk on DAPT, lipid recheck 4-8 wks, Class 1 early beta-blocker with uncertain long-term duration in preserved LVEF, Class 2a ACEi/ARB in non-high-risk preserved LVEF)",
+        "2023 AHA/ACC Chronic Coronary Disease (CCD) Guideline (Virani et al., 2023 — Class 2b 1-yr beta-blocker reassessment in post-MI preserved LVEF >= 50%)"
+      ]
+    }
+  }
+}

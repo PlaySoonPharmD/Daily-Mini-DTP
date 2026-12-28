@@ -1,0 +1,278 @@
+{
+  "puzzleId": "007",
+  "title": "RxDaily #007",
+  "date": "2026-12-28",
+  "setting": "Community Pharmacy",
+  "publicCase": {
+    "patient": {
+      "initials": "L.C.",
+      "pronouns": "she/her",
+      "age": 62,
+      "sex": "Female",
+      "location": "Ottawa, ON",
+      "weightKg": 64,
+      "heightCm": 162
+    },
+    "allergies": [],
+    "chiefComplaint": "2 days of painful, frequent urination; dropping off a new walk-in clinic prescription and picking up regular refills.",
+    "hpi": "L.C. is dropping off a new walk-in clinic prescription after 2 days of dysuria, urinary urgency, and frequency (first urinary tract infection in over 15 years; no known urologic abnormalities or pelvic organ prolapse). She is afebrile and denies flank pain, chills, nausea, vomiting, vaginal discharge, or antibiotic exposure in the past 6 months, and brings a copy of her outpatient bloodwork drawn 1 week ago during routine post-myocardial infarction follow-up. Four months ago, she sustained an NSTEMI treated with percutaneous coronary intervention and a drug-eluting stent to the LAD; she was switched by cardiology from ticagrelor to clopidogrel during hospitalization due to severe ticagrelor-associated dyspnea and currently denies chest pain, exertional dyspnea, palpitations, easy bruising, overt bleeding, or muscle aches. Two weeks ago, a different walk-in physician prescribed a new stomach acid medication for daily burning epigastric discomfort and regurgitation (no dysphagia, weight loss, or black stools), which has partially relieved her symptoms. She takes all regular medications consistently, uses no over-the-counter drugs, vitamins, or herbal supplements, does not smoke, rarely drinks alcohol, had intraocular pressures of 14 mmHg in both eyes 2 months ago, and reports calm, well-controlled facial skin.",
+    "vitals": {
+      "bp": "114/70 mmHg (home avg 112/68)",
+      "hr": "64 bpm (regular)",
+      "temp": "36.8 C (oral)",
+      "rr": "14 breaths/min",
+      "spo2": "98% RA"
+    },
+    "exam": "Alert, well-appearing, in no acute distress; chest clear bilaterally; regular heart sounds with no murmurs; abdomen soft with mild suprapubic tenderness and no costovertebral angle tenderness; no peripheral edema, ecchymoses, or petechiae; minimal baseline facial erythema without papules or pustules.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Uncomplicated Urinary Tract Infection (Acute Cystitis)",
+        "duration": "x 2 days"
+      },
+      {
+        "id": "c2",
+        "name": "Gastroesophageal Reflux Disease (GERD)",
+        "duration": "x 1 month"
+      },
+      {
+        "id": "c3",
+        "name": "Non-ST-Elevation Myocardial Infarction (s/p LAD Drug-Eluting Stent)",
+        "duration": "4 months ago"
+      },
+      {
+        "id": "c4",
+        "name": "Dyslipidemia",
+        "duration": "x 6 years"
+      },
+      {
+        "id": "c5",
+        "name": "Primary Open-Angle Glaucoma",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c6",
+        "name": "Rosacea",
+        "duration": "x 4 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Amoxicillin",
+        "sig": "500 mg PO TID x 5 days",
+        "status": "New Rx Today",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Omeprazole",
+        "sig": "20 mg PO daily before breakfast",
+        "status": "Started 2 wks ago at walk-in",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "ASA (Aspirin)",
+        "sig": "81 mg PO daily",
+        "status": "PTA x 4 mo",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Clopidogrel",
+        "sig": "75 mg PO daily",
+        "status": "PTA x 4 mo",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Bisoprolol",
+        "sig": "5 mg PO daily",
+        "status": "PTA x 4 mo",
+        "statusType": "pta"
+      },
+      {
+        "id": "m6",
+        "name": "Nitroglycerin 0.4 mg/actuation SL spray",
+        "sig": "1 spray SL q5min PRN (max 3 doses) for acute chest pain",
+        "status": "PTA PRN",
+        "statusType": "prn"
+      },
+      {
+        "id": "m7",
+        "name": "Pravastatin",
+        "sig": "20 mg PO daily at bedtime",
+        "status": "PTA x 6 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m8",
+        "name": "Latanoprost 0.005% ophthalmic solution",
+        "sig": "1 drop both eyes at bedtime",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m9",
+        "name": "Metronidazole 0.75% topical gel",
+        "sig": "Apply thinly to affected facial areas BID",
+        "status": "PTA x 4 yrs",
+        "statusType": "pta"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "68 umol/L",
+        "previous": "66 umol/L (4 mo ago)",
+        "ref": "45-90"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "76 mL/min",
+        "previous": "79 mL/min (4 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "87 mL/min/1.73m2",
+        "previous": "90 mL/min/1.73m2 (4 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Na",
+        "today": "139 mmol/L",
+        "previous": "140 mmol/L (4 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l5",
+        "name": "K",
+        "today": "4.1 mmol/L",
+        "previous": "4.0 mmol/L (4 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l6",
+        "name": "Total Cholesterol",
+        "today": "4.3 mmol/L",
+        "previous": "4.4 mmol/L (4 mo ago)",
+        "ref": "< 5.2"
+      },
+      {
+        "id": "l7",
+        "name": "LDL-C",
+        "today": "2.4 mmol/L",
+        "previous": "2.5 mmol/L (4 mo ago)",
+        "ref": "< 3.5"
+      },
+      {
+        "id": "l8",
+        "name": "Non-HDL-C",
+        "today": "2.9 mmol/L",
+        "previous": "3.0 mmol/L (4 mo ago)",
+        "ref": "< 4.2"
+      },
+      {
+        "id": "l9",
+        "name": "HDL-C",
+        "today": "1.4 mmol/L",
+        "previous": "1.4 mmol/L (4 mo ago)",
+        "ref": "> 1.3"
+      },
+      {
+        "id": "l10",
+        "name": "Triglycerides",
+        "today": "1.2 mmol/L",
+        "previous": "1.2 mmol/L (4 mo ago)",
+        "ref": "< 1.5"
+      },
+      {
+        "id": "l11",
+        "name": "ApoB",
+        "today": "0.85 g/L",
+        "previous": "0.87 g/L (4 mo ago)",
+        "ref": "< 1.05"
+      },
+      {
+        "id": "l12",
+        "name": "Fasting Glucose",
+        "today": "5.2 mmol/L",
+        "previous": "5.1 mmol/L (4 mo ago)",
+        "ref": "3.9-5.5"
+      },
+      {
+        "id": "l13",
+        "name": "HbA1c",
+        "today": "5.4%",
+        "previous": "5.3% (4 mo ago)",
+        "ref": "< 6.0%"
+      },
+      {
+        "id": "l14",
+        "name": "Hgb",
+        "today": "134 g/L",
+        "previous": "136 g/L (4 mo ago)",
+        "ref": "115-155"
+      },
+      {
+        "id": "l15",
+        "name": "WBC",
+        "today": "7.4 x 10^9/L",
+        "previous": "6.8 x 10^9/L (4 mo ago)",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l16",
+        "name": "Platelets",
+        "today": "242 x 10^9/L",
+        "previous": "238 x 10^9/L (4 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l17",
+        "name": "ALT",
+        "today": "22 U/L",
+        "previous": "24 U/L (4 mo ago)",
+        "ref": "< 40"
+      },
+      {
+        "id": "l18",
+        "name": "CK",
+        "today": "88 U/L",
+        "previous": "—",
+        "ref": "< 170"
+      },
+      {
+        "id": "l19",
+        "name": "TSH",
+        "today": "—",
+        "previous": "1.9 mIU/L (4 mo ago)",
+        "ref": "0.35-5.0"
+      }
+    ],
+    "diagnostics": "Urine Dipstick (Today, Walk-In): LE (+), Nitrites (+), Blood (small). Echocardiogram (4 mo ago): Preserved LVEF 58%, no regional wall motion abnormalities or significant valvular disease. Pre-Statin Baseline Lipids (6 yr ago): LDL-C 3.3 mmol/L, HDL-C 1.4 mmol/L, TG 1.3 mmol/L. Regional Antibiogram (Ottawa, ON outpatient urine isolates): E. coli susceptibility — amoxicillin 56%, TMP-SMX 88%, trimethoprim 88%, nitrofurantoin 97%, fosfomycin 98%.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Primary open-angle glaucoma is well controlled on nightly latanoprost 0.005% ophthalmic solution with intraocular pressures of 14 mmHg bilaterally and no systemic interaction risk."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Apply Health Canada CYP interaction advisories to the chronic cardiac regimen, Canadian outpatient antimicrobial stewardship standards, and CCS 2021 risk-stratified secondary prevention thresholds."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Screen recently prescribed walk-in medications against L.C.'s post-NSTEMI regimen and regional antibiogram, and interpret her outpatient lipid values using her cardiovascular risk category rather than general adult lab ranges."
+      }
+    ]
+  }
+}
