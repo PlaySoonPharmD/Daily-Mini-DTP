@@ -1,0 +1,229 @@
+{
+  "puzzleId": "008",
+  "title": "RxDaily #008",
+  "date": "2026-12-29",
+  "setting": "General Medicine Ward",
+  "publicCase": {
+    "patient": {
+      "initials": "G.R.",
+      "pronouns": "he/him",
+      "age": 58,
+      "sex": "Male",
+      "location": "Calgary, AB",
+      "weightKg": 78,
+      "heightCm": 178
+    },
+    "allergies": [],
+    "chiefComplaint": "Hospital Day 2 on General Medicine Ward for an acute left leg deep vein thrombosis, new painful swelling of the right big toe since last night, and worsening hand tremor and stiffness.",
+    "hpi": "G.R. was admitted yesterday after returning from a 14-hour international flight with 2 days of progressive left calf and thigh swelling confirmed as an acute proximal deep vein thrombosis (no active malignancy, prior VTE, recent surgery, or bleeding history); he received his first oral anticoagulant tablet yesterday evening. Approximately 12 hours ago, he developed acute severe pain, warmth, and swelling in his right first metatarsophalangeal joint (his first-ever gout flare; no history of kidney stones or tophi), confirmed on bedside arthrocentesis and started on an anti-inflammatory capsule last night. He also experienced mild non-bloody nausea yesterday after admission and received three oral doses of his PRN antiemetic over the past 18 hours, after which he noticed markedly increased right-hand resting tremor, arm stiffness, and slowness despite taking his scheduled Parkinson doses strictly on time. He takes his thyroid tablet on an empty stomach 45 minutes before breakfast with stable energy prior to admission, reports well-controlled nasal allergy symptoms, comfortable eyes on preservative-free lubricating drops, no alcohol or tobacco use, and no OTC or herbal products.",
+    "vitals": {
+      "bp": "124/76 mmHg",
+      "hr": "72 bpm (regular)",
+      "temp": "37.1 C (oral)",
+      "rr": "16 breaths/min",
+      "spo2": "98% RA"
+    },
+    "exam": "Alert and oriented x 3, uncomfortable due to foot pain; mild asymmetric left calf and distal thigh edema (+3 cm circumference vs right) with intact distal pulses; markedly tender, warm, erythematous right first MTP joint without draining sinus or tophi; prominent bilateral resting hand tremor (right > left) with cogwheel rigidity and bradykinesia; abdomen soft and non-tender; no bruising, melena, or overt bleeding.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Deep Vein Thrombosis (Acute Left Proximal)",
+        "duration": "x 2 days"
+      },
+      {
+        "id": "c2",
+        "name": "Gout (First Acute Flare, Right First MTP)",
+        "duration": "x 12 hours"
+      },
+      {
+        "id": "c3",
+        "name": "Parkinson Disease",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c4",
+        "name": "Hypothyroidism",
+        "duration": "x 7 years"
+      },
+      {
+        "id": "c5",
+        "name": "Allergic Rhinitis",
+        "duration": "x 10 years"
+      },
+      {
+        "id": "c6",
+        "name": "Dry Eye",
+        "duration": "x 3 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Rivaroxaban",
+        "sig": "20 mg PO daily",
+        "status": "Started Yesterday",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Indomethacin",
+        "sig": "50 mg PO TID",
+        "status": "Started Last Night",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "Metoclopramide",
+        "sig": "10 mg PO q6h PRN for nausea",
+        "status": "Started Yesterday (3 doses given)",
+        "statusType": "prn"
+      },
+      {
+        "id": "m4",
+        "name": "Levodopa-carbidopa",
+        "sig": "100/25 mg PO TID (07:00, 12:00, 17:00)",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Levothyroxine",
+        "sig": "100 mcg PO daily before breakfast",
+        "status": "PTA x 7 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m6",
+        "name": "Mometasone furoate 50 mcg/spray (Nasonex)",
+        "sig": "2 sprays each nostril daily",
+        "status": "PTA x 4 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m7",
+        "name": "Carboxymethylcellulose 0.5% preservative-free drops (Refresh Plus)",
+        "sig": "1 drop both eyes QID PRN for dry eyes",
+        "status": "PTA x 3 yrs",
+        "statusType": "prn"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "80 umol/L",
+        "previous": "78 umol/L (4 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "98 mL/min",
+        "previous": "101 mL/min (4 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "98 mL/min/1.73m2",
+        "previous": "100 mL/min/1.73m2 (4 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Na",
+        "today": "139 mmol/L",
+        "previous": "140 mmol/L (4 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l5",
+        "name": "K",
+        "today": "4.1 mmol/L",
+        "previous": "4.2 mmol/L (4 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l6",
+        "name": "Mg",
+        "today": "0.86 mmol/L",
+        "previous": "0.85 mmol/L (4 mo ago)",
+        "ref": "0.70-1.05"
+      },
+      {
+        "id": "l7",
+        "name": "WBC",
+        "today": "9.4 x 10^9/L",
+        "previous": "6.8 x 10^9/L (4 mo ago)",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l8",
+        "name": "Hgb",
+        "today": "144 g/L",
+        "previous": "146 g/L (4 mo ago)",
+        "ref": "135-175"
+      },
+      {
+        "id": "l9",
+        "name": "Platelets",
+        "today": "236 x 10^9/L",
+        "previous": "240 x 10^9/L (4 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l10",
+        "name": "INR",
+        "today": "1.0",
+        "previous": "1.0 (4 mo ago)",
+        "ref": "0.9-1.1"
+      },
+      {
+        "id": "l11",
+        "name": "ALT",
+        "today": "24 U/L",
+        "previous": "22 U/L (4 mo ago)",
+        "ref": "< 50"
+      },
+      {
+        "id": "l12",
+        "name": "Serum Urate",
+        "today": "460 umol/L",
+        "previous": "—",
+        "ref": "200-420"
+      },
+      {
+        "id": "l13",
+        "name": "Fasting Glucose",
+        "today": "5.1 mmol/L",
+        "previous": "5.0 mmol/L (4 mo ago)",
+        "ref": "3.9-5.5"
+      },
+      {
+        "id": "l14",
+        "name": "TSH",
+        "today": "—",
+        "previous": "2.3 mIU/L (4 mo ago)",
+        "ref": "0.35-5.0"
+      }
+    ],
+    "diagnostics": "Left Lower-Extremity Compression Duplex Ultrasound (Yesterday): Acute occlusive deep vein thrombosis in the left superficial femoral and popliteal veins. Right First MTP Arthrocentesis (Last Night): Negatively birefringent needle-shaped intracellular monosodium urate crystals; Gram stain negative, culture pending. 12-Lead ECG (Yesterday): Sinus rhythm 70 bpm, QTc 408 ms.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Hypothyroidism is well controlled on levothyroxine 100 mcg PO daily taken on an empty stomach before breakfast with an in-range TSH (2.3 mIU/L) and no interacting medications."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Apply Thrombosis Canada initial dosing phases for acute VTE, screen acute gout flare choices against concurrent therapeutic anticoagulation, and check all ward PRN orders against chronic neurologic contraindications."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Review the exact Day-1 oral anticoagulant regimen ordered yesterday, compare the newly started anti-inflammatory against bleeding risk on full-dose anticoagulation, and trace the acute tremor worsening to the PRN antiemetic."
+      }
+    ]
+  }
+}
