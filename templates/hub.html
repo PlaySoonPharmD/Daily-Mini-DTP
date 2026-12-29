@@ -325,6 +325,37 @@
       transform: translateX(3px);
     }
 
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .hero-key-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .hero-key-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     /* Status Pills */
     .status-pill {
       font-size: 11px;
@@ -629,7 +660,13 @@
         font-size: 22px;
       }
 
-      .cta-btn {
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .cta-btn,
+      .hero-key-btn {
         width: 100%;
       }
 
@@ -839,6 +876,9 @@
         left.appendChild(title);
         left.appendChild(meta);
 
+        const actions = document.createElement("div");
+        actions.className = "hero-actions";
+
         const cta = document.createElement("a");
         cta.className = "cta-btn";
         cta.href = latest.path;
@@ -846,9 +886,18 @@
           ? ("Resume " + latest.title)
           : ("Open " + latest.title);
         cta.innerHTML = "<span>" + label + "</span><span class=\"cta-arrow\" aria-hidden=\"true\">→</span>";
+        actions.appendChild(cta);
+
+        if (latest.answerKeyPath) {
+          const keyBtn = document.createElement("a");
+          keyBtn.className = "hero-key-btn";
+          keyBtn.href = latest.answerKeyPath;
+          keyBtn.textContent = "Answer Key";
+          actions.appendChild(keyBtn);
+        }
 
         hero.appendChild(left);
-        hero.appendChild(cta);
+        hero.appendChild(actions);
       }
 
       function renderFilters() {

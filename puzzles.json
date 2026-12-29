@@ -5,7 +5,8 @@
     "title": "RxDaily #007",
     "date": "2026-12-28",
     "setting": "Community Pharmacy",
-    "path": "./puzzles/rxdaily-007/"
+    "path": "./puzzles/rxdaily-007/",
+    "answerKeyPath": "./answer-keys/reveal-007/"
   },
   {
     "puzzleId": "006",

@@ -150,6 +150,8 @@ function build() {
 
     const keyPath = path.join(KEYS_DIR, `${puzzleId}.json`);
     const hasKey = fs.existsSync(keyPath);
+    const keyData = hasKey ? JSON.parse(fs.readFileSync(keyPath, "utf8")) : null;
+    const explicitlyUnlocked = Boolean(keyData && keyData.unlockAnswerKeyOnHub === true);
 
     const manifestEntry = {
       puzzleId,
@@ -160,8 +162,9 @@ function build() {
       path: `./puzzles/${slug}/`
     };
 
-    // Option 1 (Newest-case rule): unlock spoiler-shielded Answer Key link for previous cases only
-    if (SHOW_PAST_ANSWER_KEYS_ON_HUB && hasKey && puzzleId !== latestPuzzleId) {
+    // Option 1 (Newest-case rule): unlock spoiler-shielded Answer Key link for previous cases,
+    // or for the newest case only when explicitly unlocked via data/keys/<id>.json (`unlockAnswerKeyOnHub: true`)
+    if (SHOW_PAST_ANSWER_KEYS_ON_HUB && hasKey && (puzzleId !== latestPuzzleId || explicitlyUnlocked)) {
       manifestEntry.answerKeyPath = `./answer-keys/reveal-${puzzleId}/`;
     }
 
@@ -169,7 +172,6 @@ function build() {
 
     // Build Answer Key outputs if key file exists
     if (hasKey) {
-      const keyData = JSON.parse(fs.readFileSync(keyPath, "utf8"));
       const discordKeyMd = formatDiscordAnswerKey(publicPayload, keyData.privateAnswerKey);
 
       // 1. Tracked Markdown file in "Answer Key/Reveal #XXX.md"

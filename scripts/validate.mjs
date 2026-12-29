@@ -327,6 +327,7 @@ function validateHubAndManifest() {
   const siteManifestPath = path.join(SITE_DIR, "puzzles.json");
 
   let latestId = null;
+  let latestExplicitlyUnlocked = false;
 
   for (const [label, p] of [["puzzles.json", rootManifestPath], ["_site/puzzles.json", siteManifestPath]]) {
     if (!fs.existsSync(p)) {
@@ -340,10 +341,15 @@ function validateHubAndManifest() {
       if (Array.isArray(arr) && arr.length > 0) {
         const newest = arr[0];
         latestId = newest.puzzleId;
-        if (newest.answerKeyPath) {
-          fail(`${label}: newest/today's case (#${newest.puzzleId}) must NOT expose answerKeyPath`);
+        const newestKeyPath = path.join(ROOT, "data", "keys", `${newest.puzzleId}.json`);
+        if (fs.existsSync(newestKeyPath)) {
+          const newestKeyData = JSON.parse(fs.readFileSync(newestKeyPath, "utf8"));
+          latestExplicitlyUnlocked = newestKeyData.unlockAnswerKeyOnHub === true;
         }
-        for (const item of arr.slice(1)) {
+        if (newest.answerKeyPath && !latestExplicitlyUnlocked) {
+          fail(`${label}: newest/today's case (#${newest.puzzleId}) must NOT expose answerKeyPath unless unlockAnswerKeyOnHub is true`);
+        }
+        for (const item of arr) {
           if (item.answerKeyPath) {
             const expectedKeyFile = path.join(SITE_DIR, "answer-keys", `reveal-${item.puzzleId}`, "index.html");
             if (!fs.existsSync(expectedKeyFile)) {
@@ -363,8 +369,8 @@ function validateHubAndManifest() {
     if (/privateAnswerKey|dtpCount|clinicalAudit|acceptableAlternatives/i.test(hubHtml)) {
       fail("_site/index.html: must not expose private answer key fields or dtpCount");
     }
-    if (latestId && new RegExp(`reveal-${latestId}`, "i").test(hubHtml)) {
-      fail(`_site/index.html: must NOT expose Answer Key link (reveal-${latestId}) for newest/today's case`);
+    if (latestId && !latestExplicitlyUnlocked && new RegExp(`reveal-${latestId}`, "i").test(hubHtml)) {
+      fail(`_site/index.html: must NOT expose Answer Key link (reveal-${latestId}) for newest/today's case unless unlockAnswerKeyOnHub is true`);
     }
   }
 

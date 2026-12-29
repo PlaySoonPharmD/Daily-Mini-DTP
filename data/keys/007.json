@@ -1,5 +1,6 @@
 {
   "puzzleId": "007",
+  "unlockAnswerKeyOnHub": true,
   "privateAnswerKey": {
     "dtpCount": 3,
     "dtps": [
