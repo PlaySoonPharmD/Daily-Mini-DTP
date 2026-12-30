@@ -1,0 +1,262 @@
+{
+  "puzzleId": "009",
+  "title": "RxDaily #009",
+  "date": "2026-12-30",
+  "setting": "Outpatient Clinic",
+  "publicCase": {
+    "patient": {
+      "initials": "E.W.",
+      "pronouns": "she/her",
+      "age": 66,
+      "sex": "Female",
+      "location": "Winnipeg, MB",
+      "weightKg": 56,
+      "heightCm": 163
+    },
+    "allergies": [
+      {
+        "agent": "Penicillin",
+        "reaction": "hives (22 yr ago)"
+      }
+    ],
+    "chiefComplaint": "Outpatient clinic follow-up to review recent bone mineral density scan results; also reporting 2 weeks of fatigue and lightheadedness on standing, plus painful mouth sores since starting a weekly arthritis tablet.",
+    "hpi": "E.W. was diagnosed with bilateral primary open-angle glaucoma 3 weeks ago (baseline intraocular pressure 25 mmHg OU; repeat IOP 2 days ago 18 mmHg OU; no history of herpetic keratitis, uveitis, macular edema, or contact lens use) and started prescription eye drops twice daily, noting she does not press on the inner corners of her eyes after instillation. Over the past 2 weeks she has developed progressive fatigue and brief lightheadedness when rising from a chair without syncope, chest pain, or dyspnea (clinic heart rate was 68 bpm 3 months ago). Three months ago she was diagnosed with seropositive rheumatoid arthritis and started a once-weekly oral tablet 8 weeks ago while awaiting rheumatology review; morning joint stiffness has improved from 90 minutes to 20 minutes and she abstains completely from alcohol, but over the past 3 weeks she has developed two painful shallow mouth ulcers and mild nausea on Mondays while still eating and drinking normally. Two years ago she sustained a low-trauma right distal radius fracture after slipping on ice from standing height (postmenopausal since age 50 with no vasomotor symptoms and no history of hip or vertebral fracture); her recent DXA scan confirmed osteoporosis, and she consumes roughly 1200 mg/day of dietary calcium from fortified oat beverage, yogurt, and cheese, has no GERD, dysphagia, or esophageal disorder, can sit upright for over 30 minutes, and had a normal routine dental exam 2 months ago. Her home blood pressure averages 124/76 mmHg with no ankle swelling, facial rosacea and mild hand eczema are clear today, and she takes no OTC NSAIDs, antacids, or herbal products.",
+    "vitals": {
+      "bp": "122/74 mmHg seated; 118/72 mmHg standing (home avg 124/76)",
+      "hr": "46 bpm (regular)",
+      "temp": "36.6 C (oral)",
+      "rr": "14 breaths/min",
+      "spo2": "99% RA"
+    },
+    "exam": "Alert and oriented x 3, mildly fatigued; regular bradycardia with normal S1/S2 and no murmurs, normal JVP, lungs clear bilaterally, no peripheral or ankle edema; oral mucosa with two 3 mm shallow tender aphthous ulcers on inner lower lip without thrush or bleeding; mild tenderness at left 2nd MCP joint only without synovitis or swollen joints; facial and hand skin clear without erythema, papules, or active eczema.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Primary Open-Angle Glaucoma",
+        "duration": "x 3 weeks"
+      },
+      {
+        "id": "c2",
+        "name": "Rheumatoid Arthritis (Seropositive)",
+        "duration": "x 3 months"
+      },
+      {
+        "id": "c3",
+        "name": "Osteoporosis (Postmenopausal)",
+        "duration": "Newly diagnosed (2 wks ago)"
+      },
+      {
+        "id": "c4",
+        "name": "Hypertension",
+        "duration": "x 6 years"
+      },
+      {
+        "id": "c5",
+        "name": "Rosacea (Mild Papulopustular)",
+        "duration": "x 3 years"
+      },
+      {
+        "id": "c6",
+        "name": "Atopic Dermatitis (Mild)",
+        "duration": "x 4 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Timolol maleate 0.5% ophthalmic solution",
+        "sig": "1 drop in both eyes BID",
+        "status": "Started 3 wks ago",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Methotrexate",
+        "sig": "15 mg PO once weekly (every Sunday)",
+        "status": "Started 8 wks ago",
+        "statusType": "pta"
+      },
+      {
+        "id": "m3",
+        "name": "Vitamin D3 (cholecalciferol)",
+        "sig": "1000 units PO daily",
+        "status": "PTA x 2 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Amlodipine",
+        "sig": "5 mg PO daily",
+        "status": "PTA x 6 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Metronidazole 0.75% topical gel",
+        "sig": "Apply thin layer to face twice daily",
+        "status": "PTA x 3 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m6",
+        "name": "Hydrocortisone 1% topical cream",
+        "sig": "Apply thin layer to affected areas BID PRN for mild hand eczema itch",
+        "status": "PTA x 4 yrs",
+        "statusType": "prn"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "64 umol/L",
+        "previous": "62 umol/L (3 mo ago)",
+        "ref": "45-90"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "67 mL/min",
+        "previous": "70 mL/min (3 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "92 mL/min/1.73m2",
+        "previous": "95 mL/min/1.73m2 (3 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Na",
+        "today": "140 mmol/L",
+        "previous": "139 mmol/L (3 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l5",
+        "name": "K",
+        "today": "4.2 mmol/L",
+        "previous": "4.1 mmol/L (3 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l6",
+        "name": "Calcium (Corrected)",
+        "today": "2.34 mmol/L",
+        "previous": "2.32 mmol/L (3 mo ago)",
+        "ref": "2.15-2.55"
+      },
+      {
+        "id": "l7",
+        "name": "Albumin",
+        "today": "41 g/L",
+        "previous": "42 g/L (3 mo ago)",
+        "ref": "35-50"
+      },
+      {
+        "id": "l8",
+        "name": "Phosphate (PO4)",
+        "today": "1.08 mmol/L",
+        "previous": "1.12 mmol/L (3 mo ago)",
+        "ref": "0.80-1.45"
+      },
+      {
+        "id": "l9",
+        "name": "25-OH Vitamin D",
+        "today": "88 nmol/L",
+        "previous": "—",
+        "ref": "75-250"
+      },
+      {
+        "id": "l10",
+        "name": "iPTH",
+        "today": "4.2 pmol/L",
+        "previous": "—",
+        "ref": "1.6-6.9"
+      },
+      {
+        "id": "l11",
+        "name": "TSH",
+        "today": "1.9 mIU/L",
+        "previous": "2.1 mIU/L (1 yr ago)",
+        "ref": "0.35-5.0"
+      },
+      {
+        "id": "l12",
+        "name": "WBC",
+        "today": "6.4 x 10^9/L",
+        "previous": "6.8 x 10^9/L (3 mo ago)",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l13",
+        "name": "Hgb",
+        "today": "132 g/L",
+        "previous": "134 g/L (3 mo ago)",
+        "ref": "120-160"
+      },
+      {
+        "id": "l14",
+        "name": "MCV",
+        "today": "91 fL",
+        "previous": "90 fL (3 mo ago)",
+        "ref": "80-100"
+      },
+      {
+        "id": "l15",
+        "name": "Platelets",
+        "today": "252 x 10^9/L",
+        "previous": "264 x 10^9/L (3 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l16",
+        "name": "ALT",
+        "today": "21 U/L",
+        "previous": "19 U/L (3 mo ago)",
+        "ref": "< 35"
+      },
+      {
+        "id": "l17",
+        "name": "AST",
+        "today": "19 U/L",
+        "previous": "20 U/L (3 mo ago)",
+        "ref": "< 35"
+      },
+      {
+        "id": "l18",
+        "name": "ALP",
+        "today": "72 U/L",
+        "previous": "70 U/L (3 mo ago)",
+        "ref": "35-105"
+      },
+      {
+        "id": "l19",
+        "name": "CRP",
+        "today": "4.2 mg/L",
+        "previous": "22.4 mg/L (3 mo ago)",
+        "ref": "< 5.0"
+      }
+    ],
+    "diagnostics": "12-Lead ECG (Today): Sinus bradycardia at 46 bpm; PR 164 ms, QRS 86 ms, QTc 412 ms; no AV block or ischemic changes. DXA Bone Mineral Density (2 wks ago): Lumbar spine (L1-L4) T-score -2.7, left femoral neck T-score -2.6, total hip T-score -2.4; Canadian 10-year FRAX major osteoporotic fracture risk 22%, hip fracture risk 4.1%. Thoracic and Lumbar Spine X-Rays (2 wks ago): No vertebral compression fractures.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Hypertension is well controlled on amlodipine 5 mg PO daily (clinic BP 122/74 mmHg, home average 124/76 mmHg, no peripheral edema) and does not cause her slow heart rate."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Screen topical ophthalmic agents for systemic adverse effects against Canadian Ophthalmological Society first-line glaucoma options, check mandatory co-therapy for weekly DMARDs, and apply 2023 Osteoporosis Canada FRAX initiation thresholds."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Trace her new symptomatic sinus bradycardia (HR 46 bpm) to a medication started 3 weeks ago, identify the protective supplement missing from her weekly rheumatology regimen despite mouth ulcers, and note that vitamin D alone leaves her 22% 10-year fracture risk untreated."
+      }
+    ]
+  }
+}
