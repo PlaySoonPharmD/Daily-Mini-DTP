@@ -1,0 +1,213 @@
+{
+  "puzzleId": "010",
+  "title": "RxDaily #010",
+  "date": "2026-12-31",
+  "setting": "Emergency Department",
+  "publicCase": {
+    "patient": {
+      "initials": "P.L.",
+      "pronouns": "he/him",
+      "age": 68,
+      "sex": "Male",
+      "location": "Toronto, ON",
+      "weightKg": 74,
+      "heightCm": 176
+    },
+    "allergies": [
+      {
+        "agent": "Codeine",
+        "reaction": "hives (20 yr ago)"
+      }
+    ],
+    "chiefComplaint": "24 hours of sudden high fever, body aches, dry cough, nasal congestion, and a throbbing headache; evaluated in the Emergency Department and cleared for outpatient discharge with supportive fluids and rest only.",
+    "hpi": "P.L. developed abrupt onset of chills, fever, diffuse myalgias, non-productive cough, and nasal congestion exactly 24 hours ago after hosting visiting grandchildren with flu-like illness; rapid respiratory swab in the ED confirmed Influenza A with a clear chest X-ray, and the ED physician plans to discharge him home on oral fluids and supportive care without any prescription medications. Over the past 24 hours he took two doses of OTC acetaminophen for fever/aches and two doses of an OTC oral sinus decongestant combination tablet (last dose 2 hours ago), after which he noticed a new throbbing occipital headache and markedly elevated ED blood pressure despite 100% adherence to his daily blood pressure tablet (his home 7-day blood pressure log last week averaged 124/76 mmHg). He denies chest pain, dyspnea, wheezing, history of asthma or COPD, visual changes, or focal neurologic symptoms. He takes his thyroid tablet on an empty stomach 45 minutes before breakfast with stable energy, uses an occasional evening acid reducer once or twice per month with no recent heartburn, keeps mild elbow psoriasis controlled with rare topical cream, maintains clear eyelids with daily warm compresses, and denies alcohol, tobacco, NSAIDs, or herbal products.",
+    "vitals": {
+      "bp": "176/98 mmHg (repeat 15 min later: 172/96 mmHg; home avg last week 124/76)",
+      "hr": "84 bpm (regular)",
+      "temp": "38.6 C (oral)",
+      "rr": "16 breaths/min",
+      "spo2": "97% RA"
+    },
+    "exam": "Alert and oriented x 3, mildly febrile and flushed but in no respiratory distress; nasal turbinates congested; lungs clear to auscultation bilaterally with good air entry and no wheezes or crackles; heart regular without murmurs, JVP normal, no peripheral edema; funduscopic and neurologic exams normal without focal deficits or neck stiffness; eyelids clear without crusting; elbows nearly clear with minimal faint plaque.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Influenza (Acute, Confirmed Influenza A)",
+        "duration": "x 24 hours"
+      },
+      {
+        "id": "c2",
+        "name": "Hypertension",
+        "duration": "x 8 years"
+      },
+      {
+        "id": "c3",
+        "name": "Hypothyroidism",
+        "duration": "x 9 years"
+      },
+      {
+        "id": "c4",
+        "name": "Gastroesophageal Reflux Disease (GERD)",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c5",
+        "name": "Psoriasis (Mild Plaque)",
+        "duration": "x 10 years"
+      },
+      {
+        "id": "c6",
+        "name": "Blepharitis (Mild Anterior)",
+        "duration": "x 3 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Loratadine 5 mg / pseudoephedrine 120 mg ER (Claritin Allergy + Sinus)",
+        "sig": "1 tablet PO q12h PRN for nasal congestion",
+        "status": "OTC x 24 hrs (2 doses taken)",
+        "statusType": "prn"
+      },
+      {
+        "id": "m2",
+        "name": "Acetaminophen",
+        "sig": "500 mg PO q6h PRN for fever and body aches",
+        "status": "OTC x 24 hrs (2 doses taken)",
+        "statusType": "prn"
+      },
+      {
+        "id": "m3",
+        "name": "Candesartan",
+        "sig": "16 mg PO daily",
+        "status": "PTA x 8 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Levothyroxine",
+        "sig": "88 mcg PO daily",
+        "status": "PTA x 9 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Famotidine",
+        "sig": "20 mg PO PRN for occasional heartburn",
+        "status": "PTA x 5 yrs",
+        "statusType": "prn"
+      },
+      {
+        "id": "m6",
+        "name": "Betamethasone valerate 0.1% topical cream",
+        "sig": "Apply thin layer to elbow plaques BID PRN for mild psoriasis flares",
+        "status": "PTA x 6 yrs",
+        "statusType": "prn"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "78 umol/L",
+        "previous": "76 umol/L (4 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "84 mL/min",
+        "previous": "86 mL/min (4 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "94 mL/min/1.73m2",
+        "previous": "94 mL/min/1.73m2 (4 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Na",
+        "today": "139 mmol/L",
+        "previous": "140 mmol/L (4 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l5",
+        "name": "K",
+        "today": "4.2 mmol/L",
+        "previous": "4.1 mmol/L (4 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l6",
+        "name": "WBC",
+        "today": "5.8 x 10^9/L",
+        "previous": "6.4 x 10^9/L (4 mo ago)",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l7",
+        "name": "Hgb",
+        "today": "146 g/L",
+        "previous": "148 g/L (4 mo ago)",
+        "ref": "135-175"
+      },
+      {
+        "id": "l8",
+        "name": "Platelets",
+        "today": "218 x 10^9/L",
+        "previous": "232 x 10^9/L (4 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l9",
+        "name": "ALT",
+        "today": "22 U/L",
+        "previous": "20 U/L (4 mo ago)",
+        "ref": "< 50"
+      },
+      {
+        "id": "l10",
+        "name": "Random Glucose",
+        "today": "5.6 mmol/L",
+        "previous": "5.4 mmol/L (4 mo ago)",
+        "ref": "3.9-7.8"
+      },
+      {
+        "id": "l11",
+        "name": "High-Sensitivity Troponin I",
+        "today": "< 5 ng/L",
+        "previous": "—",
+        "ref": "< 26"
+      },
+      {
+        "id": "l12",
+        "name": "TSH",
+        "today": "—",
+        "previous": "2.0 mIU/L (4 mo ago)",
+        "ref": "0.35-5.0"
+      }
+    ],
+    "diagnostics": "Rapid Nasopharyngeal Respiratory Viral NAAT Swab (Today): Positive for Influenza A; negative for Influenza B, SARS-CoV-2, and RSV. Chest X-Ray (Today): Clear lung fields bilaterally; no consolidation, effusion, or cardiomegaly. 12-Lead ECG (Today): Normal sinus rhythm at 84 bpm; no ST-T ischemic changes or LVH strain; QTc 406 ms. Urinalysis Dipstick (Today): Negative for protein, blood, leukocyte esterase, and nitrites.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Hypothyroidism is well controlled on levothyroxine 88 mcg PO daily taken on an empty stomach before breakfast with an in-range TSH (2.0 mIU/L) and no chelating supplements."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Apply AMMI Canada risk-stratification and early treatment timing criteria for confirmed respiratory viral illness, and screen OTC self-care agents against Hypertension Canada drug-induced blood pressure triggers."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Compare his age and 24-hour symptom onset against Canadian antiviral eligibility before discharge, and trace why a patient whose home blood pressure averaged 124/76 mmHg last week suddenly spiked to 176/98 mmHg."
+      }
+    ]
+  }
+}
