@@ -1,0 +1,227 @@
+{
+  "puzzleId": "011",
+  "title": "RxDaily #011",
+  "date": "2027-01-01",
+  "setting": "Outpatient Clinic",
+  "publicCase": {
+    "patient": {
+      "initials": "N.S.",
+      "pronouns": "he/him",
+      "age": 46,
+      "sex": "Male",
+      "location": "Edmonton, AB",
+      "weightKg": 76,
+      "heightCm": 178
+    },
+    "allergies": [
+      {
+        "agent": "Sulfonamides",
+        "reaction": "hives (12 yr ago)"
+      }
+    ],
+    "chiefComplaint": "2 days of sore throat and fever; attending scheduled outpatient primary care follow-up with two unstarted walk-in clinic prescriptions from yesterday and ongoing afternoon heartburn.",
+    "hpi": "N.S. is a 46-year-old man presenting for scheduled outpatient follow-up 14 days after completing an uncomplicated medically supervised outpatient alcohol withdrawal program (including a completed withdrawal thiamine course) for moderate alcohol use disorder. He remains completely abstinent from alcohol with a firm goal of maintaining lifelong complete abstinence, eats a balanced daily diet with good appetite, denies tremors, sweating, or anxiety, and reports euthymic mood and normal sleep, but still struggles with strong afternoon alcohol cravings. Yesterday he visited a walk-in clinic for 2 days of abrupt sore throat, pain swallowing, subjective chills, and swollen tender neck glands without cough or rhinorrhea (symptoms are comfortably managed with warm saltwater gargles, throat lozenges, and cool fluids); a rapid strep throat swab was positive, and the walk-in clinician handed him prescriptions for both an antibiotic for strep throat and a daily antidepressant specifically to curb his alcohol cravings, neither of which he has filled or started yet. He also reports persistent burning retrosternal heartburn 4 to 5 afternoons per week after lunch and dinner despite taking his acid-reflux capsule every night right at bedtime (10:30 PM, more than 3 hours after dinner) for the past 6 weeks; he denies dysphagia, odynophagia unrelated to his current sore throat, unintended weight loss, melena, or NSAID use. His home blood pressure averaged 122/74 mmHg over the past week with 100% adherence to his morning blood pressure tablet, his mild hand eczema has been quiet for months with rare topical cream use, his dry eyes stay comfortable with preservative-free lubricating drops, and he denies opioid, tobacco, cannabis, or herbal supplement use.",
+    "vitals": {
+      "bp": "124/76 mmHg (home 7-day avg 122/74)",
+      "hr": "86 bpm (regular)",
+      "temp": "38.3 C (oral)",
+      "rr": "16 breaths/min",
+      "spo2": "98% RA"
+    },
+    "exam": "Alert, oriented, cooperative, and euthymic; mild-to-moderate pharyngeal discomfort without toxic appearance or airway distress. Oropharynx shows markedly erythematous tonsils with bilateral white tonsillar exudates and palatal petechiae; tender bilateral anterior cervical lymphadenopathy; no trismus, uvular deviation, or muffled voice. Lungs clear bilaterally; heart regular without murmurs, JVP normal, no peripheral edema. Abdomen soft, non-tender, non-distended, no hepatomegaly or jaundice. No hand tremor, diaphoresis, or agitation. Skin of hands clear without active plaques; conjunctivae white and quiet.",
+    "pmhx": [
+      {
+        "id": "c1",
+        "name": "Pharyngitis (Group A Streptococcal)",
+        "duration": "x 2 days"
+      },
+      {
+        "id": "c2",
+        "name": "Alcohol Use Disorder (Moderate, 14 Days Abstinent)",
+        "duration": "x 4 years"
+      },
+      {
+        "id": "c3",
+        "name": "Gastroesophageal Reflux Disease (GERD)",
+        "duration": "x 4 months"
+      },
+      {
+        "id": "c4",
+        "name": "Hypertension",
+        "duration": "x 5 years"
+      },
+      {
+        "id": "c5",
+        "name": "Atopic Dermatitis (Mild)",
+        "duration": "x 8 years"
+      },
+      {
+        "id": "c6",
+        "name": "Dry Eye",
+        "duration": "x 3 years"
+      }
+    ],
+    "medications": [
+      {
+        "id": "m1",
+        "name": "Azithromycin",
+        "sig": "500 mg PO on Day 1, then 250 mg PO daily on Days 2 to 5",
+        "status": "New Walk-In Rx — Not Yet Started",
+        "statusType": "new"
+      },
+      {
+        "id": "m2",
+        "name": "Sertraline",
+        "sig": "50 mg PO daily",
+        "status": "New Walk-In Rx — Not Yet Started",
+        "statusType": "new"
+      },
+      {
+        "id": "m3",
+        "name": "Omeprazole",
+        "sig": "20 mg PO at bedtime",
+        "status": "PTA x 6 wks",
+        "statusType": "pta"
+      },
+      {
+        "id": "m4",
+        "name": "Telmisartan",
+        "sig": "40 mg PO daily",
+        "status": "PTA x 5 yrs",
+        "statusType": "pta"
+      },
+      {
+        "id": "m5",
+        "name": "Hydrocortisone 1% topical cream",
+        "sig": "Apply thin layer to affected skin BID PRN for mild eczema flares",
+        "status": "PTA x 8 yrs (rare use)",
+        "statusType": "prn"
+      },
+      {
+        "id": "m6",
+        "name": "Carboxymethylcellulose 0.5% preservative-free ophthalmic drops (Refresh Plus)",
+        "sig": "1 drop in each eye QID PRN for dry eyes",
+        "status": "OTC x 3 yrs",
+        "statusType": "prn"
+      }
+    ],
+    "labs": [
+      {
+        "id": "l1",
+        "name": "SCr",
+        "today": "76 umol/L",
+        "previous": "74 umol/L (6 mo ago)",
+        "ref": "60-110"
+      },
+      {
+        "id": "l2",
+        "name": "CrCl (Cockcroft-Gault)",
+        "today": "116 mL/min",
+        "previous": "119 mL/min (6 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l3",
+        "name": "eGFR",
+        "today": "108 mL/min/1.73m2",
+        "previous": "109 mL/min/1.73m2 (6 mo ago)",
+        "ref": ">= 60"
+      },
+      {
+        "id": "l4",
+        "name": "Na",
+        "today": "140 mmol/L",
+        "previous": "139 mmol/L (6 mo ago)",
+        "ref": "135-145"
+      },
+      {
+        "id": "l5",
+        "name": "K",
+        "today": "4.2 mmol/L",
+        "previous": "4.1 mmol/L (6 mo ago)",
+        "ref": "3.5-5.0"
+      },
+      {
+        "id": "l6",
+        "name": "WBC",
+        "today": "11.8 x 10^9/L",
+        "previous": "6.6 x 10^9/L (6 mo ago)",
+        "ref": "4.0-11.0"
+      },
+      {
+        "id": "l7",
+        "name": "Hgb",
+        "today": "148 g/L",
+        "previous": "150 g/L (6 mo ago)",
+        "ref": "135-175"
+      },
+      {
+        "id": "l8",
+        "name": "MCV",
+        "today": "90 fL",
+        "previous": "91 fL (6 mo ago)",
+        "ref": "80-100"
+      },
+      {
+        "id": "l9",
+        "name": "Platelets",
+        "today": "242 x 10^9/L",
+        "previous": "248 x 10^9/L (6 mo ago)",
+        "ref": "150-400"
+      },
+      {
+        "id": "l10",
+        "name": "ALT",
+        "today": "24 U/L",
+        "previous": "28 U/L (6 mo ago)",
+        "ref": "< 50"
+      },
+      {
+        "id": "l11",
+        "name": "AST",
+        "today": "22 U/L",
+        "previous": "26 U/L (6 mo ago)",
+        "ref": "< 40"
+      },
+      {
+        "id": "l12",
+        "name": "Total Bilirubin",
+        "today": "11 umol/L",
+        "previous": "12 umol/L (6 mo ago)",
+        "ref": "< 21"
+      },
+      {
+        "id": "l13",
+        "name": "INR",
+        "today": "1.0",
+        "previous": "1.0 (6 mo ago)",
+        "ref": "0.9-1.1"
+      },
+      {
+        "id": "l14",
+        "name": "Fasting Glucose",
+        "today": "5.1 mmol/L",
+        "previous": "5.2 mmol/L (6 mo ago)",
+        "ref": "3.9-6.1"
+      }
+    ],
+    "diagnostics": "Rapid GAS Antigen Detection Test (RADT, Walk-In Clinic Yesterday): Positive for Group A Streptococcus (Centor score 4: fever > 38 C, tonsillar exudates, tender anterior cervical lymphadenopathy, absence of cough). Mental Health & Withdrawal Screens (Today): PHQ-9 score 2/27 (no depression); GAD-7 score 1/21 (no anxiety); CIWA-Ar score 0 (no alcohol withdrawal symptoms). Urine Drug Screen (Today): Negative for opioids, benzodiazepines, amphetamines, and cocaine.",
+    "hints": [
+      {
+        "id": "h1",
+        "label": "Rule-Out Hint (Clear 1 Stable Condition)",
+        "text": "Hypertension is well controlled on telmisartan 40 mg PO daily with a home 7-day average of 122/74 mmHg, clinic BP 124/76 mmHg, normal potassium (4.2 mmol/L), and normal renal function."
+      },
+      {
+        "id": "h2",
+        "label": "Clinical Lens Hint",
+        "text": "Verify antimicrobial stewardship and true allergy status for confirmed bacterial pharyngitis, apply the 2023 CMAJ Canadian Alcohol Use Disorder guideline for relapse-prevention pharmacotherapy, and check meal-dependent proton pump physiology before escalating acid suppression."
+      },
+      {
+        "id": "h3",
+        "label": "Clinical Nudge",
+        "text": "Scrutinize both unstarted walk-in prescriptions against Canadian first-line therapy and allergy history, and notice exactly when he swallows his evening reflux capsule relative to meals."
+      }
+    ]
+  }
+}
