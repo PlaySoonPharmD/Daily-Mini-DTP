@@ -1,11 +1,20 @@
 [
   {
+    "puzzleId": "012",
+    "slug": "rxdaily-012",
+    "title": "RxDaily #012",
+    "date": "2027-01-02",
+    "setting": "Community Pharmacy",
+    "path": "./puzzles/rxdaily-012/"
+  },
+  {
     "puzzleId": "011",
     "slug": "rxdaily-011",
     "title": "RxDaily #011",
     "date": "2027-01-01",
     "setting": "Outpatient Clinic",
-    "path": "./puzzles/rxdaily-011/"
+    "path": "./puzzles/rxdaily-011/",
+    "answerKeyPath": "./answer-keys/reveal-011/"
   },
   {
     "puzzleId": "010",
